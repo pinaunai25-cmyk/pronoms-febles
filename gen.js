@@ -189,7 +189,7 @@ function comboCRV() {
 /* ---------- UN SOL PRONOM / FUNCIÓ ---------- */
 const SUBJ = ['La Laia', 'En Marc', 'La Júlia', 'En Pau', 'La meva germana', 'El professor', 'La Clara', 'En Biel'];
 // verbs transitius en 3a persona (forma, comença per vocal?)
-const VTR = ['compra', 'llegeix', 'busca', 'porta', 'mira', 'necessita', 'agafa', 'endreça', 'obre', 'vol', 'guarda'];
+const VTR = ['compra', 'busca', 'porta', 'mira', 'necessita', 'agafa', 'vol', 'guarda', 'troba', 'ven'];
 function pre(k, verb) { return attach(S[k][posOf(verb, 0)], verb, 0); }
 function one(onlyPron) {
   const g = R(onlyPron ? ONE_P : ONE_F)();

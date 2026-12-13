@@ -263,6 +263,7 @@ table.stack{width:100%;border-collapse:separate;border-spacing:0;border:2.5px so
 .howto b{display:block;font:800 18px Rubik,sans-serif}.howto span{font-size:14px;color:var(--soft)}
 @media (max-width:760px){.howto{grid-template-columns:1fr}}
 .why .wh{font:800 18px Rubik,sans-serif;margin-bottom:6px;color:var(--red)}
+.why .steps{display:block;background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:8px 10px;margin-bottom:2px}
 .why ul{margin:0 0 10px;padding-left:22px}.why li{margin:4px 0}
 .why .right{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px}
 .repbar{background:var(--org2);border:2.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:-4px 0 12px;font-size:15px}
@@ -730,6 +731,13 @@ function shape(s){const t=toks(s);let first=-1,last=-1,hy=false;t.forEach((w,k)=
 const preA=na=>/^(hi|en|n'|ho|el|la|els|les|li|l'|em|et|es|ens|us|m'|t'|s')/.test(na);
 const strip=s=>norm(s).replace(/['\-\s]/g,'');
 function why(pick,it,kind){
+ let C=[];try{C=caseLines(pick,it,kind)}catch(e){}
+ const R0=why0(pick,it,kind);
+ if(kind==='funcio'||kind==='pronom')return C.length?C:R0;
+ if(!C.length)return R0;
+ const hasPair=C.length>1;const rest=R0.filter(r=>!(hasPair&&/^(Sobra|Hi falta) <b>/.test(r))&&!/^Quan «li» va amb/.test(r)||!hasPair&&/^Quan «li» va amb/.test(r));
+ return [...C,...rest].slice(0,4)}
+function why0(pick,it,kind){
  const R=[];const P=ap(pick),A=ap(it.a);
  if(kind==='funcio'){
   R.push(`<b>${esc(P)}</b>: ${esc(FDEF[pick]||'')}`);
@@ -785,18 +793,120 @@ function why(pick,it,kind){
 const isBefore=s=>{const f=s.split(/[\s'\-]/)[0];return PRONTOK.test(f)};
 function whyForma(np,na){const R=[];const bA=isBefore(na),bP=isBefore(np);
  if(pronList(na).length>1){if(bP!==bA)R.push(bA?'Amb verb conjugat els pronoms van davant.':'Amb imperatiu, infinitiu o gerundi els pronoms van darrere, units amb guionets.');R.push('Amb dos pronoms darrere del verb, el primer pren la forma que toca segons el verb (dona’<b>ns</b>-el, doneu-<b>nos</b>-el) i el segon, si és el, els o en, s’escriu <b>el, els, en</b> (mai -lo, -los, -ne): '+esc(ap(na))+'.');return R}
- const vA=na.replace(/^(\S+'|\S+ )/,'');
+ const vA=na.replace(/^(\S+'|\S+ )/,'');const vP=na.split(/[-']/)[0];const VB=bA?vA.split(' ')[0]:vP;
  if(bP&&!bA)R.push('Amb <b>imperatiu, infinitiu o gerundi</b> el pronom va <b>darrere</b> del verb, enganxat amb guionet o apòstrof.');
  else if(!bP&&bA)R.push('Amb un verb <b>conjugat</b> (present, passat…) el pronom va <b>davant</b>, separat. Només va darrere amb imperatiu, infinitiu i gerundi.');
- if(bA){if(/^[a-z]+'/.test(na)&&!/^(ens|us) /.test(na))R.push('El verb comença per <b>vocal o h</b>: el pronom perd la vocal i s’<b>apostrofa</b> (forma elidida): '+esc(ap(na))+'.');
+ if(bA){if(/^[a-z]+'/.test(na)&&!/^(ens|us) /.test(na))R.push('«'+esc(VB)+'» comença per <b>'+(VB[0]==='h'?'h':'vocal')+'</b>: el pronom perd la vocal i s’<b>apostrofa</b> (forma elidida): '+esc(ap(na))+'.');
   else if(/^[aeiouh]/.test(vA)&&/^(li|ho|hi|les|ens|us) /.test(na))R.push('Encara que el verb comenci per vocal, <b>'+esc(na.split(' ')[0])+'</b> no s’apostrofa mai: '+esc(ap(na))+'.');
   else if(/^la hi|^la u|^la i/.test(na))R.push('«La» <b>no s’apostrofa</b> davant de «hi» ni de i/u àtones: la hi, la uneixen.');
-  else R.push('El verb comença per <b>consonant</b>: va la forma <b>reforçada</b>, separada i sense apòstrof (el, em, en, ens, us…).')}
- else{if(/-(lo|los|ne|me|te|se|nos|vos)$/.test(na))R.push('El verb acaba en <b>consonant o -u</b>: va la forma <b>plena</b> amb guionet (-lo, -los, -ne, -me, -te, -se, -nos).');
-  else if(/'/.test(na))R.push('El verb acaba en <b>vocal</b>: va la forma <b>reduïda</b> amb apòstrof (’l, ’ls, ’n, ’m, ’t, ’s, ’ns).');
-  else R.push('Aquest pronom (li, la, les, ho, hi, us) <b>no té forma reduïda</b>: darrere del verb sempre va amb <b>guionet</b>.')}
+  else R.push('«'+esc(VB)+'» comença per <b>consonant</b> («'+esc(VB[0])+'»): va la forma <b>reforçada</b>, separada i sense apòstrof: '+esc(ap(na))+'.')}
+ else{if(/-(lo|los|ne|me|te|se|nos|vos)$/.test(na))R.push('«'+esc(VB)+'» acaba en <b>'+(/u$/.test(VB)?'-u':'consonant («'+esc(VB.slice(-1))+'»)')+'</b>: va la forma <b>plena</b> amb guionet: '+esc(ap(na))+'.');
+  else if(/'/.test(na))R.push('«'+esc(VB)+'» acaba en <b>vocal</b> («'+esc(VB.slice(-1))+'»): va la forma <b>reduïda</b> amb apòstrof: '+esc(ap(na))+'.');
+  else R.push('«'+esc(na.split('-').pop())+'» <b>no té forma reduïda</b>: darrere de «'+esc(VB)+'» va amb <b>guionet</b>: '+esc(ap(na))+'.')}
  if(/-el$|-en$|-els$/.test(np)&&!/-el$|-en$|-els$/.test(na))R.push('Sol i darrere del verb, «el», «en», «els» s’escriuen <b>-lo, -ne, -los</b> (o ’l, ’n, ’ls).');
  return R}
+/* ===== EXPLICACIÓ DEL CAS CONCRET ===== */
+const unesc=s=>String(s).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+const plain=h=>unesc(String(h||'').replace(/<[^>]+>/g,'')).trim();
+const segsOf=it=>[...String(it.q||'').matchAll(/<u class="m">(.*?)<\/u>/g)].map(m=>unesc(m[1]));
+const PEOPLE=/\b(avi|àvia|avis|àvies|nen|nena|nens|nenes|noi|noia|nois|noies|alumne|alumna|alumnes|director|directora|professor|professora|professors|veí|veïna|veïns|veïnes|cosí|cosina|cosins|cosines|germà|germana|germans|germanes|amic|amiga|amics|amigues|mare|pare|pares|fill|filla|fills|filles|client|clienta|clients|company|companya|companys|companyes|metge|metgessa|tiet|tieta|oncle|senyor|senyora|president|presidenta|atletes|jugador|jugadors|treballadors|convidats|turistes|mestre|mestra|mestres|farmacèutic|policia|nebot|neboda|jutge|venedor|dependenta|cambrer|veterinari|delegat|delegada|ell|ella|ells|elles|mi|tu|nosaltres|vosaltres|vostè|vostès|gent|família|banc|ONG)\b/i;
+const COP=/\b(és|són|era|eren|serà|seran|ser|està|estan|estava|estaven|estar|sembla|semblen|semblava|semblaven|semblar|soc|som|sou|ets|estic|estàs|estem)\b/i;
+const q_=x=>'<b>«'+esc(x)+'»</b>';
+function feat(X){const x=X.trim(),w=x.toLowerCase().split(/\s+/),w0=w[0]||'',w1=w[1]||'';
+ const F={x,prep:'',det:'',indet:'',neutre:false,person:false,place:false,adj:false,plural:false,fem:false};
+ const pm=x.toLowerCase().match(/^(a la |a l’|a l'|a les |a en |a na |als |al |a |per a |de la |de l’|de l'|de les |dels |del |d’|d'|de |en el |en la |en els |en les |amb |per |sobre |sense |cap a |dins )/);
+ if(pm&&!(/^en $/.test(pm[1])&&/^[A-ZÀ-Ú]/.test(x.split(' ')[1]||''))){F.prep=pm[1].trim().replace(/ (la|l’|l'|les|en|na|el|els)$/,'').replace(/^(al|als)$/,'a').replace(/^(del|dels|d’|d')$/,'de');}
+ const rest=pm?x.slice(pm[1].length):x;const r0=(rest.toLowerCase().split(/\s+/)[0]||'');
+ const art=(pm&&/ (la|l’|l'|les|el|els|en|na)$|^(al|als|del|dels) $/.test(pm[1]))?pm[1].trim().split(' ').pop():null;
+ if(/^(això|allò|tot|que|què|com|si)$/.test(r0)||/^(que|si) /.test(rest.toLowerCase()))F.neutre=true;
+ else if(art||/^(el|la|els|les|l’|l'|en|na|aquest|aquesta|aquests|aquestes|aquell|aquella|aquells|aquelles|meu|meva|seu|seva)$/.test(r0)||/^[A-ZÀ-Ú]/.test(rest))F.det=art||(/^[A-ZÀ-Ú]/.test(rest)?'nom propi':r0);
+ else if(/^(un|una|uns|unes|dos|dues|tres|quatre|cinc|sis|set|vuit|nou|deu|molts|moltes|molt|poc|pocs|poques|gaire|gaires|alguns|algunes|bastants|massa|més|cap)$/.test(r0))F.indet=r0;
+ F.plural=/s$/.test((rest.split(/\s+/).pop()||''))||/^(als|les|els|dels)$/.test(r0)||/^(als|a les|dels|de les)/.test(x.toLowerCase());
+ F.fem=/^(la|les|una|unes|aquesta|aquestes|aquella|aquelles|na|meva|seva|dues)$/.test(r0)||/ (la|les)$/.test(pm?pm[1].trim():'')||/^(a la|a les|de la|de les)/.test(x.toLowerCase());
+ F.person=(F.prep==='a'||F.prep==='per a')&&(PEOPLE.test(rest)||/^[A-ZÀ-Ú]/.test(rest.replace(/^(en|na) /,'')));
+ F.place=!!F.prep&&!F.person&&F.prep!=='de';
+ F.adj=!F.prep&&!F.det&&!F.indet&&!F.neutre&&w.length<=2&&/(at|ada|ats|ades|it|ida|its|ides|ut|uda|uts|udes|t|ts|a|es|os|e|s)$/.test(w0)&&!/^(diners|galetes|fruita|llibres|cartes|discos|postals|paquets|maduixes|caramels|pomes|flors|entrades|pa|aigua|sucre|llet|peix)$/.test(w0);
+ return F}
+const gn=p=>({el:'masculí singular',la:'femení singular',els:'masculí plural',les:'femení plural'})[p]||'';
+const artTxt=F=>F.det==='nom propi'?'és un nom propi':'porta «'+F.det+'»';
+// per què «e» no substitueix «X» i sí «m»
+function pairWhy(e,m,X,sent){const F=feat(X),Q=q_(X);const DET=['el','la','els','les'];
+ if(DET.includes(m)&&!(m==='els'&&F.prep)){
+  if(DET.includes(e)&&gn(e)&&gn(m))return `${Q} és ${gn(m)}: per això és «${m}». «${e}» seria ${gn(e)}${e==='els'?' (o un CI plural)':''}.`;
+  if(e==='en')return `${Q} ${artTxt(F)}: és <b>determinat</b>, i «en» només és per a CD <b>sense article</b> o amb un número (galetes, dues galetes).`;
+  if(e==='ho')return `${Q} és un nom concret ${F.det?'amb «'+F.det+'»':''}. «ho» només substitueix «això», «allò» o una oració sencera.`;
+  if(e==='li'||e==='els')return `${Q} no porta «a»: no és qui rep l’acció, sinó allò que es ${'fa'} (el CD). «${e}» només és per al CI.`;
+  if(e==='hi')return `${Q} va sense preposició: és un CD, i «hi» <b>mai</b> substitueix un CD.`}
+ if(m==='en'){
+  if(F.prep==='de'){if(e==='hi')return `${Q} comença amb «de»: amb «de» sempre toca <b>«en»</b>, mai «hi».`;return `${Q} porta la preposició «de»: no és un CD sinó un complement amb «de», i tots es fan amb <b>«en»</b>.`}
+  if(/nomen|elegi|diu|dir|fa |fan |fer-se|fem /.test(sent)&&(F.adj||!F.det&&!F.indet&&!F.prep))return `${Q} és el predicatiu d’un verb com dir-se, fer-se, nomenar o elegir: aquests predicatius es fan amb <b>«en»</b>, no amb «${e}».`;
+  if(DET.includes(e))return `${Q} ${F.indet?'porta «'+F.indet+'»':'no porta article'}: és <b>indeterminat</b>. «${e}» només va amb un CD determinat (el llibre, la Marta).`;
+  if(e==='hi')return `${Q} no porta preposició ni article: és un <b>CD indeterminat</b> → «en». «hi» mai substitueix un CD.`;
+  if(e==='ho')return `${Q} és un nom, no «això» ni una oració: «ho» no hi va.`;
+  if(e==='li')return `${Q} no va amb «a»: no és el CI.`}
+ if(m==='hi'){
+  if(F.prep==='de')return `${Q} porta «de», però indica <b>manera</b>: tots els CC de manera es fan amb «hi», encara que portin «de».`;
+  if(e==='en'){if(F.prep)return `${Q} va amb «${F.prep}», no amb «de»: per això és <b>«hi»</b>. «en» només és per a complements amb «de».`;return `${Q} és un adjectiu que concorda (predicatiu) amb un verb que no és dir-se, fer-se, nomenar ni elegir: es fa amb <b>«hi»</b>.`}
+  if(e==='li'||e==='els')return `${Q} ${F.place?'és un lloc':'no és una persona que rep alguna cosa'}: és ${F.place?'un CC de lloc':'un complement'} → <b>«hi»</b>. «${e}» només és per al destinatari (CI).`;
+  if(DET.includes(e)||e==='ho')return F.prep?`${Q} porta la preposició «${F.prep}»: no és un CD, i el, la, els, les, ho només substitueixen el CD (o l’atribut).`:`${Q} és un adjectiu que diu com és/està algú (predicatiu): es fa amb «hi», no amb «${e}».`}
+ if(m==='li'||(m==='els'&&F.prep)||['em','et','ens','us'].includes(m)){
+  if(e==='hi')return `${Q} és una <b>persona</b> que rep l’acció (destinatari): és CI → «${m}». «hi» seria per a un lloc.`;
+  if(e==='li'||e==='els')return `${Q} és ${F.plural?'plural':'singular'}: per això el CI és «${m}», no «${e}».`;
+  if(DET.includes(e))return `${Q} porta «a» i és qui rep l’acció: és el <b>CI</b>, no el CD. Per al CI de 3a persona només hi ha <b>li</b> (singular) i <b>els</b> (plural), sigui masculí o femení.`;
+  if(e==='es')return `«se» no hi va: res no és reflexiu. Per a ${Q} (CI) toca «${m}».`}
+ if(m==='ho'){
+  if(DET.includes(e)||e==='en')return COP.test(sent)?`${Q} és l’atribut ${F.det?'':'no determinat (sense article)'} d’un verb com ser o semblar: es fa amb <b>«ho»</b>.`:`${Q} no és un nom amb article: és ${F.neutre?'un neutre':'una oració sencera'}. Per a això, allò o una oració → <b>«ho»</b>.`}
+ return ''}
+// quin pronom demana cada tros marcat
+function segRole(X,sent,pa){const F=feat(X);const has=p=>pa.includes(p);
+ if(F.prep==='de')return {r:'porta «de»'+(/\b(trec|treu|traieu|treure|vinc|ve|surt|agaf)/.test(sent)?' i indica d’on: CC de lloc':' i el verb l’exigeix: CRV'),p:'en'};
+ if(F.person){const p=/^(a )?mi$/.test(X)?'em':/^(a )?tu$/.test(X)?'et':/nosaltres/.test(X)?'ens':/vosaltres/.test(X)?'us':F.plural?'els':'li';return {r:'porta «a» i és una persona que rep l’acció: CI',p}}
+ if(F.prep)return {r:'porta «'+F.prep+'»'+(F.place?' i indica on: CC de lloc':''),p:'hi'};
+ if(F.neutre)return {r:'és un neutre o una oració: CD neutre',p:'ho'};
+ if(F.det){const p=has('la')&&F.fem&&!F.plural?'la':has('les')&&F.plural&&F.fem?'les':has('els')&&F.plural?'els':has('el')?'el':has('la')?'la':has('les')?'les':'el';return {r:artTxt(F)+': CD determinat '+gn(p),p}}
+ if(F.indet)return {r:'porta «'+F.indet+'»: CD indeterminat',p:'en'};
+ if(/nomen|elegi/.test(sent))return {r:'és el càrrec amb nomenar o elegir: predicatiu',p:'en'};
+ if(F.adj&&has('hi'))return {r:'és un adjectiu que concorda: predicatiu',p:'hi'};
+ return {r:'no porta article: CD indeterminat',p:'en'}}
+function caseLines(pick,it,kind){
+ const segs=segsOf(it),sent=plain(it.q).toLowerCase();const out=[];
+ if(!segs.length){const pa=pronList(it.a),pp=pronList(pick);const par=(plain(it.q).match(/\(([^)]+)\)/)||[])[1]||'';
+  if(pa.includes('ho')&&pp.includes('el')&&!pp.includes('ho'))out.push('El CD d’aquesta frase és <b>neutre</b> («això», «allò» o una oració): es fa amb <b>«ho»</b>, no amb «el». Per això queda <b>li ho</b> (o els ho).');
+  if(par&&/^(a|al|als) /.test(par)){const extra=pp.filter(x=>!pa.includes(x)),miss=pa.filter(x=>!pp.includes(x));const m=miss.find(x=>['li','els'].includes(x));const e=extra.find(x=>['li','els','es','hi'].includes(x));if(m&&e){const w=pairWhy(e,m,par,sent);if(w)out.push(w)}}
+  if(/només CI/.test(par)&&pp.includes('li')&&pa.includes('els'))out.push('El CI és plural (a ells): el pronom és <b>«els»</b>. «Li» és només per a una persona.');
+  if(/només CI/.test(par)&&/els hi/.test(norm(pick)))out.push('Aquí només hi ha CI (no hi ha cap CD que pronominalitzar): el CI plural és <b>«els»</b> tot sol. «Els hi» amb CI sol és col·loquial.');
+  return out}
+ if(kind==='funcio'){const X=segs[0],F=feat(X),Q=q_(X),p=pick,a=it.a,cop=(sent.match(COP)||[])[0];const PT=plain(it.q);const prevW=((PT.slice(0,PT.indexOf(X)).trim().split(/\s+/).pop())||'').replace(/[.,]/g,'');
+  const M={
+   'Subjecte':{CD:`${Q} concorda amb el verb (si el canvies de singular a plural, el verb també canvia). El CD no concorda mai amb el verb: per això és el <b>subjecte</b>.`,CI:`${Q} no porta «a» i concorda amb el verb: és el <b>subjecte</b>. ${/agrad|import|interess|fa por|fan por|molest|encant|preocup/.test(sent)?'Amb verbs com agradar o importar, «allò que agrada» és el subjecte; la persona (a mi, a la Marta) és el CI.':''}`,_:`${Q} concorda amb el verb: és el <b>subjecte</b>.`},
+   'CD':{Subjecte:`El verb no concorda amb ${Q}: no és el subjecte. Si passes la frase a passiva, ${Q} en seria el subjecte, i això només passa amb el <b>CD</b>.`,CI:`${Q} ${F.prep?'porta «a» perquè és una persona, però':'no porta «a»:'} és allò sobre què recau l’acció <b>directament</b>. ${/molest|interess|preocup|ajud|convid|felicit|avis|apassion|espant|emocion/.test(sent)?'Verbs com molestar, ajudar, convidar o interessar són transitius: porten CD (la molesta, el convido).':'Es pot substituir per el, la, els, les: és CD.'}`,CRV:`${Q} no porta cap preposició que exigeixi el verb: és el <b>CD</b>.`,Atribut:cop?`Hi ha el verb «${cop}», però ${Q} no diu com és el subjecte: és allò que es fa → CD.`:`El verb no és ser, estar ni semblar: no hi pot haver atribut. ${Q} és el <b>CD</b>.`,CC:`${Q} no indica on, quan ni com: és allò sobre què recau l’acció → <b>CD</b>.`,Predicatiu:`${Q} ${F.det?'porta «'+F.det+'»: és un nom, no un adjectiu que concordi':'no és un adjectiu que concordi'} → <b>CD</b>.`},
+   'CI':{CD:`${Q} porta «a» i és el <b>destinatari</b> (qui rep): es substitueix per li o els, no per el o la. És CI.`,CC:`Aquí «a» no indica lloc: ${Q} és una persona que rep l’acció → <b>CI</b>.`,Subjecte:`${Q} porta «a»: el subjecte <b>mai</b> porta preposició. És el CI.`,CRV:`${Q} és una persona que rep l’acció (li ho dono): és <b>CI</b>, no un CRV.`},
+   'CRV':{CC:`La preposició «${F.prep||'…'}» l’<b>exigeix el verb</b>: si treus ${Q}, la frase queda coixa. Un CC es pot treure sense problema. És CRV.`,CD:`${Q} porta la preposició «${F.prep}»: el CD no en porta. Com que el verb l’exigeix, és <b>CRV</b>.`,CI:`${Q} no és una persona que rep: és el complement que el verb necessita amb «${F.prep}» → <b>CRV</b>.`,CN:`${Q} depèn del verb, no d’un nom → <b>CRV</b>.`},
+   'Atribut':{Predicatiu:`El verb és «${cop||'ser/estar/semblar'}», un verb copulatiu: amb ser, estar i semblar és <b>atribut</b>. El predicatiu va amb els altres verbs.`,CD:`Amb «${cop||'ser/estar/semblar'}» no hi ha CD: ${Q} diu com és el subjecte → <b>atribut</b>.`,CC:`${Q} diu com és el subjecte amb el verb «${cop||'ser'}» → <b>atribut</b>.`,Subjecte:`${Q} no és qui fa l’acció: diu com és el subjecte, amb el verb «${cop||'ser'}» → <b>atribut</b>.`},
+   'Predicatiu':{Atribut:`El verb no és ser, estar ni semblar: per això ${Q} no és atribut sinó <b>predicatiu</b>.`,CC:`${Q} és un adjectiu que <b>concorda</b> (masculí/femení, singular/plural). Els CC mai concorden: si fos de manera seria un adverbi. És <b>predicatiu</b>.`,CD:`${Q} no és allò que es fa: diu com és o com està algú → <b>predicatiu</b>.`},
+   'CC':{CRV:`Pots treure ${Q} i la frase continua bé: la preposició no l’exigeix el verb → <b>CC</b>.`,CI:`${Q} ${F.place?'és un lloc':'no és una persona que rep'} → <b>CC</b>.`,CD:`${Q} ${F.prep?'porta la preposició «'+F.prep+'»':'diu quan, on o com'}: no és allò que es fa → <b>CC</b>.`,Predicatiu:`${Q} no concorda amb ningú: és una expressió de manera, temps o lloc → <b>CC</b>.`,Atribut:`${cop?'Amb «'+cop+'», ':''}${Q} indica on o quan, no com és el subjecte → <b>CC</b>.`},
+   'Subjecte2':{},
+   'CN':{_:`${Q} complementa el <b>nom</b> «${esc(prevW)}», que té just davant (${esc(prevW)} ${esc(X)}), no el verb → <b>CN</b>.`},
+   'C. Adj.':{_:`${Q} completa l’<b>adjectiu</b> «${esc(prevW)}» (${esc(prevW)} ${esc(X)}), no el verb: és complement de l’adjectiu.`}};
+  const D={'Subjecte':`${Q} concorda amb el verb i no porta preposició: és el <b>subjecte</b>.`,'CD':`${Q} va sense preposició i és allò sobre què recau l’acció (es pot substituir per el, la, els, les, en o ho): és <b>CD</b>.`,'CI':`${Q} porta «a» i és la persona que rep l’acció: és <b>CI</b> (li/els).`,'CRV':`La preposició «${F.prep||'…'}» l’exigeix el verb: sense ${Q} la frase queda coixa → <b>CRV</b>.`,'Atribut':`${cop?'El verb és «'+cop+'», i ':''}${Q} diu com és o com està el subjecte → <b>atribut</b>.`,'Predicatiu':`${Q} concorda amb el subjecte o el CD i el verb no és ser, estar ni semblar → <b>predicatiu</b>.`,'CC':`${Q} diu on, quan o com passa l’acció i es pot treure sense problema → <b>CC</b>.`};
+  const m=(M[a]||{})[p]||(M[a]||{})._||D[a];if(m)out.push(m);return out}
+ const pa=pronList(it.a),pp=pronList(pick);
+ if(kind==='pronom'){const X=segs[0];const m=pairWhy(pp[0]||pick,it.a,X,sent);if(m)out.push(m);return out}
+ // combinacions: pas a pas
+ const roles=segs.map(X=>({X,...segRole(X,sent,pa)}));
+ const ciConv=roles.some(r=>r.p==='li')&&pa.includes('hi')&&!pa.includes('li')&&roles.some(r=>['el','la','els','les'].includes(r.p));
+ const steps=roles.map(r=>`${q_(r.X)} ${esc(r.r)} → <b>${r.p}</b>`);
+ if(ciConv)steps.push('Com que hi ha un CD determinat, <b>li → hi</b>.');
+ out.push('<span class="steps">En aquesta frase: '+steps.join(' · ')+'</span>');
+ const extra=pp.filter(x=>!pa.includes(x)),miss=pa.filter(x=>!pp.includes(x));
+ const lost=roles.filter(r=>!pa.includes(r.p)&&!(r.p==='li'&&ciConv));
+ if(lost.length){const r=lost[0];const kept=roles.find(x=>x!==r);out.push(`Aquí ${q_(r.X)} <b>no es pot substituir</b>: «${esc(kept?kept.p:'')}» + «${esc(r.p)}» és una combinació impossible (hi+hi, ne+ne, ho+hi, ho+ne). Substitueix només un complement i deixa ${q_(r.X)} tal com està.`);return out}
+ if(ciConv&&pp.includes('li')&&!pp.includes('hi')){const cd=roles.find(r=>['el','la','els','les'].includes(r.p)),ci=roles.find(r=>r.p==='li');out.push(`${q_(cd.X)} és un CD <b>determinat</b> (${esc(cd.p)}), i quan el CI ${q_(ci.X)} (li) va amb un CD determinat, <b>li es converteix en hi</b>: ${esc(ap(T.li[cd.p][2]))}. «Li ${esc(cd.p)}» no existeix.`);return out}
+ miss.forEach((m,k)=>{const r=roles.find(r=>r.p===m||(m==='hi'&&r.p==='li'&&ciConv));const e=extra[k];if(r&&e){const w=pairWhy(e,r.p==='li'&&ciConv?'li':m,r.X,sent);if(w)out.push(w)}
+  else if(r&&!e)out.push(`Et falta el pronom de ${q_(r.X)}: <b>«${m}»</b>. Has de substituir els dos trossos marcats.`)});
+ if(!miss.length&&extra.length)extra.forEach(e=>out.push(`Sobra «${e}»: cap dels trossos marcats es fa amb aquest pronom.`));
+ return out}
+
 function whyHtml(pick,it,kind){const R=why(pick,it,kind);return `<div class="why"><div class="wh">Per què no és «${esc(ap(pick))}»?</div><ul>${R.map(r=>'<li>'+r+'</li>').join('')}</ul><div class="right">✓ La correcta és <b>${esc(ap(it.a))}</b>${it.ex?' — '+esc(it.ex):''}</div></div>`}
 
 /* ===== MOTOR DE PREGUNTES ===== */
@@ -918,7 +1028,8 @@ let anN=0,anOk=0,anSt=0;
 function newAn(){const s=G.genAnalisi().map(([t,f])=>[t,f==='Verb'?'Verb (nucli)':f]);ANS.g=s;$('#anGen').innerHTML=anCard(s,'g',esc(s.map(c=>c[0]).join(' ').replace(/^./,c=>c.toUpperCase()))+'.').replace('class="card" style="margin-bottom:16px"','style="margin-top:12px"');}
 function checkAn(i,root){const s=ANS[i];let ok=0;const cells=root.querySelectorAll(`.chunk[data-i="${i}"]`);
  cells.forEach((el,j)=>{const g=el.querySelector('select').value===s[j][1];el.classList.toggle('ok',g);el.classList.toggle('ko',!g);el.querySelector('.sol2').textContent=g?'':'→ '+s[j][1];el.title=g?'':s[j][1]+': '+(FDEF[s[j][1]]||'');if(g)ok++});
- const all=ok===s.length;sfx(all?'ok':'ko');const bad=[];cells.forEach((el,j)=>{const v=el.querySelector('select').value;if(v!==s[j][1])bad.push(`<li><b>«${esc(s[j][0])}»</b>${v?' no és '+esc(v):''} → és <b>${esc(s[j][1])}</b>: ${esc(FDEF[s[j][1]]||'')}</li>`)});
+ const all=ok===s.length;sfx(all?'ok':'ko');const bad=[];cells.forEach((el,j)=>{const v=el.querySelector('select').value;if(v!==s[j][1]){let t='';const c=s[j][1];if(v&&c!=='Verb (nucli)'&&v!=='Verb (nucli)'){const sentH=s.map((x,k)=>k===j?'<u class="m">'+esc(x[0])+'</u>':esc(x[0])).join(' ');try{t=caseLines(v,{q:sentH,a:c},'funcio').join(' ')}catch(e){}}
+ bad.push(`<li><b>«${esc(s[j][0])}»</b>${v?' no és '+esc(v):''} → és <b>${esc(c)}</b>. ${t||esc(FDEF[c]||'')}</li>`)}});
  const host=root.querySelector(`[data-a="${i}"]`).parentNode;host.querySelector('.ares').innerHTML=`<b>${ok}/${s.length}</b> ${all?'· Perfecte! ✓':''}`;
  let w=host.parentNode.querySelector('.anwhy');if(!w){w=document.createElement('div');w.className='anwhy';host.after(w)}
  w.innerHTML=all?'':`<div class="fb ko" style="margin-top:12px"><div class="why"><div class="wh">Per què?</div><ul>${bad.join('')}</ul><div class="right">🔁 Canvia les que estan en vermell i torna a prémer Comprova.</div></div></div>`;
