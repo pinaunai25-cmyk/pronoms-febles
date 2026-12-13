@@ -253,6 +253,19 @@ table.stack{width:100%;border-collapse:separate;border-spacing:0;border:2.5px so
 .big-link{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px 22px;margin-bottom:20px}
 .big-link b{font:900 22px Rubik,sans-serif;display:block}
 .foot{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 0}
+.instr{font:700 15px 'Nunito Sans',sans-serif;color:var(--soft);margin:4px 0 0}
+.backlink{background:none;border:0;font:800 15px Rubik,sans-serif;color:var(--soft);cursor:pointer;padding:6px 0;margin-bottom:8px}
+.backlink:hover{color:var(--ink)}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 34px}
+.howto a{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:2.5px solid var(--line);border-radius:18px;box-shadow:var(--sh2);padding:16px;transition:transform .1s}
+.howto a:hover{transform:translate(-2px,-2px);box-shadow:var(--sh)}
+.howto .n{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 22px Rubik,sans-serif;border:2.5px solid var(--line);color:#1D1A24}
+.howto b{display:block;font:800 18px Rubik,sans-serif}.howto span{font-size:14px;color:var(--soft)}
+@media (max-width:760px){.howto{grid-template-columns:1fr}}
+.why .wh{font:800 18px Rubik,sans-serif;margin-bottom:6px;color:var(--red)}
+.why ul{margin:0 0 10px;padding-left:22px}.why li{margin:4px 0}
+.why .right{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px}
+.repbar{background:var(--org2);border:2.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:-4px 0 12px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -262,6 +275,7 @@ table.stack{width:100%;border-collapse:separate;border-spacing:0;border:2.5px so
 <div class="hud">
 <div class="lvl" title="Nivell i punts d’experiència"><span class="badge" id="hlvl">1</span><span><span id="hxp">0 XP</span><span class="xpbar"><i id="hbar" style="width:0"></i></span></span></div>
 <span class="pill hide-s" title="Millor ratxa">🔥 <span id="hstreak">0</span></span>
+<button class="iconbtn" id="mute" type="button" aria-label="Silencia el so"></button>
 <button class="iconbtn" id="theme" type="button" aria-label="Canvia entre mode clar i fosc"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></div></div>
 <nav class="tabs" aria-label="Seccions"><div class="scroll" id="nav">
@@ -291,6 +305,11 @@ table.stack{width:100%;border-collapse:separate;border-spacing:0;border:2.5px so
 </div>
 </div></div>
 
+<div class="howto" aria-label="Per on començo">
+<a href="#teoria"><span class="n" style="background:var(--yel)">1</span><span><b>Repassa la teoria</b><span>Presentació i resum ràpid</span></span></a>
+<a href="#jocs"><span class="n" style="background:#9FD8FF">2</span><span><b>Practica amb jocs</b><span>Si falles, t’ho explica i t’ho repeteix</span></span></a>
+<a href="#simulacre"><span class="n" style="background:#B9F0C9">3</span><span><b>Fes el simulacre</b><span>20 preguntes, 15 minuts, amb nota</span></span></a>
+</div>
 <div class="stats" id="stats"></div>
 
 <div class="sec-h"><div><div class="kicker">Eina</div><h2>La màquina de pronoms</h2></div><p class="muted">Tria els pronoms i on va el verb: et dona la forma correcta, com la taula de combinacions de classe.</p></div>
@@ -661,6 +680,7 @@ const GAMES=[
   fixed:()=>E.map((x,i)=>({id:'E'+i,q:esc(x[0]),o:shuf([x[1],...x[2].filter(y=>y!==x[1])].slice(0,4)),a:x[1],ex:x[3]})),gen:()=>fromGen(G.genFormal())},
  {k:'escriu',t:'Escriu-ho tu',d:'Sense opcions: escriu tu el pronom o la frase sencera. Com a l’examen.',ic:'Aa',c:'#FFD0A8',n:12,typed:true,
   fixed:TYPED_FIX,gen:()=>{const x=G.combo();return {q:GM(x.q),a:x.a,acc:x.acc,ex:x.ex,inf:x.inf}}}];
+GAMES.forEach(g=>{const f=g.fixed,gn=g.gen,kd=g.k==='escriu'?'combi':g.k;g.fixed=()=>f().map(x=>({...x,kind:kd}));g.gen=()=>({...gn(),kind:kd})});
 const GBY=k=>GAMES.find(g=>g.k===k);
 const ALL=()=>GAMES.filter(g=>!g.typed).flatMap(g=>g.fixed());
 
@@ -676,77 +696,195 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(){if(RM)return;const C=['#F6C90E','#D7263D','#2F5BEA','#18A058','#7B4FE0','#F2742B'];for(let i=0;i<70;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=C[i%C.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*.4)+'s';p.style.borderRadius=Math.random()<.4?'50%':'2px';document.body.appendChild(p);setTimeout(()=>p.remove(),3800)}}
 function bestStreak(n){if(n>store.streak){store.streak=n;save();renderHud()}}
 
+/* ===== SONS ===== */
+let actx=null;
+function tone(f,t0,d,type,vol){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,actx.currentTime+t0);g.gain.setValueAtTime(0.0001,actx.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,actx.currentTime+t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+t0+d);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+d+0.05)}
+function sfx(kind){if(store.mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+ if(kind==='ok'){tone(659,0,.14,'triangle',.28);tone(988,.09,.22,'triangle',.25);tone(1319,.18,.3,'sine',.18)}
+ else if(kind==='ko'){tone(196,0,.22,'sawtooth',.12);tone(147,.16,.34,'sawtooth',.12)}
+ else if(kind==='win'){[523,659,784,1047].forEach((f,k)=>tone(f,k*.11,.3,'triangle',.22))}}catch(e){}}
+function renderMute(){const b=$('#mute');if(!b)return;b.innerHTML=store.mute?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></svg>';b.setAttribute('aria-label',store.mute?'Activa el so':'Silencia el so')}
+
+/* ===== EXPLICACIÓ DELS ERRORS ===== */
+const FDEF={'Subjecte':'el subjecte és qui fa l’acció i concorda amb el verb: si el passes a plural, el verb canvia.',
+'CD':'el CD va sense preposició (només porta «a» si és una persona) i, si passes la frase a passiva, es converteix en subjecte. Es substitueix per el, la, els, les, en o ho.',
+'CI':'el CI és el destinatari: va amb «a» o «per a» i es substitueix per li (singular) o els (plural). No es pot passar a subjecte en passiva.',
+'CRV':'el CRV és una preposició que el verb exigeix (parlar de, confiar en, pensar en, interessar-se per): si la treus, la frase queda coixa. Amb «de» → en; amb altres preposicions → hi.',
+'Atribut':'l’atribut només apareix amb ser, estar i semblar, i diu com és o com està el subjecte. Es substitueix per ho (o el, la, els, les si és determinat).',
+'Predicatiu':'el predicatiu va amb un verb que NO és ser, estar ni semblar i concorda amb el subjecte o el CD (va arribar cansada, la van elegir presidenta). Es substitueix per hi (en amb dir-se, fer-se, elegir, nomenar).',
+'CC':'el CC diu on, quan, com o per què passa l’acció i es pot treure sense que la frase quedi malament. Lloc amb «de» → en; la resta → hi. Un adjectiu que concorda mai no és CC: és predicatiu.',
+'CN':'el CN complementa un nom, no el verb: va enganxat al nom, normalment amb «de» (la casa de la platja).',
+'C. Adj.':'el complement de l’adjectiu completa un adjectiu (content de la nota, fàcil de fer).',
+'Verb (nucli)':'el verb és el nucli del predicat: és la paraula que es conjuga.'};
+const PDEF={el:'«el» substitueix un CD masculí singular determinat (amb article, possessiu, demostratiu o nom propi).',la:'«la» substitueix un CD femení singular determinat.',els:'«els» substitueix un CD masculí plural determinat o un CI plural (a ells, a elles).',les:'«les» substitueix un CD femení plural determinat (mai un CI).',
+en:'«en» substitueix un CD indeterminat (sense article o amb un número o quantitat), un CRV amb «de», un CC de lloc amb «de» o un CN.',ho:'«ho» substitueix un CD neutre (això, allò, tot, una oració sencera) o un atribut no determinat.',hi:'«hi» substitueix un CC (de lloc sense «de», de manera…), un CRV amb una preposició que no sigui «de», o un predicatiu.',li:'«li» substitueix un CI singular (a ell, a ella), sigui masculí o femení.',
+em:'«em» és la 1a persona (a mi).',et:'«et» és la 2a persona (a tu).',es:'«es» és el pronom reflexiu de 3a persona (ell mateix, ella mateixa).',ens:'«ens» és la 1a persona del plural (a nosaltres).',us:'«us» és la 2a persona del plural (a vosaltres).'};
+const BASE={lo:'el',l:'el',el:'el',la:'la',los:'els',ls:'els',els:'els',les:'les',ne:'en',n:'en',en:'en',ho:'ho',hi:'hi',li:'li',lis:'lis',me:'em',m:'em',em:'em',te:'et',t:'et',et:'et',se:'es',s:'es',es:'es',nos:'ens',ns:'ens',ens:'ens',vos:'us',us:'us'};
+const PRONTOK=/^(lo|l|el|la|los|ls|els|les|ne|n|en|ho|hi|li|lis|me|m|em|te|t|et|se|s|es|nos|ns|ens|vos|us)$/;
+function toks(s){return norm(s).replace(/'/g,"' ").replace(/-/g,' - ').split(/\s+/).filter(Boolean)}
+function pronList(s){return toks(s).map(t=>t.replace(/'$/,'')).filter(t=>PRONTOK.test(t)).map(t=>BASE[t])}
+// grups de pronoms i on són respecte del verb
+function shape(s){const t=toks(s);let first=-1,last=-1,hy=false;t.forEach((w,k)=>{const b=w.replace(/'$/,'');if(PRONTOK.test(b)){if(first<0)first=k;last=k}if(w==='-')hy=true});
+ const pre=t.slice(0,3).some(w=>PRONTOK.test(w.replace(/'$/,'')))&&!(t[0]&&!PRONTOK.test(t[0].replace(/'$/,''))&&t[1]==='-');
+ return {t,hy,pre,post:hy||/^'/.test((norm(s).match(/[a-z]('[a-z]+)/)||[])[1]||'')}}
+const preA=na=>/^(hi|en|n'|ho|el|la|els|les|li|l'|em|et|es|ens|us|m'|t'|s')/.test(na);
+const strip=s=>norm(s).replace(/['\-\s]/g,'');
+function why(pick,it,kind){
+ const R=[];const P=ap(pick),A=ap(it.a);
+ if(kind==='funcio'){
+  R.push(`<b>${esc(P)}</b>: ${esc(FDEF[pick]||'')}`);
+  R.push(`Aquí és <b>${esc(A)}</b>: ${esc(FDEF[it.a]||'')}`);
+  return R}
+ if(kind==='pronom'){
+  if(PDEF[pick])R.push(esc(PDEF[pick])+' No és el cas.');
+  if(PDEF[it.a])R.push('Aquí toca '+esc(PDEF[it.a]));
+  return R}
+ const np=norm(pick),na=norm(it.a);
+ if(kind==='forma')return whyForma(np,na);
+ const infs=(it.inf?[].concat(it.inf):[]).map(norm);
+ if(infs.includes(np)){R.push('La teva forma s’entén i es diu al carrer, però és <b>col·loquial</b>. A l’examen es demana el registre formal.');}
+ const qtxt=norm(String(it.q||'').replace(/<[^>]+>/g,'').replace(/\(.*?\)/g,''));
+ if(kind==='formal'&&qtxt&&(np===qtxt||qtxt.startsWith(np)))R.push('Has triat la frase <b>tal com estava</b>, i justament és la que té l’error.');
+ if(/l'hi/.test(np)&&!/l'hi/.test(na)&&(/li ho/.test(na)||/la hi/.test(na)||/-li-ho|-la-hi/.test(na)))R.push('Fer servir <b>«l’hi»</b> per dir '+(/ho/.test(na)?'«li ho»':'«la hi»')+' és <b>col·loquial</b>. En registre formal s’escriu <b>'+(/ho/.test(na)?'li ho':'la hi')+'</b>.');
+ if(/-(ne|lo|los)\b/.test(np.replace(/^[^-]*-[a-z']+/,''))&&/-(en|el|els)\b/.test(na))R.push('Darrere d’un altre pronom, «ne», «lo» i «los» s’escriuen <b>en, el, els</b>: deixar-nos-en, dona’m-el.');
+ if(/\b[mts]'en\b/.test(np)&&/\b(me|te|se)'n\b/.test(na))R.push('Davant de consonant l’apòstrof va a «en», no a «em/et/es»: <b>me’n, te’n, se’n</b> (me’n recordo). Mai «m’en».');
+ if(/\blis\b/.test(np))R.push('<b>«Lis» no existeix.</b> El plural de «li» és «els»: els dono, dona’ls, donar-los.');
+ const pp=pronList(pick),pa=pronList(it.a);
+ // li + CD determinat sense passar a hi
+ if(pp.includes('li')&&pp.some(x=>['el','la','els','les'].includes(x))&&!pa.includes('li')&&pa.includes('hi'))R.push('Quan «li» va amb un CD determinat (el, la, els, les), <b>«li» es converteix en «hi»</b>: l’hi, la hi, els hi, les hi. Mai «li el» ni «li la».');
+ // pronoms a dos llocs
+ const sp=shape(pick),sa=shape(it.a);
+ const cnt=s=>{const t=toks(s);let groups=0,inP=false;t.forEach(w=>{const isP=PRONTOK.test(w.replace(/'$/,''))||w==='-';if(isP&&!inP)groups++;inP=isP});return groups};
+ if(pp.length>pa.length&&cnt(pick)>cnt(it.a))R.push('Has posat el pronom <b>dues vegades</b>. En una perífrasi (va dir, vull fer…) el pronom va davant o darrere, <b>mai als dos llocs</b>.');
+ // posició
+ if(strip(pick)!==strip(it.a)&&pp.length&&JSON.stringify(pp.slice().sort())===JSON.stringify(pa.slice().sort())){
+  if(JSON.stringify(pp)!==JSON.stringify(pa)&&pp.length>1)R.push('Els pronoms són bons però <b>l’ordre no</b>. L’ordre és sempre: <b>SE + 2a + 1a + CI + CD + HO + EN + HI</b>.');
+  else if(isBefore(na)&&!isBefore(np)&&!(it.acc||[]).some(x=>!isBefore(norm(x))))R.push('Amb un verb conjugat el pronom va <b>davant</b> del verb, no darrere. Només va darrere amb imperatiu, infinitiu i gerundi.');
+  else if(!isBefore(na)&&isBefore(np)&&!(it.acc||[]).some(x=>isBefore(norm(x))))R.push('Amb <b>imperatiu, infinitiu o gerundi</b> el pronom va darrere del verb, unit amb guionet o apòstrof.');
+ }
+ if(strip(pick)===strip(it.a)&&np!==na){
+  if(/'/.test(na)&&!/'/.test(np))R.push('Falta l’<b>apòstrof</b>. Davant de vocal o h el pronom s’apostrofa (l’he vist, n’hi ha) i darrere d’un verb acabat en vocal va la forma reduïda (renta’l, porta’n).');
+  else if(/'/.test(np)&&!/'/.test(na))R.push('Aquí <b>no hi va apòstrof</b>. Darrere d’un verb acabat en consonant o -u va la forma plena amb guionet (inflar-lo, treu-ne), i «la» no s’apostrofa davant de «hi» (la hi).');
+  else R.push('Els pronoms són bons, però falla l’<b>apòstrof o el guionet</b>. Recorda: l’apòstrof va tan a la dreta com es pugui (me l’enduré, se n’han anat) i entre pronoms darrere del verb van guionets (dona-me-la).');
+ }
+ // pronoms diferents
+ const extra=[...new Set(pp.filter(x=>!pa.includes(x)))],miss=[...new Set(pa.filter(x=>!pp.includes(x)))];
+ const TP=toks(pick);const midP=TP.findIndex((w,k)=>k>0&&TP[k-1]!=='-'&&!/'$/.test(TP[k-1])&&!PRONTOK.test(TP[k-1].replace(/'$/,''))&&PRONTOK.test(w.replace(/'$/,''))&&!/^(el|la|els|les)$/.test(w));
+ if(midP>0&&!R.length&&preA(na))R.push('El pronom no pot quedar <b>al mig del verb</b>. «Davant» vol dir davant de tot el grup verbal (Hi vaig anar) i «darrere» vol dir enganxat a l’infinitiu amb guionet (Vaig anar-hi).');
+ if(!infs.includes(np)&&(extra.length||miss.length)&&!R.some(r=>/hi»<\/b>|Lis|col·loquial/.test(r))){
+  extra.forEach(x=>{if(PDEF[x]&&x!=='lis')R.push('Sobra <b>«'+x+'»</b>: '+esc(PDEF[x]))});
+  miss.forEach(x=>{if(PDEF[x])R.push('Hi falta <b>«'+x+'»</b>: '+esc(PDEF[x]))});
+ }
+ const words=x=>toks(x).filter(w=>w!=='-'&&!PRONTOK.test(w.replace(/'$/,''))).join(' ');
+ if(!R.length&&pp.length&&JSON.stringify(pp)===JSON.stringify(pa)&&words(pick)===words(it.a))R.push('Els pronoms són bons, però <b>no la forma</b>. Darrere del verb: després de consonant o -u, forma <b>plena</b> (-me, -te, -se, -nos, -vos, -lo, -los, -ne); després de vocal, <b>reduïda</b> (’m, ’t, ’s, ’ns, ’l, ’ls, ’n). Amb dos pronoms, el segon el, els, en no canvia: '+esc(ap(it.a)));
+ if(!R.length&&pp.length&&JSON.stringify(pp)===JSON.stringify(pa))R.push('Els pronoms són correctes, però <b>la resta de la frase no coincideix</b>: mantén el verb i les altres paraules tal com són i canvia només els complements pel pronom.');
+ if(R.length>3)R.splice(3);
+ if(kind==='forma'&&!R.length)R.push('Mira on va el pronom i què hi ha al costat: <b>reforçada</b> davant de consonant (el compro), <b>elidida</b> davant de vocal (l’he vist), <b>plena</b> darrere de consonant o -u (inflar-lo), <b>reduïda</b> darrere de vocal (renta’l).');
+ if(!R.length)R.push('Compara-la amb la correcta pronom a pronom: primer decideix la funció de cada complement, després el pronom, i al final l’ordre i la forma.');
+ return R}
+const isBefore=s=>{const f=s.split(/[\s'\-]/)[0];return PRONTOK.test(f)};
+function whyForma(np,na){const R=[];const bA=isBefore(na),bP=isBefore(np);
+ if(pronList(na).length>1){if(bP!==bA)R.push(bA?'Amb verb conjugat els pronoms van davant.':'Amb imperatiu, infinitiu o gerundi els pronoms van darrere, units amb guionets.');R.push('Amb dos pronoms darrere del verb, el primer pren la forma que toca segons el verb (dona’<b>ns</b>-el, doneu-<b>nos</b>-el) i el segon, si és el, els o en, s’escriu <b>el, els, en</b> (mai -lo, -los, -ne): '+esc(ap(na))+'.');return R}
+ const vA=na.replace(/^(\S+'|\S+ )/,'');
+ if(bP&&!bA)R.push('Amb <b>imperatiu, infinitiu o gerundi</b> el pronom va <b>darrere</b> del verb, enganxat amb guionet o apòstrof.');
+ else if(!bP&&bA)R.push('Amb un verb <b>conjugat</b> (present, passat…) el pronom va <b>davant</b>, separat. Només va darrere amb imperatiu, infinitiu i gerundi.');
+ if(bA){if(/^[a-z]+'/.test(na)&&!/^(ens|us) /.test(na))R.push('El verb comença per <b>vocal o h</b>: el pronom perd la vocal i s’<b>apostrofa</b> (forma elidida): '+esc(ap(na))+'.');
+  else if(/^[aeiouh]/.test(vA)&&/^(li|ho|hi|les|ens|us) /.test(na))R.push('Encara que el verb comenci per vocal, <b>'+esc(na.split(' ')[0])+'</b> no s’apostrofa mai: '+esc(ap(na))+'.');
+  else if(/^la hi|^la u|^la i/.test(na))R.push('«La» <b>no s’apostrofa</b> davant de «hi» ni de i/u àtones: la hi, la uneixen.');
+  else R.push('El verb comença per <b>consonant</b>: va la forma <b>reforçada</b>, separada i sense apòstrof (el, em, en, ens, us…).')}
+ else{if(/-(lo|los|ne|me|te|se|nos|vos)$/.test(na))R.push('El verb acaba en <b>consonant o -u</b>: va la forma <b>plena</b> amb guionet (-lo, -los, -ne, -me, -te, -se, -nos).');
+  else if(/'/.test(na))R.push('El verb acaba en <b>vocal</b>: va la forma <b>reduïda</b> amb apòstrof (’l, ’ls, ’n, ’m, ’t, ’s, ’ns).');
+  else R.push('Aquest pronom (li, la, les, ho, hi, us) <b>no té forma reduïda</b>: darrere del verb sempre va amb <b>guionet</b>.')}
+ if(/-el$|-en$|-els$/.test(np)&&!/-el$|-en$|-els$/.test(na))R.push('Sol i darrere del verb, «el», «en», «els» s’escriuen <b>-lo, -ne, -los</b> (o ’l, ’n, ’ls).');
+ return R}
+function whyHtml(pick,it,kind){const R=why(pick,it,kind);return `<div class="why"><div class="wh">Per què no és «${esc(ap(pick))}»?</div><ul>${R.map(r=>'<li>'+r+'</li>').join('')}</ul><div class="right">✓ La correcta és <b>${esc(ap(it.a))}</b>${it.ex?' — '+esc(it.ex):''}</div></div>`}
+
 /* ===== MOTOR DE PREGUNTES ===== */
-// opts: {title,key,next:()=>item|null,total:number|Infinity,typed,exam,time,again,back,mode}
+const INSTR={funcio:'👉 Quina funció fa el tros marcat en groc?',pronom:'👉 Quin pronom substitueix el tros marcat en groc?',forma:'👉 Tria com s’escriu el pronom amb aquest verb.',combi:'👉 Substitueix els trossos marcats pels pronoms. Tria la frase correcta.',formal:'👉 Tria la versió correcta en registre formal.',typed:'✍️ Escriu la resposta (pronoms o frase). No cal posar el punt final.'};
+// opts: {title,key,kind,next:()=>item|null,total:number|Infinity,typed,exam,time,again,back}
 function quiz(box,opts){
- let i=0,ok=0,streak=0,miss=[],t0=Date.now(),timer=null,it=null,done=false;
+ let i=0,ok=0,streak=0,miss=[],t0=Date.now(),timer=null,it=null,done=false,seen=0,retries=[],cur=null;
  const total=opts.total, inf=total===Infinity;
  const tick=()=>{if(!opts.time)return;const left=Math.max(0,opts.time-Math.floor((Date.now()-t0)/1000));const el=box.querySelector('.clock');if(el)el.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0)finish()};
  if(opts.time)timer=setInterval(tick,1000);
  const onKey=e=>{if(!box.isConnected||!box.offsetParent){return}if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;
-  const n=+e.key;if(n>=1&&n<=4&&!opts.typed){const b=box.querySelectorAll('.opts button')[n-1];b&&b.click();return}
+  const n=+e.key;if(n>=1&&n<=4&&!opts.typed&&!done){const b=box.querySelectorAll('.opts button')[n-1];b&&b.click();return}
   if(e.key==='Enter'){const nx=box.querySelector('#nx');if(nx&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nx.click()}}};
  document.addEventListener('keydown',onKey);
- const counters=()=>inf?`<span>✓ ${ok} / ${i}</span><span>${i?Math.round(ok/i*100):0}%</span><span class="fire">🔥 ${streak}</span>`:`<span>${i+1} / ${total}</span>${opts.exam?'':`<span class="fire">🔥 ${streak}</span>`}${opts.time?'<span class="clock"></span>':''}`;
+ const counters=()=>inf?`<span>✓ ${ok} / ${i}</span><span>${i?Math.round(ok/i*100):0}%</span><span class="fire">🔥 ${streak}</span>`:`<span>${Math.min(i+(cur&&!cur.rep?1:0),total)} / ${total}</span>${opts.exam?'':`<span class="fire">🔥 ${streak}</span>`}${retries.length?`<span>🔁 ${retries.length}</span>`:''}${opts.time?'<span class="clock"></span>':''}`;
+ function pickNext(){
+  const due=retries.findIndex(r=>r.due<=seen);
+  if(due>=0)return retries.splice(due,1)[0].c;
+  const fresh=(!inf&&i>=total)?null:opts.next();
+  if(fresh)return {it:fresh,rep:0};
+  if(retries.length)return retries.shift().c;
+  return null}
  function show(){
-  it=opts.next();if(!it){finish();return}
-  box.innerHTML=`<div class="card"><div class="qhead"><span class="ttl">${esc(opts.title)} ${inf?'<span class="tag" style="background:#9FD8FF">∞ infinit</span>':''}</span><div class="counters">${counters()}</div></div>
+  cur=pickNext();if(!cur){finish();return}
+  it=cur.it;const kind=it.kind||opts.kind;if(!opts.typed&&cur.rep)it={...it,o:shuf(it.o)};
+  box.innerHTML=`${opts.back?'<button class="backlink" type="button" id="bk2">← Tornar als jocs</button>':''}<div class="card"><div class="qhead"><span class="ttl">${esc(opts.title)} ${inf?'<span class="tag" style="background:#9FD8FF">∞ infinit</span>':''}</span><div class="counters">${counters()}</div></div>
   ${inf?'':`<div class="bar"><i style="width:${i/total*100}%"></i></div>`}
+  ${cur.rep?'<div class="repbar">🔁 <b>Repetim-la!</b> L’has fallat fa una estona: a veure si ara la tens clara.</div>':''}
+  <div class="instr">${esc(INSTR[opts.typed?'typed':kind]||'')}</div>
   <div class="q">${it.q}</div>
-  ${opts.typed?`<div class="typed"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escriu la frase amb pronoms…" aria-label="Resposta"><button class="btn y" type="button" id="tgo">Comprova</button></div>`
+  ${opts.typed?`<div class="typed"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escriu la resposta…" aria-label="Resposta"><button class="btn y" type="button" id="tgo">Comprova</button></div>`
    :`<div class="opts">${it.o.map((o,k)=>`<button type="button" data-k="${k}"><kbd>${k+1}</kbd><span>${esc(ap(o))}</span></button>`).join('')}</div>`}
   <div id="fbk"></div>
-  <div class="row" style="margin-top:16px;justify-content:space-between">${inf||opts.back?`<button class="btn w sm" type="button" id="stop">${inf?'Acaba i mira el resum':'Surt'}</button>`:'<span></span>'}</div></div>`;
-  tick();
+  ${inf?`<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn w sm" type="button" id="stop">Acaba i mira el resum</button></div>`:''}</div>`;
+  tick();done=false;
+  if(box.querySelector('#bk2'))box.querySelector('#bk2').onclick=()=>{clearInterval(timer);document.removeEventListener('keydown',onKey);opts.back()};
   if(box.querySelector('#stop'))box.querySelector('#stop').onclick=()=>inf?finish():opts.back();
-  if(opts.typed){const inp=box.querySelector('#tin');inp.focus({preventScroll:true});const go=()=>{if(done)return;if(!inp.value.trim()){inp.focus();return}answer(inp.value,inp)};box.querySelector('#tgo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!done)go();else box.querySelector('#nx')?.click()}}}
-  else box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;answer(it.o[b.dataset.k],b)});
-  done=false;
+  if(opts.typed){const inp=box.querySelector('#tin');inp.focus({preventScroll:true});const go=()=>{if(done)return;if(!inp.value.trim()){inp.focus();return}answer(inp.value,inp,kind)};box.querySelector('#tgo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!done)go();else box.querySelector('#nx')?.click()}}}
+  else box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;answer(it.o[b.dataset.k],b,kind)});
  }
- function answer(pick,el){
-  done=true;
-  const accs=(it.acc||[it.a]).map(norm),infs=(it.inf?[].concat(it.inf):[]).map(norm);
+ function answer(pick,el,kind){
+  done=true;seen++;
+  const accs=(it.acc||[it.a]).map(norm);
   const good=opts.typed?accs.includes(norm(pick)):pick===it.a;
-  const informal=!good&&infs.includes(norm(pick));
   if(opts.typed){el.classList.add(good?'ok':'ko');el.readOnly=true}
   else{box.querySelector('.opts').dataset.done=1;box.querySelectorAll('.opts button').forEach(x=>{if(it.o[x.dataset.k]===it.a)x.classList.add('ok')});if(!good)el.classList.add('ko')}
-  i++;store.answered++;
-  if(good){ok++;streak++;if(it.id)delete store.wrong[it.id];gain(opts.exam?0:10+Math.min(streak,10),el);bestStreak(streak);if(!opts.exam&&streak&&streak%10===0){confetti();toast('Ratxa de '+streak+'! 🔥')}}
-  else{streak=0;miss.push({it,pick});if(it.id)store.wrong[it.id]=1}
+  sfx(good?'ok':'ko');
+  if(!cur.rep){i++;store.answered++;if(good)ok++;else miss.push({it,pick})}
+  if(good){streak++;if(it.id&&!cur.rep)delete store.wrong[it.id];if(cur.rep&&it.id)delete store.wrong[it.id];gain(opts.exam?0:(cur.rep?5:10+Math.min(streak,10)),el);bestStreak(streak);if(!opts.exam&&streak&&streak%10===0){confetti();sfx('win');toast('Ratxa de '+streak+'! 🔥')}}
+  else{streak=0;if(it.id)store.wrong[it.id]=1;if(!opts.exam&&cur.rep<3)retries.push({due:seen+2,c:{it,rep:cur.rep+1}})}
   save();
   if(opts.exam){setTimeout(next,good?250:0);if(good)return}
-  const msg=good?'Correcte!':informal?'Això és col·loquial. En registre formal: '+esc(ap(it.a)):'Resposta correcta: '+esc(ap(it.a));
   const more=good&&it.acc&&it.acc.length>1?'<br><span class="muted">També val: '+esc(it.acc.filter(x=>norm(x)!==norm(pick)).map(ap).join(' · '))+'</span>':'';
-  box.querySelector('#fbk').innerHTML=`<div class="fb ${good?'ok':informal?'warn':'ko'}"><b>${msg}</b>${it.ex?'<br>'+esc(it.ex):''}${more}</div><div class="row" style="margin-top:14px"><button class="btn" type="button" id="nx">${inf||i<total?'Següent →':'Veure la nota'}</button></div>`;
+  box.querySelector('#fbk').innerHTML=good
+   ?`<div class="fb ok"><b>${cur.rep?'Ara sí! 💪':'Correcte!'}</b>${it.ex?'<br>'+esc(it.ex):''}${more}</div>`
+   :`<div class="fb ko">${whyHtml(pick,it,kind)}${opts.exam?'':`<div class="muted" style="margin-top:8px;font-size:15px">🔁 Te la tornaré a preguntar d’aquí a dues preguntes.</div>`}</div>`;
+  box.querySelector('#fbk').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:14px"><button class="btn" type="button" id="nx">${inf||i<total||retries.length?'Següent →':'Veure la nota'}</button></div>`);
   box.querySelector('#nx').onclick=next;
   if(!opts.typed)box.querySelector('#nx').focus({preventScroll:true});
+  if(!good)box.querySelector('#fbk').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
   const c=box.querySelector('.counters');if(c)c.innerHTML=counters();
  }
- function next(){if(!inf&&i>=total)finish();else show()}
+ function next(){show()}
  function finish(){clearInterval(timer);document.removeEventListener('keydown',onKey);
   if(inf){if(opts.key){store.inf[opts.key]=Math.max(store.inf[opts.key]||0,ok);save()}
-   box.innerHTML=`<div class="card"><span class="tag" style="background:#9FD8FF">∞ resum</span><div class="score">${ok}<span style="font-size:40px"> / ${i}</span></div><p>${i?Math.round(ok/i*100):0}% d’encerts. Rècord d’encerts en aquest joc: <b>${store.inf[opts.key]||ok}</b>.</p>${reviewHtml()}<div class="row" style="margin-top:14px"><button class="btn y" type="button" id="again">Torna-hi</button>${opts.back?'<button class="btn w" type="button" id="back">Tria un altre joc</button>':''}</div></div>`}
+   box.innerHTML=`<div class="card"><span class="tag" style="background:#9FD8FF">∞ resum</span><div class="score">${ok}<span style="font-size:40px"> / ${i}</span></div><p>${i?Math.round(ok/i*100):0}% d’encerts a la primera. Rècord d’encerts en aquest joc: <b>${store.inf[opts.key]||ok}</b>.</p>${reviewHtml()}<div class="row" style="margin-top:14px"><button class="btn y" type="button" id="again">Torna-hi</button>${opts.back?'<button class="btn w" type="button" id="back">Tria un altre joc</button>':''}</div></div>`}
   else{const nota=Math.round(ok/total*100)/10;
    if(opts.key){store.best[opts.key]=Math.max(store.best[opts.key]||0,nota);save()}
-   if(nota>=9)confetti();
-   box.innerHTML=`<div class="card"><span class="tag">${esc(opts.title)}</span><div class="score" style="color:${nota>=9?'var(--grn)':nota>=5?'var(--ink)':'var(--red)'}">${String(nota).replace('.',',')}</div><p>${ok} de ${total} correctes${opts.time?' · temps: '+Math.max(1,Math.round((Date.now()-t0)/60000))+' min':''}</p>${nota>=9?'<p><b>Excel·lent!</b> Això és nota de 10.</p>':nota>=7?'<p>Bé, però repassa les que has fallat.</p>':'<p>Repassa la teoria i torna-hi.</p>'}${reviewHtml()}
-   <div class="row" style="margin-top:14px"><button class="btn y" type="button" id="again">Torna-hi</button>${opts.back?'<button class="btn w" type="button" id="back">Tria un altre joc</button>':''}</div></div>`}
+   if(nota>=9){confetti();sfx('win')}
+   box.innerHTML=`<div class="card"><span class="tag">${esc(opts.title)}</span><div class="score" style="color:${nota>=9?'var(--grn)':nota>=5?'var(--ink)':'var(--red)'}">${String(nota).replace('.',',')}</div><p>${ok} de ${total} correctes a la primera${opts.time?' · temps: '+Math.max(1,Math.round((Date.now()-t0)/60000))+' min':''}</p>${nota>=9?'<p><b>Excel·lent!</b> Això és nota de 10.</p>':nota>=7?'<p>Bé, però repassa les que has fallat.</p>':'<p>Repassa la teoria i torna-hi.</p>'}${reviewHtml()}
+   <div class="row" style="margin-top:14px">${opts.exam&&miss.length?'<button class="btn r" type="button" id="redo">🔁 Repeteix les que has fallat</button>':''}<button class="btn y" type="button" id="again">Torna-hi</button>${opts.back?'<button class="btn w" type="button" id="back">Tria un altre joc</button>':''}</div></div>`;
+   if(box.querySelector('#redo')){const list=miss.map(m=>m.it);box.querySelector('#redo').onclick=()=>quiz(box,{title:'Repetim les fallades',kind:opts.kind,total:list.length,next:listNext(list),again:opts.again})}}
   box.querySelector('#again').onclick=opts.again;if(opts.back)box.querySelector('#back').onclick=opts.back;renderProg();
  }
- function reviewHtml(){return miss.length?'<h3 style="margin-top:18px">Repassa</h3>'+miss.map(x=>`<div class="review"><div style="font-weight:700">${x.it.q}</div><div>Has posat <span class="res-ko">${esc(ap(x.pick))}</span> · correcta <span class="res-ok">${esc(ap(x.it.a))}</span></div>${x.it.ex?'<div class="muted">'+esc(x.it.ex)+'</div>':''}</div>`).join(''):''}
+ function reviewHtml(){return miss.length?'<h3 style="margin-top:18px">Repassa</h3>'+miss.map(x=>`<div class="review"><div style="font-weight:700">${x.it.q}</div><div>Has posat <span class="res-ko">${esc(ap(x.pick))}</span> · correcta <span class="res-ok">${esc(ap(x.it.a))}</span></div><ul class="muted" style="margin:6px 0 0;padding-left:20px">${why(x.pick,x.it,x.it.kind||opts.kind).map(r=>'<li>'+r+'</li>').join('')}</ul></div>`).join(''):''}
  if(!total){box.innerHTML='<div class="card"><p>No hi ha preguntes aquí.</p></div>';return}
  show();
 }
 function listNext(list){let k=0;return ()=>list[k++]||null}
 function startGame(k,mode){const g=GBY(k);$('#jmenu').style.display='none';
- const opts={title:g.t,key:mode==='inf'?k:k,typed:g.typed,back:jmenu,again:()=>startGame(k,mode)};
+ const opts={title:g.t,key:k,kind:g.k==='escriu'?'combi':g.k,typed:g.typed,back:jmenu,again:()=>startGame(k,mode)};
  if(mode==='inf')quiz($('#jplay'),{...opts,total:Infinity,next:g.gen});
  else{const list=shuf(g.fixed()).slice(0,g.n);quiz($('#jplay'),{...opts,key:g.typed?null:k,total:list.length,next:listNext(list)})}
  window.scrollTo({top:0})}
 function jmenu(){$('#jmenu').style.display='';$('#jplay').innerHTML='';
  $('#games').innerHTML=GAMES.map((g,n)=>`<div class="card game"><div class="row" style="justify-content:space-between"><span class="ic" style="background:${g.c}">${esc(g.ic)}</span><span class="muted" style="font:800 13px Rubik,sans-serif">JOC ${n+1}</span></div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>
  <div class="best">${store.best[g.k]!=null?'Millor nota: '+String(store.best[g.k]).replace('.',','):''}${store.inf[g.k]?(store.best[g.k]!=null?' · ':'')+'Rècord ∞: '+store.inf[g.k]:''}</div>
- <div class="row"><button class="btn sm y" type="button" data-k="${g.k}" data-m="fix">★ Imprescindibles</button><button class="btn sm" type="button" data-k="${g.k}" data-m="inf"><span class="inf-badge">∞</span> Infinit</button></div></div>`).join('')}
+ <div class="row"><button class="btn sm y" type="button" data-k="${g.k}" data-m="fix">★ Imprescindibles <small style="opacity:.75">(${g.n})</small></button><button class="btn sm" type="button" data-k="${g.k}" data-m="inf"><span class="inf-badge">∞</span> Frases noves</button></div></div>`).join('')}
 $('#games').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)startGame(b.dataset.k,b.dataset.m)});
 
 /* ===== FITXES ===== */
@@ -760,12 +898,13 @@ function renderFx(){
 $('#fx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.more!=null){const gi=+b.dataset.more,box=b.closest('.more').querySelector('.mbox');const kind=FXGEN[gi];
   const gen=kind==='formal'?()=>fromGen(G.genFormal()):kind==='pronom'?()=>fromGen(G.genPronom()):()=>{const x=G.combo();return {q:GM(x.q),a:x.a,acc:x.acc,ex:x.ex,inf:x.inf,o:x.o}};
-  b.style.display='none';quiz(box,{title:'Més frases',total:Infinity,typed:kind!=='pronom',next:gen,again:()=>{b.click()}});return}
+  b.style.display='none';quiz(box,{title:'Més frases',kind:kind==='formal'?'formal':kind==='pronom'?'pronom':'combi',total:Infinity,typed:kind!=='pronom',next:gen,again:()=>{b.click()}});return}
  if(!b.dataset.c&&!b.dataset.s)return;const [gi,ii]=(b.dataset.c||b.dataset.s).split(',').map(Number);const x=FX[gi].it[ii],id=`f${gi}_${ii}`;
  const sol=`<div class="sol"><b>${esc(ap(x[1][0]))}</b> · ${esc(x[2])}</div>`;
  if(b.dataset.s){$('#'+id+'s').innerHTML=sol;return}
  const v=norm($('#'+id).value);if(!v)return;const good=x[1].some(a=>norm(a)===v);
- $('#'+id+'r').innerHTML=good?'<span class="res-ok">✓ Correcte</span>':'<span class="res-ko" style="text-decoration:none">✗ Torna-hi</span>';
+ sfx(good?'ok':'ko');$('#'+id+'r').innerHTML=good?'<span class="res-ok">✓ Correcte</span>':'<span class="res-ko" style="text-decoration:none">✗ Torna-hi</span>';
+ if(!good){const it={a:x[1][0],acc:x[1],ex:x[2]};$('#'+id+'s').innerHTML=`<div class="fb ko" style="margin-top:8px">${whyHtml($('#'+id).value,it,gi===4?'formal':'combi').replace(/<div class="right">[\s\S]*?<\/div>/,'<div class="right">Pensa-hi i torna-ho a escriure. Si t’encalles, prem «Solució».</div>')}</div>`;$('#'+id).select()}
  $('#'+id).style.borderColor=good?'var(--grn)':'var(--red)';
  if(good){gain(10,b);delete store.wrong['F'+gi+'_'+ii];$('#'+id+'s').innerHTML=sol}else store.wrong['F'+gi+'_'+ii]=1;save()});
 $('#fx').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.id.startsWith('f')){const b=e.target.parentNode.querySelector('[data-c]');b&&b.click()}});
@@ -778,13 +917,16 @@ function renderAn(){$('#an').innerHTML='<h3 style="margin:0 0 14px">Les 10 impre
 let anN=0,anOk=0,anSt=0;
 function newAn(){const s=G.genAnalisi().map(([t,f])=>[t,f==='Verb'?'Verb (nucli)':f]);ANS.g=s;$('#anGen').innerHTML=anCard(s,'g',esc(s.map(c=>c[0]).join(' ').replace(/^./,c=>c.toUpperCase()))+'.').replace('class="card" style="margin-bottom:16px"','style="margin-top:12px"');}
 function checkAn(i,root){const s=ANS[i];let ok=0;const cells=root.querySelectorAll(`.chunk[data-i="${i}"]`);
- cells.forEach((el,j)=>{const g=el.querySelector('select').value===s[j][1];el.classList.toggle('ok',g);el.classList.toggle('ko',!g);el.querySelector('.sol2').textContent=g?'':'→ '+s[j][1];if(g)ok++});
- const all=ok===s.length;root.querySelector(`[data-a="${i}"]`).parentNode.querySelector('.ares').innerHTML=`<b>${ok}/${s.length}</b> ${all?'· Perfecte! ✓':''}`;
+ cells.forEach((el,j)=>{const g=el.querySelector('select').value===s[j][1];el.classList.toggle('ok',g);el.classList.toggle('ko',!g);el.querySelector('.sol2').textContent=g?'':'→ '+s[j][1];el.title=g?'':s[j][1]+': '+(FDEF[s[j][1]]||'');if(g)ok++});
+ const all=ok===s.length;sfx(all?'ok':'ko');const bad=[];cells.forEach((el,j)=>{const v=el.querySelector('select').value;if(v!==s[j][1])bad.push(`<li><b>«${esc(s[j][0])}»</b>${v?' no és '+esc(v):''} → és <b>${esc(s[j][1])}</b>: ${esc(FDEF[s[j][1]]||'')}</li>`)});
+ const host=root.querySelector(`[data-a="${i}"]`).parentNode;host.querySelector('.ares').innerHTML=`<b>${ok}/${s.length}</b> ${all?'· Perfecte! ✓':''}`;
+ let w=host.parentNode.querySelector('.anwhy');if(!w){w=document.createElement('div');w.className='anwhy';host.after(w)}
+ w.innerHTML=all?'':`<div class="fb ko" style="margin-top:12px"><div class="why"><div class="wh">Per què?</div><ul>${bad.join('')}</ul><div class="right">🔁 Canvia les que estan en vermell i torna a prémer Comprova.</div></div></div>`;
  return all}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=b.dataset.a;const root=i==='g'?$('#anGen'):$('#an');
  if(i==='g'&&b.dataset.n){newAn();return}
  const all=checkAn(i,root);if(all)gain(15,b);
- if(i==='g'){anN++;if(all){anOk++;anSt++;bestStreak(anSt)}else anSt=0;$('#anCount').textContent=anOk+' / '+anN+' perfectes';$('#anStreak').textContent='🔥 '+anSt;b.textContent='Oració nova →';b.dataset.n=1}});
+ if(i==='g'){anN++;if(all){anOk++;anSt++;bestStreak(anSt)}else anSt=0;$('#anCount').textContent=anOk+' / '+anN+' perfectes';$('#anStreak').textContent='🔥 '+anSt;if(all){b.textContent='Oració nova →';b.dataset.n=1}}});
 
 /* ===== TARGETES ===== */
 let fi=0,fb=false;
@@ -844,6 +986,7 @@ function renderProg(){const L=[['funcio','Quina funció'],['pronom','Quin pronom
 $('#errBtn').onclick=()=>{const all=shuf(ALL().filter(x=>store.wrong[x.id]));if(!all.length)return;location.hash='jocs';setTimeout(()=>{$('#jmenu').style.display='none';quiz($('#jplay'),{title:'Repàs d’errors',total:all.length,next:listNext(all),again:()=>$('#errBtn').click(),back:jmenu})},0)};
 $('#resetBtn').onclick=()=>{if(!$('#resetBtn').dataset.sure){$('#resetBtn').dataset.sure=1;$('#resetBtn').textContent='Segur? Torna a prémer';return}store={best:{},wrong:{},xp:0,streak:0,inf:{},plan:{},pod:{},cards:{},answered:0};save();delete $('#resetBtn').dataset.sure;$('#resetBtn').textContent='Esborra el progrés';renderHud();renderProg();renderPlan();jmenu();simIntro();renderEps();renderFl()};
 
+$('#mute').onclick=()=>{store.mute=!store.mute;save();renderMute();if(!store.mute)sfx('ok')};
 /* ===== TEMA ===== */
 const applyTheme=()=>{if(store.theme)document.documentElement.dataset.theme=store.theme;else delete document.documentElement.dataset.theme};
 $('#theme').onclick=()=>{const dark=store.theme?store.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;store.theme=dark?'light':'dark';save();applyTheme()};
@@ -852,7 +995,7 @@ $('#theme').onclick=()=>{const dark=store.theme?store.theme==='dark':matchMedia(
 const VIEWS=['inici','jocs','fitxes','analisi','targetes','podcast','simulacre','teoria'];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inici';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v));const a=$('#nav a[aria-current=true]');a&&a.scrollIntoView({block:'nearest',inline:'nearest'});if(v!=='podcast'&&!aud.paused)aud.pause()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
-applyTheme();renderMachine();jmenu();renderFx();renderAn();newAn();renderFl();renderSpeed();loadEp(0,false);simIntro();renderPlan();renderProg();renderHud();route();
+applyTheme();renderMute();renderMachine();jmenu();renderFx();renderAn();newAn();renderFl();renderSpeed();loadEp(0,false);simIntro();renderPlan();renderProg();renderHud();route();
 }
 </script>
 </body>
