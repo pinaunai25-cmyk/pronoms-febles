@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronoms febles: entrenament</title>
+<meta name="claude:search" content="Web d’estudi interactiva en català per preparar un examen de pronoms febles i complements del verb. Té jocs amb preguntes imprescindibles i un mode infinit de frases generades, les fitxes de classe corregides amb pràctica extra, anàlisi sintàctica, targetes, un pòdcast amb dues veus catalanes naturals i transcripció sincronitzada, i un simulacre d’examen amb nota. Disseny groc, vermell i negre amb punts d’experiència i ratxes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF6E9,#14111A);--bg2:light-dark(#F4ECD6,#1D1925);--card:light-dark(#FFFFFF,#24202D);--ink:light-dark(#1D1A24,#F4EFE4);--soft:light-dark(#5A5363,#BDB5C9);--line:light-dark(#1D1A24,#0A080D);--hair:light-dark(#E6DCC3,#3A3446);
+--yel:#F6C90E;--yel2:light-dark(#FFF3B8,#3B3210);--red:#D7263D;--red2:light-dark(#FFE1E5,#45161E);--blue:#2F5BEA;--blue2:light-dark(#E3EAFF,#18234A);--grn:#18A058;--grn2:light-dark(#DDF5E7,#123A25);--vio:#7B4FE0;--vio2:light-dark(#EEE6FF,#2A1E4A);--org:#F2742B;--org2:light-dark(#FFE9DB,#43230F);
+--sh:5px 5px 0 var(--line);--sh2:3px 3px 0 var(--line);--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip;
+background-image:radial-gradient(light-dark(#E7DCC0,#2A2533) 1.2px,transparent 1.3px);background-size:22px 22px}
+h1,h2,h3,.disp{font-family:Rubik,Verdana,sans-serif;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.6vw,44px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(16px,4vw)}
+.muted{color:var(--soft)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ---------- barra superior ---------- */
+.top{position:sticky;top:0;z-index:20;background:#1D1A24;color:#F4EFE4;border-bottom:3px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:none}
+.logo .t{background:var(--yel);color:#1D1A24;font:800 18px Rubik,sans-serif;padding:6px 10px;border-radius:10px;border:2.5px solid #000;box-shadow:2px 2px 0 var(--red);transform:rotate(-4deg)}
+.logo b{font:800 19px Rubik,sans-serif;white-space:nowrap}
+.hud{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.lvl{display:flex;align-items:center;gap:8px;font:700 14px Rubik,sans-serif}
+.lvl .badge{width:34px;height:34px;border-radius:50%;background:var(--yel);color:#1D1A24;display:grid;place-items:center;font-weight:900;border:2.5px solid #000}
+.lvl .xpbar{width:90px;height:9px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.lvl .xpbar i{display:block;height:100%;background:var(--yel);border-radius:9px;transition:width .5s}
+.pill{display:flex;align-items:center;gap:5px;background:#ffffff14;border-radius:999px;padding:5px 11px;font:700 14px Rubik,sans-serif}
+.iconbtn{background:#ffffff14;color:#F4EFE4;border:0;border-radius:999px;width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:hover{background:#ffffff2a}
+nav.tabs{background:var(--bg);border-bottom:2.5px solid var(--line);position:sticky;top:63px;z-index:19}
+nav.tabs .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,4vw);max-width:1140px;margin:0 auto;scrollbar-width:none}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;font:700 15px Rubik,sans-serif;padding:8px 14px;border-radius:999px;border:2.5px solid transparent;min-height:42px}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current=true]{background:var(--yel);color:#1D1A24;border-color:var(--line);box-shadow:var(--sh2)}
+nav.tabs svg{width:18px;height:18px}
+@media (max-width:640px){.logo b,.lvl .xpbar,.pill.hide-s{display:none}nav.tabs{top:59px}}
+
+main{padding:30px 0 80px}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- peces ---------- */
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--bg);border:2.5px solid var(--line);border-radius:14px;padding:11px 18px;font:700 16px Rubik,sans-serif;cursor:pointer;box-shadow:var(--sh2);transition:transform .08s,box-shadow .08s;min-height:46px;text-decoration:none}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.y{background:var(--yel);color:#1D1A24}
+.btn.r{background:var(--red);color:#fff}
+.btn.w{background:var(--card);color:var(--ink)}
+.btn.sm{padding:7px 12px;min-height:38px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tag{display:inline-block;font:800 12px Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:7px;border:2px solid var(--line);background:var(--yel);color:#1D1A24}
+.kicker{font:800 13px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.sec-h p{max-width:640px;margin:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--yel);color:#1D1A24;border:3px solid var(--line);border-radius:28px;box-shadow:8px 8px 0 var(--line);padding:clamp(24px,5vw,54px);overflow:hidden;margin-bottom:34px}
+.hero:before{content:"";position:absolute;right:-8%;top:0;bottom:0;width:46%;background:repeating-linear-gradient(90deg,var(--red) 0 34px,transparent 34px 68px);transform:skewX(-12deg);opacity:.95}
+.hero .in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(40px,7.2vw,82px);font-weight:900;line-height:.95;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:#1D1A24;color:var(--yel);padding:0 .18em;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+.hero p{font-size:19px;max-width:520px;font-weight:600}
+.puzzle{display:grid;gap:14px;justify-items:center}
+.puzzle .eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{font:900 clamp(26px,4vw,40px) Rubik,sans-serif;background:#fff;color:#1D1A24;border:3px solid #000;border-radius:16px;padding:8px 18px;box-shadow:5px 5px 0 #000;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.tile.k{background:#1D1A24;color:var(--yel);box-shadow:5px 5px 0 var(--red)}
+.op{font:900 34px Rubik,sans-serif;color:#1D1A24;animation:pop .6s both}
+.tile:nth-child(3){animation-delay:.15s}.op:nth-child(4){animation-delay:.3s}.tile:nth-child(5){animation-delay:.45s}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}
+.puzzle .cap{background:#fff;border:2.5px solid #000;border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px}
+@media (max-width:820px){.hero .in{grid-template-columns:1fr}.hero:before{width:30%;opacity:.35}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-6px 0 34px}
+.stat{background:var(--card);border:2.5px solid var(--line);border-radius:16px;box-shadow:var(--sh2);padding:14px 16px}
+.stat b{display:block;font:900 30px Rubik,sans-serif}
+.stat span{font-size:14px;color:var(--soft);font-weight:700}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- màquina ---------- */
+.machine{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+@media (max-width:860px){.machine{grid-template-columns:1fr}}
+.machine h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:16px 0 8px}
+.machine h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:2px solid var(--line);background:var(--card);border-radius:11px;padding:7px 12px;cursor:pointer;font-weight:700;font-size:15px;min-height:40px}
+.chips button:hover{background:var(--yel2)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.out{background:#1D1A24;color:#F4EFE4;border:2.5px solid var(--line);border-radius:var(--r);box-shadow:6px 6px 0 var(--red);padding:26px;display:flex;flex-direction:column;justify-content:center;min-height:280px}
+.out .res{font:900 clamp(40px,6vw,64px) Rubik,sans-serif;color:var(--yel);margin:6px 0 12px;line-height:1}
+.out .inf{color:#FF9AA8;font-weight:700}
+:root .out p{color:#E7E1F0}
+
+/* ---------- pla ---------- */
+.plan{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:center;background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--sh2)}
+.step input{width:26px;height:26px;accent-color:var(--grn);cursor:pointer}
+.step .tm{font:800 14px Rubik,sans-serif;background:var(--yel2);border:2px solid var(--line);border-radius:9px;padding:4px 8px;white-space:nowrap}
+.step.done{opacity:.6}.step.done h3{text-decoration:line-through}
+.step h3{margin:0;font-size:18px}.step p{margin:0;font-size:15px;color:var(--soft)}
+@media (max-width:600px){.step{grid-template-columns:auto 1fr}.step .tm{grid-column:2}.step .go{grid-column:1/-1}}
+
+/* ---------- jocs ---------- */
+.game{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;overflow:hidden}
+.game .ic{width:54px;height:54px;border-radius:14px;border:2.5px solid var(--line);display:grid;place-items:center;font:900 22px Rubik,sans-serif;box-shadow:var(--sh2);color:#1D1A24}
+.game h3{margin:6px 0 0;font-size:23px}
+.game p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.game .best{font:700 14px Rubik,sans-serif}
+.game .row .btn{flex:1}
+.inf-badge{font:900 18px Rubik,sans-serif}
+
+.play{max-width:820px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qhead .ttl{font:800 18px Rubik,sans-serif}
+.counters{display:flex;gap:8px;flex-wrap:wrap}
+.counters span{font:800 14px Rubik,sans-serif;background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:4px 10px}
+.counters .fire{background:var(--org2)}
+.bar{height:12px;border-radius:12px;background:var(--bg2);border:2px solid var(--line);overflow:hidden;margin:4px 0 20px}
+.bar i{display:block;height:100%;background:var(--grn);transition:width .4s}
+.q{font:700 clamp(22px,3.4vw,30px)/1.3 Rubik,sans-serif;margin:8px 0 22px}
+.q u.m{text-decoration:none;background:var(--yel);color:#1D1A24;padding:1px 8px;border-radius:8px;border:2px solid var(--line);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.q u.m+u.m{background:#9FD8FF}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.opts{grid-template-columns:1fr}}
+.opts button{text-align:left;display:flex;gap:12px;align-items:center;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;font:700 18px 'Nunito Sans',sans-serif;cursor:pointer;box-shadow:var(--sh2);transition:transform .08s,background .15s;min-height:58px}
+.opts button:hover{transform:translate(-1px,-1px);background:var(--yel2)}
+.opts button kbd{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:800 13px Rubik,sans-serif;background:var(--bg2)}
+.opts button.ok{background:var(--grn2);border-color:var(--grn);animation:bump .3s}
+.opts button.ko{background:var(--red2);border-color:var(--red);animation:shake .35s}
+.opts[data-done] button{cursor:default}
+@keyframes bump{50%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.typed{display:flex;gap:10px;flex-wrap:wrap}
+.typed input{flex:1 1 260px;border:2.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:19px;background:var(--card);box-shadow:inset 2px 2px 0 #0001}
+.typed input.ok{border-color:var(--grn);background:var(--grn2)}.typed input.ko{border-color:var(--red);background:var(--red2)}
+.fb{margin-top:18px;border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;animation:fade .25s}
+.fb.ok{background:var(--grn2)}.fb.ko{background:var(--red2)}.fb.warn{background:var(--yel2)}
+.fb b{font-family:Rubik,sans-serif}
+.score{font:900 96px Rubik,sans-serif;line-height:1;margin:6px 0}
+.review{border-top:2px dashed var(--hair);padding:12px 0}
+.res-ok{color:var(--grn);font-weight:800}.res-ko{color:var(--red);font-weight:800;text-decoration:line-through}
+.xpfloat{position:fixed;z-index:60;font:900 22px Rubik,sans-serif;color:var(--grn);pointer-events:none;animation:up 1s ease-out forwards;text-shadow:2px 2px 0 var(--card)}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);border:2.5px solid var(--line);border-radius:14px;padding:12px 18px;font:800 16px Rubik,sans-serif;box-shadow:5px 5px 0 var(--yel);animation:fade .3s}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:80;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ---------- fitxes ---------- */
+details.box{background:var(--card);border:2.5px solid var(--line);border-radius:var(--r);box-shadow:var(--sh2);margin-bottom:14px;overflow:hidden}
+details.box>summary{list-style:none;cursor:pointer;padding:16px 20px;font:800 19px Rubik,sans-serif;display:flex;gap:12px;align-items:center}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:after{content:"+";margin-left:auto;font-size:26px;line-height:1;transition:transform .2s}
+details.box[open]>summary:after{transform:rotate(45deg)}
+details.box>summary .num{flex:none;width:38px;height:38px;border-radius:10px;background:var(--yel);color:#1D1A24;border:2px solid var(--line);display:grid;place-items:center}
+details.box .body{padding:4px 20px 20px}
+.ex{padding:14px 0;border-top:2px dashed var(--hair)}
+.ex .s{font-weight:700;margin-bottom:8px}
+.ex input{flex:1 1 220px;border:2px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--bg)}
+.note{margin-top:8px;background:var(--yel2);border:2px solid var(--line);border-left:8px solid var(--yel);border-radius:10px;padding:8px 12px;font-size:15px}
+.note:before{content:"La teva fitxa · ";font-weight:800}
+.sol{margin-top:8px;background:var(--grn2);border-radius:10px;padding:8px 12px;font-size:15px}
+.more{margin-top:16px;background:var(--blue2);border:2.5px solid var(--line);border-radius:14px;padding:16px}
+.more .q{font-size:22px;margin:6px 0 12px}
+
+/* ---------- anàlisi ---------- */
+.an-s{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chunk{display:flex;flex-direction:column;gap:6px;background:var(--bg2);border:2.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.chunk b{font-size:18px}
+.chunk select{border:2px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--card);font-weight:700;font-size:15px}
+.chunk.ok{background:var(--grn2);border-color:var(--grn)}.chunk.ko{background:var(--red2);border-color:var(--red)}
+.chunk .sol2{font-size:13px;font-weight:800;color:var(--red)}
+.tree{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tree span{font:700 13px Rubik,sans-serif;padding:3px 8px;border-radius:7px;border:2px solid var(--line)}
+
+/* ---------- targetes ---------- */
+.flip{perspective:1400px;max-width:680px;margin:0 auto;height:320px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.b .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--line);border-radius:24px;box-shadow:8px 8px 0 var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;font:800 clamp(22px,3.6vw,32px)/1.25 Rubik,sans-serif}
+.flip .f{background:var(--card)}
+.flip .bk{background:var(--yel);color:#1D1A24;transform:rotateY(180deg);font-size:clamp(20px,3vw,28px)}
+.flip small{display:block;margin-top:16px;font:700 14px 'Nunito Sans',sans-serif;color:var(--soft)}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--hair)}.dots i.on{background:var(--red)}.dots i.k{background:var(--grn)}
+
+/* ---------- pòdcast ---------- */
+.pod{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.pod{grid-template-columns:1fr}}
+.eps{display:grid;gap:10px}
+.ep{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;text-align:left;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;box-shadow:var(--sh2)}
+.ep .cv{width:52px;height:52px;border-radius:11px;border:2px solid var(--line);display:grid;place-items:center;font:900 22px Rubik,sans-serif;color:#1D1A24}
+.ep b{display:block;font:800 15.5px/1.2 Rubik,sans-serif}
+.ep span{font-size:13px;color:var(--soft);font-weight:700}
+.ep[aria-current=true]{background:var(--yel);color:#1D1A24;box-shadow:var(--sh)}.ep[aria-current=true] span:not(.cv){color:#1D1A24}.ep[aria-current=true] .cv{box-shadow:0 0 0 3px var(--yel)}
+.ep .done{color:var(--grn)}
+.player{background:#1D1A24;color:#F4EFE4;border:3px solid var(--line);border-radius:24px;box-shadow:8px 8px 0 var(--red);padding:22px;overflow:hidden;position:relative}
+.player .art{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.player .cover{flex:none;width:96px;height:96px;border-radius:18px;border:3px solid #000;background:var(--yel);display:grid;place-items:center;position:relative;overflow:hidden}
+.player .cover:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--red) 0 12px,transparent 12px 24px);opacity:.9;clip-path:polygon(55% 0,100% 0,100% 100%,40% 100%)}
+.player .cover b{position:relative;font:900 40px Rubik,sans-serif;color:#1D1A24;background:var(--yel);border-radius:10px;padding:0 6px}
+.player h3{font-size:clamp(22px,3vw,28px);margin:2px 0 4px;color:#fff}
+.player .sub{color:#CFC6DD;font-weight:600}
+.hosts{display:flex;gap:8px;margin-top:8px}
+.av{display:inline-flex;align-items:center;gap:6px;font:700 13px Rubik,sans-serif;background:#ffffff14;border-radius:999px;padding:3px 10px 3px 3px}
+.av i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#1D1A24;border:2px solid #000}
+.av.M i,.ln.M .who{background:var(--yel)}.av.G i,.ln.G .who{background:#9FD8FF}
+.av.speaking{background:#ffffff33}
+.wave{display:flex;gap:3px;align-items:end;height:30px;margin:6px 0 4px}
+.wave i{flex:1;background:var(--yel);border-radius:3px;height:20%;transition:height .2s}
+.player.playing .wave i{animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{0%{height:15%}100%{height:100%}}
+.seek{display:flex;align-items:center;gap:10px;font:700 13px Rubik,sans-serif;color:#CFC6DD}
+.seek input{flex:1;accent-color:var(--yel);height:6px}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px;flex-wrap:wrap}
+.ctrls .pp{width:70px;height:70px;border-radius:50%;background:var(--yel);border:3px solid #000;box-shadow:4px 4px 0 var(--red);display:grid;place-items:center;cursor:pointer}
+.ctrls .pp svg{width:30px;height:30px}
+.ctrls .sk{background:#ffffff14;border:0;border-radius:999px;color:#fff;padding:10px 14px;font:800 14px Rubik,sans-serif;cursor:pointer;min-height:44px}
+.ctrls .sk:hover{background:#ffffff2a}
+.speed{display:flex;gap:4px;justify-content:center}
+.speed button{background:transparent;border:2px solid #ffffff33;color:#fff;border-radius:9px;padding:4px 9px;font:800 13px Rubik,sans-serif;cursor:pointer;min-height:34px}
+.speed button[aria-pressed=true]{background:#fff;color:#1D1A24}
+.trans{margin-top:18px;background:var(--card);border:2.5px solid var(--line);border-radius:20px;box-shadow:var(--sh2);max-height:460px;overflow:auto;padding:10px;scroll-behavior:smooth}
+.ln{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px;border-radius:12px;cursor:pointer;transition:background .2s,opacity .2s;opacity:.62}
+.ln:hover{background:var(--bg2);opacity:1}
+.ln .who{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:900 14px Rubik,sans-serif;color:#1D1A24}
+.ln .tx{font-size:17px}
+.ln .tx small{display:block;font:800 12px Rubik,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.ln.on{background:var(--yel2);opacity:1;box-shadow:inset 4px 0 0 var(--red)}
+.ln.on .tx{font-weight:700}
+
+/* ---------- teoria ---------- */
+table.stack{width:100%;border-collapse:separate;border-spacing:0;border:2.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.stack th{background:var(--ink);color:var(--bg);text-align:left;padding:10px 12px;font:800 15px Rubik,sans-serif}
+.stack td{padding:10px 12px;border-top:2px solid var(--hair)}
+.stack td.pr{font:800 18px Rubik,sans-serif;color:var(--red)}
+@media (max-width:640px){.stack thead{display:none}.stack tr{display:block;border-top:2.5px solid var(--line)}.stack td{display:block;border:0;padding:4px 12px}.stack td:before{content:attr(data-l)" · ";font-weight:800;color:var(--soft);font-size:13px}}
+.big-link{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px 22px;margin-bottom:20px}
+.big-link b{font:900 22px Rubik,sans-serif;display:block}
+.foot{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 0}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a class="logo" href="#inici" aria-label="Inici"><span class="t">l’hi</span><b>Pronoms a punt</b></a>
+<div class="hud">
+<div class="lvl" title="Nivell i punts d’experiència"><span class="badge" id="hlvl">1</span><span><span id="hxp">0 XP</span><span class="xpbar"><i id="hbar" style="width:0"></i></span></span></div>
+<span class="pill hide-s" title="Millor ratxa">🔥 <span id="hstreak">0</span></span>
+<button class="iconbtn" id="theme" type="button" aria-label="Canvia entre mode clar i fosc"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></div></div>
+<nav class="tabs" aria-label="Seccions"><div class="scroll" id="nav">
+<a href="#inici"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Inici</a>
+<a href="#jocs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg>Jocs</a>
+<a href="#fitxes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2h9l5 5v15H6z"/><path d="M9 13l2 2 4-4"/></svg>Fitxes</a>
+<a href="#analisi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v6M12 9l-7 6M12 9l7 6M5 15v4M19 15v4M12 9v10"/></svg>Anàlisi</a>
+<a href="#targetes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>Targetes</a>
+<a href="#podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Pòdcast</a>
+<a href="#simulacre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Simulacre</a>
+<a href="#teoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Teoria</a>
+</div></nav>
+<main class="wrap">
+
+<section class="view" id="v-inici">
+<div class="hero"><div class="in">
+<div>
+<span class="tag" style="background:#fff">Examen de demà · Pronoms febles</span>
+<h1 style="margin-top:14px">Treu un <em>10</em> en pronoms febles</h1>
+<p>Jocs amb frases infinites, les teves fitxes corregides, un pòdcast amb veus catalanes reals i un simulacre d’examen. Tot en un sol lloc.</p>
+<div class="row" style="margin-top:20px"><a class="btn" href="#jocs">Comença a jugar →</a><a class="btn w" href="#podcast">🎧 Escolta el pòdcast</a></div>
+</div>
+<div class="puzzle" aria-hidden="true">
+<div class="eq"><span class="tile">li</span><span class="op">+</span><span class="tile">el</span><span class="op">=</span><span class="tile k">l’hi</span></div>
+<div class="eq"><span class="tile">li</span><span class="op">+</span><span class="tile">en</span><span class="op">=</span><span class="tile k">li’n</span></div>
+<span class="cap">SE · 2a · 1a · CI · CD · HO · EN · HI</span>
+</div>
+</div></div>
+
+<div class="stats" id="stats"></div>
+
+<div class="sec-h"><div><div class="kicker">Eina</div><h2>La màquina de pronoms</h2></div><p class="muted">Tria els pronoms i on va el verb: et dona la forma correcta, com la taula de combinacions de classe.</p></div>
+<div class="machine">
+<div class="card">
+<h3>Primer pronom</h3><div class="chips" id="m1"></div>
+<h3>Segon pronom</h3><div class="chips" id="m2"></div>
+<h3>Posició respecte del verb</h3><div class="chips" id="m3"></div>
+</div>
+<div class="out" aria-live="polite"><div style="color:#CFC6DD;font:800 13px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.1em" id="mlab"></div><div class="res" id="mres"></div><p id="mwhy"></p><p class="inf" id="minf"></p></div>
+</div>
+
+<div class="sec-h" style="margin-top:44px"><div><div class="kicker">Avui</div><h2>Pla per a aquesta nit</h2></div><p class="muted">Marca cada pas quan l’acabis. Dues hores i ben preparat.</p></div>
+<div class="plan" id="plan"></div>
+
+<div class="sec-h" style="margin-top:44px"><div><div class="kicker">Notes</div><h2>El teu progrés</h2></div>
+<div class="row"><button class="btn y sm" id="errBtn" type="button">Repassa els errors</button><button class="btn w sm" id="resetBtn" type="button">Esborra el progrés</button></div></div>
+<div class="grid" id="prog"></div>
+</section>
+
+<section class="view" id="v-jocs">
+<div id="jmenu">
+<div class="sec-h"><div><div class="kicker">Practica</div><h2>Jocs</h2></div><p class="muted">Cada joc té les <b>imprescindibles</b> (les preguntes clau, fetes a mà) i un mode <b>∞ infinit</b> amb frases noves cada vegada. Tecles 1–4 per respondre, Enter per seguir.</p></div>
+<div class="grid" id="games"></div>
+</div>
+<div id="jplay" class="play"></div>
+</section>
+
+<section class="view" id="v-fitxes">
+<div class="sec-h"><div><div class="kicker">Classe</div><h2>Les teves fitxes, corregides</h2></div><p class="muted">Escriu la resposta i prem Comprova. La nota groga marca on t’havies equivocat a la fitxa. A sota de cada exercici, <b>∞ més frases com aquestes</b>.</p></div>
+<div id="fx"></div>
+</section>
+
+<section class="view" id="v-analisi">
+<div class="sec-h"><div><div class="kicker">Sintaxi</div><h2>Anàlisi de l’oració</h2></div><p class="muted">Tria la funció de cada tros. Primer les 10 de classe; després, tantes oracions noves com vulguis.</p></div>
+<div class="card" style="margin-bottom:22px;background:var(--blue2)"><div class="row" style="justify-content:space-between"><div><span class="tag" style="background:#9FD8FF">∞ Infinit</span><h3 style="margin:8px 0 0">Oració nova</h3></div><div class="counters"><span id="anCount">0 fetes</span><span class="fire" id="anStreak">🔥 0</span></div></div><div id="anGen"></div></div>
+<div id="an"></div>
+</section>
+
+<section class="view" id="v-targetes">
+<div class="sec-h"><div><div class="kicker">Memòria</div><h2>Targetes</h2></div><p class="muted">Toca la targeta (o prem espai) per girar-la. Marca «La sé» i només et tornaran a sortir les que falten.</p></div>
+<div class="flip" id="fl" role="button" tabindex="0" aria-label="Gira la targeta"><div class="in"><div class="f" id="flf"></div><div class="bk" id="flb"></div></div></div>
+<div class="dots" id="fld"></div>
+<div class="row" style="justify-content:center;margin-top:18px"><button class="btn w" id="flp" type="button">←</button><button class="btn r" id="flno" type="button">Encara no</button><button class="btn" id="flok" type="button" style="background:var(--grn);color:#fff">La sé ✓</button><button class="btn w" id="fln2" type="button">→</button><button class="btn w sm" id="fls" type="button">Barreja</button></div>
+</section>
+
+<section class="view" id="v-podcast">
+<div class="sec-h"><div><div class="kicker">Escolta</div><h2>Pronoms a punt · el pòdcast</h2></div><p class="muted">Sis episodis curts amb la Meritxell i en Guillem. Toca qualsevol frase de la transcripció per anar-hi.</p></div>
+<div class="pod">
+<div class="eps" id="peps"></div>
+<div>
+<div class="player" id="player">
+<div class="art"><div class="cover"><b id="pnum">1</b></div><div><div style="font:800 12px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--yel)" id="pkick">Episodi 1</div><h3 id="ptitle"></h3><div class="sub" id="psub"></div>
+<div class="hosts"><span class="av M" id="avM"><i>M</i>Meritxell</span><span class="av G" id="avG"><i>G</i>Guillem</span></div></div></div>
+<div class="wave" aria-hidden="true" id="wave"></div>
+<div class="seek"><span id="pcur">0:00</span><input type="range" id="pseek" min="0" max="100" step="0.1" value="0" aria-label="Posició de l’episodi"><span id="pdur">0:00</span></div>
+<div class="ctrls"><button class="sk" id="pback" type="button" aria-label="Enrere 10 segons">−10 s</button><button class="pp" id="pplay" type="button" aria-label="Reprodueix"><svg viewBox="0 0 24 24" id="ppic"><path d="M7 4l13 8-13 8z" fill="#1D1A24"/></svg></button><button class="sk" id="pfwd" type="button" aria-label="Endavant 10 segons">+10 s</button></div>
+<div class="speed" id="pspeed"></div>
+<audio id="aud" preload="metadata"></audio>
+</div>
+<div class="trans" id="ptr" aria-label="Transcripció"></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-simulacre">
+<div class="sec-h"><div><div class="kicker">Prova final</div><h2>Simulacre d’examen</h2></div></div>
+<div id="sim" class="play"></div>
+</section>
+
+<section class="view" id="v-teoria">
+<div class="sec-h"><div><div class="kicker">Repàs</div><h2>Teoria ràpida</h2></div><p class="muted">El que has de saber de memòria. La teoria completa és a la presentació.</p></div>
+<a class="big-link" href="https://claude.ai/artifact/6EhwCAzhkmqAqHLAdyzYHr" target="_blank" rel="noopener"><span style="font-size:34px">▶</span><span><b>Obre la presentació de teoria</b>22 diapositives: complements, formes, combinacions i errors típics.</span></a>
+<details class="box" open><summary><span class="num">1</span>Quin pronom per a cada funció</summary><div class="body">
+<table class="stack"><thead><tr><th>Funció</th><th>Cas</th><th>Pronom</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>Subjecte</td><td>indeterminat</td><td class="pr">en</td><td>Han arribat paquets → N’han arribat</td></tr>
+<tr><td>CD</td><td>determinat</td><td class="pr">el, la, els, les</td><td>Demano el llibre → El demano</td></tr>
+<tr><td>CD</td><td>indeterminat o amb número</td><td class="pr">en</td><td>Demano dos llibres → En demano dos</td></tr>
+<tr><td>CD</td><td>neutre o oració</td><td class="pr">ho</td><td>Vull que vinguis → Ho vull</td></tr>
+<tr><td>CI</td><td>singular · plural</td><td class="pr">li · els</td><td>Li dono · Els dono</td></tr>
+<tr><td>CRV</td><td>amb de · altres</td><td class="pr">en · hi</td><td>En parla · Hi confio</td></tr>
+<tr><td>Atribut</td><td>determinat · no determinat</td><td class="pr">el, la… · ho</td><td>L’és · Ho és</td></tr>
+<tr><td>Predicatiu</td><td>dir-se, fer-se, elegir, nomenar · altres</td><td class="pr">en · hi</td><td>Se’n diu · Hi camina</td></tr>
+<tr><td>CC</td><td>lloc amb de · resta i tots els de manera</td><td class="pr">en · hi</td><td>En vinc · Hi camina</td></tr>
+<tr><td>CN</td><td>amb de</td><td class="pr">en</td><td>En veig el cim</td></tr>
+</tbody></table></div></details>
+<details class="box"><summary><span class="num">2</span>Col·locació i formes</summary><div class="body">
+<p><b>Darrere</b> amb imperatiu, gerundi i infinitiu. <b>Davant o darrere</b> amb perífrasi (mai als dos llocs). <b>Davant</b> amb la resta.</p>
+<p><b>Reforçada</b> davant de consonant (el compro) · <b>Elidida</b> davant de vocal o h (l’hem vist) · <b>Plena</b> darrere de consonant o u (inflar-lo, treu-ne) · <b>Reduïda</b> darrere de vocal (renta’l).</p></div></details>
+<details class="box"><summary><span class="num">3</span>Combinacions</summary><div class="body">
+<p>Ordre: <b>SE + 2a + 1a + CI + CD + HO + EN + HI</b>. Apòstrof tan a la dreta com puguis: <i>me l’enduré, se n’han anat</i>.</p>
+<p><b>li → hi</b> davant de CD determinat: l’hi, la hi, els hi, les hi. Amb ho i en no: li ho, li’n.</p>
+<p>Formal: <b>la hi</b> i <b>li ho</b>, sense apòstrof. <b>L’hi</b> per a «la hi» o «li ho» i <b>n’hi</b> per a «li’n» són informals.</p>
+<p>Impossibles: hi+hi, ne+ne, ho+hi, ho+ne. Lo, los, ne s’escriuen el, els, en darrere d’un altre pronom: <i>dueu-vos-el</i>.</p></div></details>
+</section>
+<p class="foot">El progrés es desa en aquest navegador. Veus del pòdcast: Meritxell i Guillem (Cartesia).</p>
+</main>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="gen.js"></script>
+<script>
+{
+const G=window.GEN;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mark=s=>esc(s).replace(/\[(.+?)\]/g,'<u class="m">$1</u>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/\s*-\s*/g,'-').replace(/\s*'\s*/g,"'").replace(/[.,;:!?¡¿«»"()]/g,'').replace(/\s+/g,' ').trim();
+let store={};try{store=JSON.parse(localStorage.getItem('pf-progres')||'{}')}catch(e){}
+store.best=store.best||{};store.wrong=store.wrong||{};
+const save=()=>{try{localStorage.setItem('pf-progres',JSON.stringify(store))}catch(e){}};
+const POD=[{"title": "Els complements del verb", "sub": "Directe, indirecte i de règim verbal", "src": "audio/episodi-1.mp3", "dur": 239.5, "lines": [{"t": 1.9, "who": "M", "text": "Bona nit i benvinguts a Pronoms a punt, el pòdcast per treure un deu a l’examen de demà. Soc la Meritxell."}, {"t": 8.46, "who": "G", "text": "I jo soc en Guillem. Avui comencem pel principi de tot: els complements del verb. Perquè, Meritxell, si no saps quina funció fa un complement..."}, {"t": 18.28, "who": "M", "text": "...no sabràs mai quin pronom has de posar. Exacte. Aquest és el secret de tot el tema: primer la funció, després el pronom."}, {"t": 26.6, "who": "G", "text": "Doncs som-hi. El primer: el complement directe."}, {"t": 30.27, "who": "M", "text": "El complement directe és qui rep directament l’acció del verb. Per exemple: «El noi fa els deures». Què fa, el noi? Els deures. Doncs «els deures» és el complement directe."}, {"t": 41.24, "who": "G", "text": "I hi ha un truc que no falla mai, oi?"}, {"t": 43.93, "who": "M", "text": "Mai! Passar la frase a passiva. Si pots dir «els deures són fets pel noi», el que s’ha convertit en subjecte era el complement directe."}, {"t": 52.6, "who": "G", "text": "I una altra pista: el directe va sense preposició. «Estimo la noia». «Veig el noi»."}, {"t": 59.54, "who": "M", "text": "Gairebé sempre. Només porta «a» en tres casos: amb pronoms forts, com «t’ha visitat a tu»; amb «tots» o «ningú» quan parlem de persones; i en l’expressió «l’un a l’altre»."}, {"t": 71.46, "who": "G", "text": "Ara ve la trampa que posen a tots els exàmens."}, {"t": 74.71, "who": "M", "text": "Sí, sí. Hi ha verbs que en castellà semblen d’indirecte però que en català porten directe: molestar, preocupar, interessar, impressionar, sorprendre, cansar, estimar..."}, {"t": 86.11, "who": "G", "text": "O sigui, que no és «li molesto», sinó..."}, {"t": 89.76, "who": "M", "text": "«El molesto». «Si no el molesto, em quedo aquí». I «la pintura impressiona els joves» es converteix en «els impressiona»."}, {"t": 98.06, "who": "G", "text": "Molt bé. I amb quins pronoms substituïm el directe?"}, {"t": 102.28, "who": "M", "text": "Depèn de com sigui. Si és determinat, és a dir, si porta article, demostratiu o possessiu: el, la, els, les. «Demano el llibre»: «el demano»."}, {"t": 113.64, "who": "G", "text": "I si no porta article?"}, {"t": 115.48, "who": "M", "text": "Llavors és indeterminat i va amb «en». «Demano llibres»: «en demano». I si porta un número, el número es queda: «demano dos llibres», «en demano dos»."}, {"t": 125.1, "who": "G", "text": "I el tercer cas és «ho»."}, {"t": 127.47, "who": "M", "text": "«Ho» és per al neutre: això, allò, o una oració sencera. «Vull que vinguis»: «ho vull»."}, {"t": 134.66, "who": "G", "text": "Passem al complement indirecte."}, {"t": 136.92, "who": "M", "text": "L’indirecte és el destinatari: la persona que rep l’acció o que en treu profit. «Porto el regal a la Maria». A qui el porto? A la Maria."}, {"t": 146.3, "who": "G", "text": "I sempre porta preposició."}, {"t": 148.5, "who": "M", "text": "Sempre: «a» o «per a». I el pronom és facilíssim: «li» en singular i «els» en plural, tant si són nois com noies."}, {"t": 157.02, "who": "G", "text": "«Li dono el regal». «Els dono el regal»."}, {"t": 160.16, "who": "M", "text": "Exacte. I compte amb cinc verbs que demanen indirecte: agradar, telefonar, trucar, importar i impedir. «Vaig telefonar a la Núria»: «li vaig telefonar»."}, {"t": 172.09, "who": "G", "text": "I l’últim d’avui: el complement de règim verbal, que també en diuen complement preposicional."}, {"t": 178.32, "who": "M", "text": "És un complement que porta la preposició que el verb exigeix. No la pots canviar. Adonar-se de, renunciar a, confiar en, acostumar-se a."}, {"t": 188.6, "who": "G", "text": "I la regla per substituir-lo és de les més fàcils del tema."}, {"t": 192.57, "who": "M", "text": "Si la preposició és «de», poses «en». «Em burlo dels amics»: «me’n burlo». Si és qualsevol altra preposició, poses «hi». «Confio en tu»: «hi confio»."}, {"t": 203.82, "who": "G", "text": "Algun detallet més?"}, {"t": 205.61, "who": "M", "text": "Dos. Davant d’un infinitiu només hi poden anar «a» o «de»: «pensa a tenir-ho tot preparat». I davant de «que», la preposició desapareix: «es recorda que té amics»."}, {"t": 217.04, "who": "G", "text": "Fem un resum ràpid?"}, {"t": 218.86, "who": "M", "text": "Directe: passa-ho a passiva, i el, la, els, les, en o ho. Indirecte: el destinatari, li o els. Règim verbal: preposició fixa; «de» fa «en», i la resta fa «hi»."}, {"t": 233.39, "who": "G", "text": "Perfecte. Al proper episodi, els tres complements que més es confonen. Fins ara!"}]}, {"title": "Atribut, predicatiu i circumstancial", "sub": "Els tres que més es confonen", "src": "audio/episodi-2.mp3", "dur": 178.4, "lines": [{"t": 1.9, "who": "G", "text": "Tornem-hi! Avui toca el capítol de les confusions: atribut, predicatiu i circumstancial."}, {"t": 8.31, "who": "M", "text": "Comencem per l’atribut. Només apareix amb tres verbs: ser, estar i semblar. Els verbs copulatius."}, {"t": 15.43, "who": "G", "text": "I què fa, exactament?"}, {"t": 17.53, "who": "M", "text": "Diu una qualitat del subjecte. «L’Anna és vergonyosa». I hi concorda: si és la noia, és divertida; si són els nois, són divertits."}, {"t": 27.71, "who": "G", "text": "Per reconèixer-lo també hi ha un truc."}, {"t": 30.02, "who": "M", "text": "Sí: treus el verb i et queda un grup que té sentit. «La sabata és de pell»: «la sabata de pell»."}, {"t": 36.89, "who": "G", "text": "I com el substituïm?"}, {"t": 38.77, "who": "M", "text": "Aquí és on la gent s’equivoca. Normalment va amb «ho»: «és arquitecte», «ho és»; «són boniques», «ho són». Però si l’atribut és determinat, amb article, va amb el, la, els, les: «ell és el geni», «ell l’és»."}, {"t": 54.06, "who": "G", "text": "I quan s’emfatitza, surt un «en»."}, {"t": 57.04, "who": "M", "text": "Exacte: «la Paula n’és molt, de bona»."}, {"t": 60.36, "who": "G", "text": "Ara, compte: no tot el que va amb ser o estar és atribut."}, {"t": 65.83, "who": "M", "text": "Ni de bon tros. «Està contenta» és atribut, perquè és una qualitat. Però «està en un congrés» és un lloc: complement circumstancial."}, {"t": 74.9, "who": "G", "text": "Anem al predicatiu, que és el que més costa."}, {"t": 77.94, "who": "M", "text": "El predicatiu també diu una qualitat del subjecte o del directe, però amb un verb que no és copulatiu. «El malalt va restar tranquil»."}, {"t": 86.52, "who": "G", "text": "I com sé que és predicatiu i no un complement de manera?"}, {"t": 90.35, "who": "M", "text": "Aquesta és la regla d’or, apunta-te-la: el complement circumstancial de manera mai no pot ser un adjectiu. Si és un adjectiu i concorda, és predicatiu."}, {"t": 99.79, "who": "G", "text": "«El nen arriba xop». «La nena arriba xopa»."}, {"t": 103.78, "who": "M", "text": "Ho veus? Canvia amb el subjecte: predicatiu. I el pronom és «hi»: «la noia camina serena», «la noia hi camina»."}, {"t": 112.23, "who": "G", "text": "Amb una excepció."}, {"t": 113.65, "who": "M", "text": "Amb quatre verbs: dir-se, fer-se, elegir i nomenar. Aquests fan «en». «L’han nomenat delegat»: «el n’han nomenat». «Es diu Pere»: «se’n diu»."}, {"t": 124.99, "who": "G", "text": "I, per acabar, el circumstancial."}, {"t": 127.87, "who": "M", "text": "Ens explica les circumstàncies: on, quan, com, quant, amb qui, amb què, per què... És el complement que podries treure i la frase continuaria tenint sentit."}, {"t": 138.93, "who": "G", "text": "I el pronom?"}, {"t": 140.25, "who": "M", "text": "Quasi sempre «hi». «Escric amb la mà dreta»: «hi escric». Només el de lloc que comença amb «de» fa «en»: «torno del camp», «en torno»."}, {"t": 150.3, "who": "G", "text": "I els de manera que comencen amb «de»?"}, {"t": 152.96, "who": "M", "text": "Bona pregunta. Tots els de manera fan «hi», encara que portin «de»: «camina de genolls», «hi camina»."}, {"t": 160.14, "who": "G", "text": "L’última trampa d’avui."}, {"t": 161.97, "who": "M", "text": "El complement del nom. «Ha actuat la companyia de Sabadell». Sembla un lloc, però «de Sabadell» no diu on ha actuat: diu quina companyia. Per tant, complement del nom."}, {"t": 173.42, "who": "G", "text": "Doncs fins aquí. Al proper, on va el pronom i quina forma pren."}]}, {"title": "On va el pronom i quina forma pren", "sub": "Col·locació i les quatre formes", "src": "audio/episodi-3.mp3", "dur": 107.2, "lines": [{"t": 1.9, "who": "M", "text": "Benvinguts al tercer episodi. Ja saps quin pronom has de posar. Ara: on el poses?"}, {"t": 7.81, "who": "G", "text": "Depèn del verb. Si és imperatiu, gerundi o infinitiu, el pronom va darrere: «mira-ho», «dient-ho», «portar-lo»."}, {"t": 16.02, "who": "M", "text": "Si és una perífrasi, com «vaig anar» o «ha de fer», pot anar davant o darrere: «ho va escriure» o «va escriure-ho»."}, {"t": 24.37, "who": "G", "text": "Però mai als dos llocs alhora."}, {"t": 26.67, "who": "M", "text": "Mai. «Hi vaig anar-hi» és un error dels grossos."}, {"t": 30.32, "who": "G", "text": "I amb tota la resta de temps, davant: «li traurà», «li ho deia sempre»."}, {"t": 35.32, "who": "M", "text": "Ara, les quatre formes. Semblen moltes, però en realitat només depenen de la lletra que toca el pronom."}, {"t": 41.6, "who": "G", "text": "Primera: la reforçada. Davant d’un verb que comença per consonant: «el compro», «ens agrada»."}, {"t": 48.83, "who": "M", "text": "Segona: l’elidida. Davant de vocal o hac, el pronom perd la vocal i posem apòstrof: «l’hem vist», «t’escolto»."}, {"t": 57.63, "who": "G", "text": "Tercera: la plena. Darrere d’un verb que acaba en consonant o en u: «inflar-lo», «mirar-te», «escriviu-nos»."}, {"t": 65.98, "who": "M", "text": "I compte amb la u, que és on falla tothom: «treu-ne», «beu-lo», «doneu-nos-el». Com que el verb acaba en u, forma plena."}, {"t": 74.0, "who": "G", "text": "I la quarta: la reduïda. Darrere d’un verb que acaba en vocal que no sigui u: «renta’l», «porta’ls», «amaga’t»."}, {"t": 82.39, "who": "M", "text": "Tres detalls per sumar punts. Davant de verbs que comencen per s, ce o ci, millor «se»: «se sent», «se celebra»."}, {"t": 91.42, "who": "G", "text": "«Se» no s’apostrofa davant d’«us»: «se us va explicar»."}, {"t": 95.96, "who": "M", "text": "I «la» tampoc no s’apostrofa davant d’una i o d’una u àtones: «la hi donaré»."}, {"t": 101.4, "who": "G", "text": "Fins aquí la col·locació. Al proper, l’episodi estrella: les combinacions."}]}, {"title": "Les combinacions", "sub": "L’ordre, li que es torna hi i el registre formal", "src": "audio/episodi-4.mp3", "dur": 147.0, "lines": [{"t": 1.9, "who": "G", "text": "Arribem a l’episodi estrella: les combinacions."}, {"t": 5.41, "who": "M", "text": "El mètode té quatre passos. U: posa la funció a cada complement. Dos: tria el pronom de cada funció. Tres: mira el verb per saber si van davant o darrere. I quatre: ajunta’ls."}, {"t": 18.64, "who": "G", "text": "I per ajuntar-los hi ha un ordre fix."}, {"t": 21.6, "who": "M", "text": "Sí, i te l’has de saber de memòria: «se», segona persona, primera persona, indirecte, directe, «ho», «en», «hi»."}, {"t": 29.21, "who": "G", "text": "Ho repeteixo: se, segona, primera, indirecte, directe, ho, en, hi."}, {"t": 36.43, "who": "M", "text": "I l’apòstrof, sempre tan a la dreta com puguis. Per això escrivim «me», separat, i després «l’enduré», amb l’apòstrof enganxat al verb. I igual amb «se n’han anat»: «se», separat, i «n’han anat»."}, {"t": 50.06, "who": "G", "text": "Ara la regla més important de totes."}, {"t": 52.99, "who": "M", "text": "Quan el «li» de l’indirecte es troba amb un directe determinat, és a dir, el, la, els o les, el «li» es converteix en «hi»."}, {"t": 62.14, "who": "G", "text": "Posa’ns exemples."}, {"t": 63.85, "who": "M", "text": "El llibre, a ell: «l’hi tornaré». La carta, a ell: «la hi demanaré». Els llibres, a ella: «els hi vaig deixar». Les claus, a ell: «les hi deixo»."}, {"t": 75.06, "who": "G", "text": "Però amb «ho» i amb «en» no canvia."}, {"t": 78.04, "who": "M", "text": "No. Això, a ell: «li ho diré». Llaminadures, a la Júlia: «li’n dono»."}, {"t": 84.44, "who": "G", "text": "I aquí entra el registre formal, que és el que et demanaran."}, {"t": 87.91, "who": "M", "text": "En formal, «la hi» i «li ho» s’escriuen així, sense apòstrof. «L’hi» per dir «li ho», o «n’hi» per dir «li’n», només s’accepten en registre informal."}, {"t": 99.09, "who": "G", "text": "I quan l’indirecte és plural?"}, {"t": 101.45, "who": "M", "text": "«Els» i després el directe: «els el dono», «els la dono», «els ho explico», «els en dono». En col·loquial tothom diu «els hi», però a l’examen, formal."}, {"t": 111.72, "who": "G", "text": "També hi ha combinacions impossibles."}, {"t": 114.35, "who": "M", "text": "Quatre: «hi» amb «hi», «ne» amb «ne», «ho» amb «hi» i «ho» amb «ne». Si et passa, només en substitueixes un. «Em va dur allò a casa»: «m’ho va dur a casa», o bé «m’hi va dur allò»."}, {"t": 127.8, "who": "G", "text": "Últim detall de l’episodi."}, {"t": 129.82, "who": "M", "text": "«Lo», «los» i «ne», quan van darrere d’un altre pronom, s’escriuen «el», «els» i «en». «Doneu-lo», però «dueu-vos-el». «Deixar-ne», però «deixar-nos-en»."}, {"t": 142.37, "who": "G", "text": "Practica-ho molt amb la màquina de pronoms de la web. Fins al proper!"}]}, {"title": "Els errors que treuen punts", "sub": "Dotze errors de les teves fitxes", "src": "audio/episodi-5.mp3", "dur": 108.6, "lines": [{"t": 1.9, "who": "G", "text": "Episodi cinc: els errors que et poden fer baixar la nota. I molts surten de les teves fitxes."}, {"t": 8.5, "who": "M", "text": "Error número u: dir «els hi» quan només hi ha un indirecte plural. «Els hi vaig dir la veritat» és col·loquial. En formal: «els vaig dir la veritat»."}, {"t": 18.39, "who": "G", "text": "Número dos: «lis». No existeix. És «portar-los»."}, {"t": 23.42, "who": "M", "text": "Tres: «s’ho va enviar», quan vols dir «a ell». Això és un calc del castellà. En català: «li ho va enviar»."}, {"t": 30.58, "who": "G", "text": "Quatre: «ja els hi oferiré aigua». L’aigua no porta article, és indeterminada."}, {"t": 36.55, "who": "M", "text": "Per tant, «en»: «ja els n’oferiré»."}, {"t": 39.27, "who": "G", "text": "Cinc: posar el pronom davant i darrere alhora. «Els vaig comentar-los»."}, {"t": 45.03, "who": "M", "text": "O davant o darrere: «els vaig comentar», o «vaig comentar-los»."}, {"t": 49.29, "who": "G", "text": "Sis: duplicar. «No se n’adona de la situació»."}, {"t": 53.37, "who": "M", "text": "O el pronom o el complement: «no s’adona de la situació». Només es pot duplicar amb la primera i la segona persona, i amb verbs com agradar: «a la Marta no li agrada»."}, {"t": 64.22, "who": "G", "text": "Set: «no se’n recorda». Com s’escriu?"}, {"t": 67.48, "who": "M", "text": "Separat: primer «se’n», amb apòstrof, i després «recorda». Mai tot junt en una sola paraula. I igual amb «te’n penediràs»."}, {"t": 76.31, "who": "G", "text": "Vuit: molestar porta directe. «El molesto»."}, {"t": 80.32, "who": "M", "text": "Nou: amb nomenar, el pronom ja substitueix el càrrec. «La’n van nomenar», i prou. Sense repetir «directora»."}, {"t": 88.58, "who": "G", "text": "Deu: les carxofes. Sense article, «en»: «li n’ha portat»."}, {"t": 93.35, "who": "M", "text": "Onze: mantén la persona. «Ja et vaig dir que te’n penediries», sense canviar-ho a «se’n»."}, {"t": 99.97, "who": "G", "text": "I dotze: forma plena darrere de u. «Treu-ne», «beu-lo»."}, {"t": 104.95, "who": "M", "text": "Si te’ls saps tots dotze, ja tens mig examen fet."}]}, {"title": "Repàs exprés", "sub": "Tres minuts abans d’entrar", "src": "audio/episodi-6.mp3", "dur": 77.1, "lines": [{"t": 1.9, "who": "M", "text": "Últim episodi: el repàs exprés, per escoltar just abans d’entrar a l’examen."}, {"t": 7.24, "who": "G", "text": "Recorda el mètode: funció, pronom, posició, forma."}, {"t": 11.95, "who": "M", "text": "Directe determinat: el, la, els, les. Indeterminat: en. Neutre: ho."}, {"t": 19.62, "who": "G", "text": "Indirecte: li i els."}, {"t": 22.49, "who": "M", "text": "Règim verbal i circumstancial: amb «de», «en». Amb la resta, «hi»."}, {"t": 28.48, "who": "G", "text": "Atribut: «ho», o el, la, els, les si és determinat."}, {"t": 33.64, "who": "M", "text": "Predicatiu: «hi». Amb dir-se, fer-se, elegir i nomenar: «en»."}, {"t": 39.4, "who": "G", "text": "Darrere: imperatiu, gerundi i infinitiu. Davant: la resta. Perífrasi: on vulguis, però només una vegada."}, {"t": 47.55, "who": "M", "text": "L’ordre: se, segona, primera, indirecte, directe, ho, en, hi."}, {"t": 54.38, "who": "G", "text": "«Li» es torna «hi» davant d’el, la, els, les: l’hi, la hi, els hi, les hi."}, {"t": 62.02, "who": "M", "text": "En formal: «la hi», «li ho», «li’n»."}, {"t": 65.94, "who": "G", "text": "I l’apòstrof, tan a la dreta com puguis."}, {"t": 68.97, "who": "M", "text": "Respira, llegeix bé cada frase i posa primer la funció. Ho tens."}, {"t": 73.87, "who": "G", "text": "Molta sort demà!"}, {"t": 75.43, "who": "M", "text": "Molta sort!"}]}];
+/* ===== MÀQUINA ===== */
+const P1=[['cap','cap'],['em','em'],['et','et'],['es','es'],['ens','ens'],['us','us'],['li','li (CI)'],['elsCI','els (CI)'],['el','el (CD)'],['la','la (CD)'],['elsCD','els (CD)'],['les','les (CD)'],['en','en']];
+const P2=[['cap','cap'],['el','el'],['la','la'],['els','els'],['les','les'],['ho','ho'],['en','en'],['hi','hi']];
+const POS=[['F','davant de consonant (… porto)','porto',0],['E','davant de vocal (… envio)','envio',0],['P','darrere de consonant o u (portar…, porteu…)','portar',1],['R','darrere de vocal (porta…)','porta',1]];
+const S={em:['-me',"'m",'em',"m'"],et:['-te',"'t",'et',"t'"],es:['-se',"'s",'es',"s'"],ens:['-nos',"'ns",'ens','ens'],us:['-vos','-us','us','us'],li:['-li','-li','li','li'],elsCI:['-los',"'ls",'els','els'],el:['-lo',"'l",'el',"l'"],la:['-la','-la','la',"l'"],elsCD:['-los',"'ls",'els','els'],les:['-les','-les','les','les'],ho:['-ho','-ho','ho','ho'],en:['-ne',"'n",'en',"n'"],hi:['-hi','-hi','hi','hi']};
+// ordre de les formes a la taula: P (darrere consonant/u), R (darrere vocal), F (davant consonant), E (davant vocal)
+const T={
+em:{el:["-me'l","-me'l","me'l","me l'"],la:['-me-la','-me-la','me la',"me l'"],els:["-me'ls","-me'ls","me'ls","me'ls"],les:['-me-les','-me-les','me les','me les'],en:["-me'n","-me'n","me'n","me n'"],hi:["-m'hi","-m'hi","m'hi","m'hi"],ho:["-m'ho","-m'ho","m'ho","m'ho"]},
+et:{el:["-te'l","-te'l","te'l","te l'"],la:['-te-la','-te-la','te la',"te l'"],els:["-te'ls","-te'ls","te'ls","te'ls"],les:['-te-les','-te-les','te les','te les'],en:["-te'n","-te'n","te'n","te n'"],hi:["-t'hi","-t'hi","t'hi","t'hi"],ho:["-t'ho","-t'ho","t'ho","t'ho"]},
+es:{el:["-se'l","-se'l","se'l","se l'"],la:['-se-la','-se-la','se la',"se l'"],els:["-se'ls","-se'ls","se'ls","se'ls"],les:['-se-les','-se-les','se les','se les'],en:["-se'n","-se'n","se'n","se n'"],hi:["-s'hi","-s'hi","s'hi","s'hi"],ho:["-s'ho","-s'ho","s'ho","s'ho"]},
+ens:{el:['-nos-el',"'ns-el",'ens el',"ens l'"],la:['-nos-la',"'ns-la",'ens la',"ens l'"],els:['-nos-els',"'ns-els",'ens els','ens els'],les:['-nos-les',"'ns-les",'ens les','ens les'],en:['-nos-en',"'ns-en",'ens en',"ens n'"],hi:['-nos-hi',"'ns-hi",'ens hi','ens hi'],ho:['-nos-ho',"'ns-ho",'ens ho','ens ho']},
+us:{el:['-vos-el','-us-el','us el',"us l'"],la:['-vos-la','-us-la','us la',"us l'"],els:['-vos-els','-us-els','us els','us els'],les:['-vos-les','-us-les','us les','us les'],en:['-vos-en','-us-en','us en',"us n'"],hi:['-vos-hi','-us-hi','us hi','us hi'],ho:['-vos-ho','-us-ho','us ho','us ho']},
+li:{el:["-l'hi","-l'hi","l'hi","l'hi"],la:['-la-hi','-la-hi','la hi','la hi'],els:['-los-hi',"'ls-hi",'els hi','els hi'],les:['-les-hi','-les-hi','les hi','les hi'],en:["-li'n","-li'n","li'n","li n'"],hi:['-li-hi','-li-hi','li hi','li hi'],ho:['-li-ho','-li-ho','li ho','li ho']},
+elsCI:{el:['-los-el',"'ls-el",'els el',"els l'"],la:['-los-la',"'ls-la",'els la',"els l'"],els:['-los-els',"'ls-els",'els els','els els'],les:['-los-les',"'ls-les",'els les','els les'],en:['-los-en',"'ls-en",'els en',"els n'"],hi:['-los-hi',"'ls-hi",'els hi','els hi'],ho:['-los-ho',"'ls-ho",'els ho','els ho']},
+el:{en:["-l'en","-l'en","l'en","el n'"],hi:["-l'hi","-l'hi","l'hi","l'hi"]},
+la:{en:["-la'n","-la'n","la'n","la n'"],hi:['-la-hi','-la-hi','la hi','la hi']},
+elsCD:{en:['-los-en',"'ls-en",'els en',"els n'"],hi:['-los-hi',"'ls-hi",'els hi','els hi']},
+les:{en:['-les-en','-les-en','les en',"les n'"],hi:['-les-hi','-les-hi','les hi','les hi']},
+en:{hi:["-n'hi","-n'hi","n'hi","n'hi"]}};
+const INF={li:{la:["l'hi","la hi"],en:["n'hi","li'n"],ho:["l'hi","li ho"]},elsCI:{el:['els hi'],la:['els hi'],els:['els hi'],les:['els hi'],ho:['els hi']}};
+const WHY={li:{el:'li + el: li passa a hi davant d’un CD determinat.',la:'li + la: li passa a hi. En formal, la hi no s’apostrofa.',els:'li + els: li passa a hi.',les:'li + les: li passa a hi.',ho:'li + ho: amb ho, li no canvia. Formal: li ho.',en:'li + en: amb en, li no canvia. Formal: li’n.'}};
+let m={a:'li',b:'el',p:'R'};
+const verbOf=p=>POS.find(x=>x[0]===p);
+function build(form,p){const v=verbOf(p);if(v[3])return v[2]+form;return /'$/.test(form)?form+v[2]:form+' '+v[2]}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const ap=s=>s.replace(/'/g,'’');
+function renderMachine(){
+ const chip=(id,arr,key)=>$(id).innerHTML=arr.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${m[key]===k}">${esc(l)}</button>`).join('');
+ chip('#m1',P1,'a');chip('#m2',P2,'b');$('#m3').innerHTML=POS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${m.p===k}">${esc(l)}</button>`).join('');
+ const i='PRFE'.indexOf(m.p);let res='',why='',inf='',lab='';
+ const a=m.a,b=m.b;
+ if(a==='cap'&&b==='cap'){res='—';why='Tria almenys un pronom.'}
+ else if(a==='cap'||b==='cap'){const k=a==='cap'?(b==='els'?'elsCD':b):a;const f=S[k][i];res=cap(ap(build(f,m.p)));why=['Plena: darrere de consonant o u.','Reduïda: darrere de vocal.','Reforçada: davant de consonant.','Elidida: davant de vocal o h.'][i]}
+ else{const row=T[a];const f=row&&row[b];
+  if(!f){res='No es pot';
+   if(['el','la','elsCD','les'].includes(a)&&['el','la','els','les','ho'].includes(b))why='Només hi pot haver un CD.';
+   else if((a==='en'&&b==='en'))why='ne + ne no es poden combinar: substitueix només un complement.';
+   else if(a==='en'&&b==='ho'||a==='en')why='Ordre: … CD + HO + EN + HI. Aquí només hi va en + hi (n’hi).';
+   else why='Aquesta combinació no segueix l’ordre SE + 2a + 1a + CI + CD + HO + EN + HI.'}
+  else{res=cap(ap(build(f[i],m.p)));why=(WHY[a]&&WHY[a][b])||'Segueix l’ordre SE + 2a + 1a + CI + CD + HO + EN + HI, amb l’apòstrof tan a la dreta com es pugui.';
+   const x=INF[a]&&INF[a][b];if(x&&i>=2)inf='Només en registre informal: '+ap(x[0])+(x[1]?' (formal: '+ap(x[1])+')':'')}}
+ lab='Resultat'+(a!=='cap'&&b!=='cap'?' · combinació':'');
+ $('#mlab').textContent=lab;$('#mres').textContent=res;$('#mwhy').textContent=why;$('#minf').textContent=inf;
+}
+['#m1','#m2','#m3'].forEach((id,n)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;m[['a','b','p'][n]]=b.dataset.k;renderMachine()}));
+const FN=['Subjecte','CD','CI','CRV','Atribut','Predicatiu','CC','CN','C. Adj.'];
+const A=[
+['El noi fa [els deures].','CD','Passiva: «Els deures són fets pel noi» → CD.'],
+['Porto això [a la Maria].','CI','Destinatari amb «a» → CI.'],
+['Ells renuncien [al premi].','CRV','Renunciar a: preposició fixa del verb → CRV.'],
+['L’Anna és [vergonyosa].','Atribut','Verb copulatiu ser + qualitat del subjecte → atribut.'],
+['El malalt restà [tranquil].','Predicatiu','Adjectiu amb verb no copulatiu, concorda amb el subjecte → predicatiu.'],
+['Dinarem [a casa teva].','CC','On? → CC de lloc.'],
+['Ha actuat la companyia [de Sabadell].','CN','No diu on ha actuat: complementa «companyia» → CN.'],
+['El nen arriba [xop].','Predicatiu','Un adjectiu mai no és CC de manera: si concorda (xop/xopa) és predicatiu.'],
+['Treballa [amb atenció].','CC','Com? i no és adjectiu → CC de manera.'],
+['La pintura impressiona [els joves].','CD','Impressionar és transitiu → CD (els impressiona).'],
+['Vaig telefonar [a la Núria].','CI','Telefonar demana CI → li vaig telefonar.'],
+['Està [en un congrés].','CC','Indica lloc, no qualitat → CC de lloc.'],
+['Està [contenta].','Atribut','Qualitat del subjecte amb estar → atribut.'],
+['El conflicte entre tots dos és impossible [de resoldre].','C. Adj.','Complementa l’adjectiu «impossible».'],
+['[Els qui arribin tard] no entraran.','Subjecte','Qui no entrarà? → subjecte.'],
+['M’ha agradat [aquesta pel·lícula].','Subjecte','Amb agradar, el que agrada és el subjecte.'],
+['Porta la camisa [descordada].','Predicatiu','Com la porta? Adjectiu que concorda amb el CD → predicatiu.'],
+['El van nomenar [conseller].','Predicatiu','Predicatiu de nomenar → l’en van nomenar.'],
+['Confio [en tu].','CRV','Confiar en → CRV (hi confio).'],
+['Em burlo [dels amics].','CRV','Burlar-se de → CRV (me’n burlo).'],
+['Vinc [de la platja].','CC','CC de lloc amb de → en vinc.'],
+['Escric [amb la mà dreta].','CC','Amb què? → CC d’instrument.'],
+['El metge t’ha visitat [a tu].','CD','Pronom tònic amb a: continua sent CD.'],
+['Compra el diari [al pare].','CI','Destinatari → CI.'],
+['Alguns tenim un calaix ple [de records].','C. Adj.','Complementa l’adjectiu «ple».'],
+['Alguns tenim un calaix ple de records que no donaríem [a ningú].','CI','A qui no ho donaríem → CI.'],
+['Es diu [Aina].','Predicatiu','Predicatiu de dir-se → se’n diu.'],
+['La sabata és [de pell].','Atribut','Si treus el verb: la sabata de pell → atribut.'],
+['Pensa [a tenir-ho tot preparat].','CRV','Pensar a + infinitiu → CRV.'],
+['Es recorda [que té amics].','CRV','Recordar-se de: davant de que la preposició cau → CRV.'],
+['Vull [que vinguis].','CD','Oració subordinada que fa de CD → ho vull.'],
+['[Avui] sortirem.','CC','Quan? → CC de temps.'],
+['Estudia [poc].','CC','Quant? → CC de quantitat.'],
+['Els adolescents [emprenedors] escriuen atents el llibre.','CN','Adjectiu que depèn del nom «adolescents».'],
+['Els adolescents emprenedors escriuen [atents] el llibre.','Predicatiu','Depèn del verb i concorda amb el subjecte.'],
+['Us importen [les notes].','Subjecte','Amb importar, el que importa és el subjecte (concorda: importen).'],
+['M’horroritza [el bròquil].','Subjecte','El bròquil horroritza: subjecte. «M’» és CD.'],
+['Hi vaig [amb ell].','CC','Amb qui? → CC de companyia.'],
+['Caminava [dret].','Predicatiu','Adjectiu que concorda amb el subjecte → hi caminava.'],
+['Veig el cim [del turó].','CN','Complementa «cim» → en veig el cim.'],
+['Deixa l’abric [per a la mare].','CI','Per a + destinatari → CI.'],
+['No es van adonar [de la feina].','CRV','Adonar-se de → CRV (no se’n van adonar).']];
+const PRN=['el','la','els','les','en','ho','hi','li'];
+const B=[
+['Demano [el llibre].','el','CD determinat → El demano.'],['Demano [llibres].','en','CD indeterminat → En demano.'],['Demano [dos llibres].','en','Amb numeral → En demano dos.'],['Vull [això].','ho','Neutre → Ho vull.'],['Vull [que vinguis].','ho','Oració subordinada → Ho vull.'],['Dono això [a la noia].','li','CI singular → Li dono això.'],['Dono això [als nois].','els','CI plural → Els dono això.'],['Accedeixo [al càrrec].','hi','CRV amb a → Hi accedeixo.'],['Em burlo [dels amics].','en','CRV amb de → Me’n burlo.'],['Ell és [el geni].','el','Atribut determinat → Ell l’és.'],['És [arquitecte].','ho','Atribut no determinat → Ho és.'],['Aquestes hamburgueses són [les millors].','les','Atribut determinat → Les són.'],['La noia camina [serena].','hi','Predicatiu d’un verb qualsevol → Hi camina.'],['L’han nomenat [delegat].','en','Predicatiu de nomenar → El n’han nomenat.'],['Es diu [Pere].','en','Predicatiu de dir-se → Se’n diu.'],['Escric [amb la mà dreta].','hi','CC → Hi escric.'],['Torno [del camp].','en','CC de lloc amb de → En torno.'],['Escolta [bé].','hi','CC de manera → Hi escolta.'],['Camina [de genolls].','hi','Tots els CC de manera fan hi, encara que portin de.'],['Veig el cim [del turó].','en','CN amb de → En veig el cim.'],['Han arribat [paquets].','en','Subjecte indeterminat → N’han arribat.'],['Busca [els seus mitjons].','els','CD amb possessiu → Els busca.'],['Parla [de física].','en','CRV amb de → En parla.'],['Confio [en tu].','hi','CRV amb en → Hi confio.'],['Vaig [a la platja].','hi','CC de lloc → Hi vaig.'],['Són [boniques].','ho','Atribut adjectiu → Ho són.'],['Truco [a la mare].','li','Trucar demana CI → Li truco.'],['La pintura impressiona [els joves].','els','Impressionar és transitiu: CD → Els impressiona.'],['Pensa [a tenir-ho tot preparat].','hi','CRV amb a → Hi pensa.'],['No es recorda [d’apagar el llum].','en','CRV amb de → No se’n recorda.'],['Servia la carn [crua].','hi','Predicatiu → Hi servia la carn.'],['Em mirava [de reüll].','hi','CC de manera → M’hi mirava.'],['La Marta no és [la meva neboda].','la','Atribut determinat → No l’és.'],['Rento [la nena].','la','CD determinat → La rento.']];
+const C=[
+['davant de «compro» + la','la compro',['l’compro','compro-la','la’compro']],['davant de «hem vist» + el','l’hem vist',['el hem vist','lo hem vist','hem vist-lo']],['amaga (imperatiu) + et','amaga’t',['amaga-te','t’amaga','amaga-et']],['mirar + et','mirar-te',['mirar’t','mirar-et','mira’t']],['inflar + el','inflar-lo',['inflar’l','inflar-el','l’inflar']],['renta (imperatiu) + el','renta’l',['renta-lo','renta-el','rentar-lo']],['porta (imperatiu) + els','porta’ls',['porta-los','porta-els','porta’ls-hi']],['escriviu + ens','escriviu-nos',['escriviu’ns','escriviu-ens','ens escriviu']],['treu (imperatiu) + en','treu-ne',['treu’n','treu-en','treu’ne']],['beu (imperatiu) + el','beu-lo',['beu’l','beu-el','el beu']],['menja (imperatiu) + en','menja’n',['menja-ne','menja-en','menja-n']],['donar + en','donar-ne',['donar’n','donar-en','donar’ne']],['compra (imperatiu) + nos','compra’ns',['compra-nos','compra-ens','compra’ens']],['doneu + nos + el','doneu-nos-el',['doneu-nos-lo','doneu’ns-el','doneu-ens-el']],['davant de «sent» + es (recomanat)','se sent',['s’sent','es sent-se','sent-se']],['davant de «va explicar» + es + us','se us va explicar',['s’us va explicar','us es va explicar','se’us va explicar']],['dona (imperatiu) + li','dona-li',['dona’li','dona’l','li-dona']],['va escriure (perífrasi) + ho','ho va escriure / va escriure-ho',['ho va escriure-ho','va ho escriure','va escriure’ho']]];
+const D=[
+['Dono [el llibre] [a la Maria].','L’hi dono.',['Li el dono.','Li’l dono.','Se’l dono.'],'el + li → l’hi (li passa a hi).'],
+['Dono [la carta] [a en Joan].','La hi dono.',['Li la dono.','Se la dono.','Li ho dono.'],'la + li → la hi; en formal no s’apostrofa.'],
+['Dono [els llibres] [a la Maria].','Els hi dono.',['Li els dono.','Se’ls dono.','Els li dono.'],'els + li → els hi.'],
+['Dono [les claus] [al Pere].','Les hi dono.',['Li les dono.','Se les dono.','L’hi dono.'],'les + li → les hi.'],
+['Dono [això] [a la Maria] (formal).','Li ho dono.',['L’hi dono.','S’ho dono.','Ho li dono.'],'li + ho: li no canvia. L’hi és informal.'],
+['Dono [llepolies] [a la Júlia] (formal).','Li’n dono.',['N’hi dono.','Li les dono.','En li dono.'],'li + en → li’n. N’hi és informal.'],
+['Dono [llepolies] [a les alumnes].','Els en dono.',['Els hi dono.','N’hi dono.','Les en dono.'],'CI els + CD indeterminat en → els en.'],
+['Dono [el llibre] [als nens] (formal).','Els el dono.',['Els hi dono.','Li el dono.','L’els dono.'],'CI els + CD el → els el. Els hi és informal.'],
+['Doneu [el llapis] [a ell].','Doneu-l’hi.',['Doneu-li-lo.','Doneu-li’l.','Doneu-li-ho.'],'Darrere: el + li → -l’hi.'],
+['Doneu [això] [a ell].','Doneu-li-ho.',['Doneu-l’hi.','Doneu-ho-li.','Doneu-se-ho.'],'Formal: li + ho → -li-ho.'],
+['Porta [els llibres] [als nens] (formal).','Porta’ls-els.',['Porta’ls-hi.','Porta-los-els.','Porta-els-els.'],'Darrere de vocal: ’ls-els.'],
+['Em va dur [allò] [a casa].','M’ho va dur a casa.',['M’ho hi va dur.','Me l’hi va dur.','M’hi ho va dur.'],'ho + hi no es poden combinar: només en substitueixes un.'],
+['Treu [les botifarres] [del rebost].','Treu-les-en.',['Treu-les-hi.','Treu-ne-les.','Treu’ls-en.'],'CD les + CC lloc amb de en → -les-en.'],
+['Agafa [el llibre] [del prestatge].','Agafa-l’en.',['Agafa’l-ne.','Agafa-lo-en.','Agafa’ls-en.'],'el + en darrere de vocal → -l’en.'],
+['Van nomenar [directora] [l’Anna].','La’n van nomenar.',['La’n van nomenar directora.','L’hi van nomenar.','La hi van nomenar.'],'CD la + predicatiu de nomenar en → la’n. No repeteixis «directora».'],
+['Han pres [en Pol] [per ximple].','L’hi han pres.',['L’en han pres.','Li han pres.','El n’han pres.'],'CD el + predicatiu d’un altre verb hi → l’hi.'],
+['Portava [els pantalons] [trencats].','Els hi portava.',['Els en portava.','Els portava.','Li’ls portava.'],'CD els + predicatiu hi → els hi.'],
+['Els atletes volen [aigua]. Ja ___ oferiré [a ells].','Ja els n’oferiré.',['Ja els hi oferiré.','Ja n’hi oferiré.','Ja els l’oferiré.'],'CI els + CD indeterminat en → els n’.'],
+['Envio [cartes] [a la Laia] (formal).','Li n’envio.',['N’hi envio.','Li les envio.','Li’n envio.'],'Davant de vocal: li n’ (apòstrof a la dreta).'],
+['Va abocar [la runa] [a l’abocador].','La hi va abocar.',['L’hi va abocar.','La va abocar-hi.','Li la va abocar.'],'CD la + CC lloc hi → la hi (l’hi només en informal).'],
+['Han enviat [un satèl·lit] [a l’espai].','N’hi han enviat un.',['L’hi han enviat.','Hi n’han enviat un.','En hi han enviat un.'],'CD indeterminat en + CC hi → n’hi.'],
+['Si no ___ molesto [el veí]…','Si no el molesto…',['Si no li molesto…','Si no l’hi molesto…','Si no ho molesto…'],'Molestar és transitiu: CD el.'],
+['Quantes maduixes vols? Posa [a mi] [quatre caixes].','Posa-me’n quatre caixes.',['Posa’m quatre caixes.','Posa-m’hi quatre caixes.','Posa’m-ne quatre caixes.'],'CI em + CD indeterminat en, darrere de vocal → -me’n.'],
+['Renteu [els cabells] (a vosaltres mateixos).','Renteu-vos-els.',['Renteu-vos-los.','Renteu’us-els.','Renteu-los-vos.'],'Reflexiu vos + CD els; los → els darrere d’un altre pronom.'],
+['El banc no volia deixar [diners] [a nosaltres].','Deixar-nos-en.',['Deixar-nos-ne.','Deixar’ns-en.','Deixar-ens-en.'],'ne → en darrere d’un altre pronom.'],
+['Elles ___ han anat (anar-se’n).','Elles se n’han anat.',['Elles s’en han anat.','Elles se’n han anat.','Elles s’n’han anat.'],'Apòstrof tan a la dreta com es pugui.']];
+const E=[
+['Els hi vaig dir la veritat (només CI).','Els vaig dir la veritat.',['Els hi vaig dir la veritat.','Li vaig dir la veritat.','Se’ls vaig dir la veritat.'],'CI plural sol = els.'],
+['Vaig portar-lis el que demanaven.','Vaig portar-los el que demanaven.',['Vaig portar-los-hi el que demanaven.','Els hi vaig portar el que demanaven.','Vaig portar-li el que demanaven.'],'Lis no existeix: CI plural = los.'],
+['S’ho va enviar de seguida (a ell).','Li ho va enviar de seguida.',['L’hi va enviar de seguida.','Se li ho va enviar.','Se l’hi va enviar.'],'CI a un altre = li; formal li ho.'],
+['Si em demana això, no l’hi deixaré.','Si em demana això, no li ho deixaré.',['No l’hi deixaré.','No el hi deixaré.','No se’l deixaré.'],'Formal: li ho.'],
+['Volien explicar-els-hi.','Volien explicar-los-ho.',['Volien explicar-los-hi.','Volien explicar-li-ho.','Volien explicar’ls-hi.'],'CI los + CD ho.'],
+['N’hi donaven sovint, de peix, al noi.','Li’n donaven sovint, de peix, al noi.',['N’hi donaven sovint.','Li donaven sovint, de peix.','Els en donaven sovint.'],'Formal: li’n.'],
+['Els vaig comentar-los totes les notícies.','Els vaig comentar totes les notícies.',['Els vaig comentar-los-hi.','Vaig comentar-los-els.','Els hi vaig comentar.'],'Mai davant i darrere alhora.'],
+['No s’enrecorda mai.','No se’n recorda mai.',['No s’en recorda mai.','No es recorda mai.','No se n’recorda mai.'],'Recordar-se’n: se + en.'],
+['Ja et vaig dir que t’empenediries.','Ja et vaig dir que te’n penediries.',['Ja et vaig dir que t’en penediries.','Ja li vaig dir que se’n penediria.','Ja et vaig dir que t’hi penediries.'],'Penedir-se’n: te + en, i mantens la persona.'],
+['Hi vaig anar-hi.','Hi vaig anar.',['Vaig anar-hi-hi.','Hi vaig anar-hi.','Vaig hi anar.'],'Perífrasi: davant o darrere, mai als dos llocs.'],
+['No se n’adona de la situació.','No s’adona de la situació.',['No se n’adona de la situació.','No se’n adona de la situació.','No s’hi adona de la situació.'],'Sense duplicació: o pronom o sintagma.'],
+['Els hi dono caramels.','Els en dono.',['Els hi dono.','N’hi dono.','Els les dono.'],'CD indeterminat = en.']];
+const FX=[
+{t:'Exercici 3 · Identifica els complements i pronominalitza’ls',it:[
+['Va considerar molt bons els resultats.',['els hi va considerar','va considerar-los-hi'],'CD els resultats → els · predicatiu molt bons → hi.'],
+['Va convidar la Marta a la inauguració.',['la hi va convidar','va convidar-la-hi'],'CD la Marta → la · a la inauguració → hi.'],
+['Treu les botifarres del rebost.',['treu-les-en','les en treu'],'CD les · CC de lloc amb de → en.'],
+['Han pres en Pol per ximple.',["l'hi han pres"],'CD el · predicatiu → hi: el + hi = l’hi.'],
+['Agafa el llibre del prestatge.',["agafa-l'en","l'en agafa"],'CD el · CC de lloc amb de → en.'],
+['Portava la feina endarrerida.',['la hi portava'],'CD la · predicatiu → hi.'],
+['Tenia els papers escampats.',['els hi tenia'],'CD els · predicatiu → hi.'],
+['Dedica el temps lliure a una ONG.',["l'hi dedica","dedica-l'hi"],'CD el + CI li → l’hi.'],
+['Han d’acostumar els joves a treballar.',["els hi han d'acostumar","han d'acostumar-los-hi"],'CD els · CRV a treballar → hi.'],
+['Van nomenar directora l’Anna.',["la'n van nomenar","van nomenar-la'n"],'CD la · predicatiu de nomenar → en: la’n.','A la fitxa hi vas posar «La’n van nomenar directora»: el pronom ja substitueix directora, no la repeteixis.'],
+['Es prenia la xocolata calenta.',['se la hi prenia'],'es + CD la + predicatiu hi.'],
+['Portava els pantalons trencats.',['els hi portava'],'CD els · predicatiu → hi.'],
+['Treu les begudes del congelador.',['treu-les-en','les en treu'],'CD les · CC lloc amb de → en.'],
+['Agafa les begudes de la nevera.',['agafa-les-en','les en agafa'],'CD les · CC lloc amb de → en.'],
+['Va suggerir la proposta a en Marçal.',['la hi va suggerir','va suggerir-la-hi'],'CD la + CI li → la hi.']]},
+{t:'Exercici 5 · Omple els espais',it:[
+['Comprava molts llibres, però no ___ llegia cap.',['en'],'CD indeterminat amb quantitatiu → en.'],
+['Allò que ell demana no ___ podem donar.',['li ho'],'CI li + CD ho; formal li ho.'],
+['Anem a passejar i, quan ___ tornem, ja ___ parlarem, de la situació. (escriu els dos)',['en en','en, en'],'De passejar (lloc amb de) → en; de la situació (CRV amb de) → en.'],
+['La Paula és mecànica i m’ha dit que ___ és molt, de bona.',["n'"],'Atribut emfatitzat → en: n’és.'],
+['La Marta no és la meva neboda, però la Mònica sí que ___ és.',["l'"],'Atribut determinat (la meva neboda) → la: l’és.'],
+['Portaré confits als meus nebots i ___ donaré tres a cadascú.',['els en'],'CI els + CD indeterminat en (tres).','A la fitxa vas posar només «els»: falta el pronom en dels confits.'],
+['Digueu a la Llúcia que demà no hi seré. Recordeu-___ sens falta.',['li-ho'],'CI li + CD ho → recordeu-li-ho.'],
+['Sempre convidava la família a dinar. Però enguany no ___ ha convidat.',['la hi'],'CD la família + a dinar → hi: la hi.'],
+['Apunta-___ (tu), ja veuràs com no ___ penediràs. (escriu els dos)',["t'hi te'n","t'hi, te'n"],'Apuntar-s’hi → apunta-t’hi; penedir-se’n → te’n.'],
+['No expliquis el que t’he dit a en Ramon. No ___ diguis, perquè ___ xerra tot.',['li ho ho','li ho, ho'],'Li ho diguis; ho xerra tot.'],
+['El iogurt és a la nevera. Treu-___ i pren-___.',["l'en te'l","l'en, te'l"],'Treu-l’en (de la nevera) i pren-te’l.'],
+['Si vols llonzes de porc, encarrega-___ ara o no ___ tindràs.',["li'n en","li'n, en"],'Formal: encarrega-li’n (n’hi és informal). No en tindràs.'],
+['L’Eva està contenta quan ___ porto (al concert).',['la hi'],'CD la (l’Eva) + hi (al concert). La no s’apostrofa davant de hi.'],
+['Cal lliurar la documentació als Mossos; porta-___ urgentment.',['la-hi'],'CD la + CI li → -la-hi.'],
+['Ha collit carxofes per a l’Anselm. ___ ha portat perquè ___ faci una truita.',["li n' en","li n', en"],'CI li + CD indeterminat en → li n’ha portat; en faci una truita.','A la fitxa vas posar «Les ha portat»: carxofes és indeterminat → en, i falta el CI (a l’Anselm → li).']]},
+{t:'Exercici 6 · Combinacions de la llista',it:[
+['Us va dir a vosaltres el que sabia? → ___ va dir.',['us ho'],'CI us + CD ho.'],
+['Pren la joguina al nen. → Pren-___.',['la-hi'],'CD la + CI li → -la-hi.'],
+['Va abocar la runa a l’abocador. → ___ va abocar.',['la hi'],'CD la + CC lloc hi.'],
+['No es creu el que li han dit. → No ___ creu.',["s'ho"],'es + ho.'],
+['L’àvia fa bunyols de vent per als nets. → L’àvia ___ fa.',['els en'],'CI els + CD indeterminat en.'],
+['Han enviat un satèl·lit a l’espai. → ___ han enviat un.',["n'hi"],'CD en + CC hi.'],
+['Compra els fuets a la cansaladeria. → ___ compra.',['els hi'],'CD els + CC lloc hi.'],
+['No portaré els cabells llargs. → No ___ portaré.',['els hi'],'CD els + predicatiu hi.'],
+['Va presentar la dimissió a la junta. → ___ va presentar.',['la hi'],'CD la + CI li → la hi.'],
+['Envien bombons a la Xènia. → ___ envien sovint.',["li n'"],'CI li + CD indeterminat en.'],
+['No aparqueu el cotxe aquí. → No ___ aparqueu perquè ___ endurà la grua.',["l'hi se l'","l'hi, se l'"],'el + hi → l’hi; es + el → se l’.'],
+['Va plantar l’olivera a l’hort. → ___ va plantar.',['la hi'],'CD la + CC hi.'],
+['Va enviar els documents als jutges. → ___ va enviar.',['els els'],'CI els + CD els (masculí) → els els.','Si a la llista hi havia «els les», recorda que documents és masculí: formalment és «els els» (informal: els hi).'],
+['Per què et negues a treballar? → Fins ara no ___ havies negat.',["t'hi"],'et + CRV a treballar → hi.']]},
+{t:'Exercici 7 · Omple els espais',it:[
+['Els atletes volen aigua. No pateixis, ja ___ oferiré.',["els n'"],'CI els + CD indeterminat en.','A la fitxa vas posar «els hi»: aigua és indeterminat, va amb en.'],
+['Aviat coneixeràs la família; ___ presentaré aquest cap de setmana.',['te la'],'CI et + CD la → te la.'],
+['Va presentar l’Alexandra al concurs. ___ van inscriure.',['la hi'],'CD la + hi (al concurs).'],
+['Si l’Albert em demana diners, no ___ deixaré més.',["li'n"],'CI li + CD en → li’n.'],
+['No sé si la Neus i la Núria voldran sortir avui. ___ preguntaré aquest vespre.',['els ho'],'CI plural els + CD ho.','A la fitxa vas posar una forma amb hi: són dues noies (els) i el que preguntes és neutre (ho).'],
+['Envia molts correus a la Laia, però ___ escriu des de la feina.',["li n'"],'CI li + CD indeterminat en davant de vocal → li n’escriu.','A la fitxa l’havies deixat en blanc.'],
+['Els jugadors volen dues samarretes, però ___ donarem només una.',['els en'],'CI els + CD en (una).','A la fitxa vas posar «els hi»: amb un numeral és en.'],
+['Si ___ tenen (la camisa a la bugaderia), ves a buscar-la.',['la hi'],'CD la + CC lloc hi.'],
+['En aquell teatre feien una bona obra, però no ___ vaig poder veure.',['la hi'],'CD la + CC lloc hi.']]},
+{t:'Exercici 8 · Passa-ho a registre formal (escriu la frase)',it:[
+['Els hi vaig dir la veritat, però no s’ho creien.',['els vaig dir la veritat, pero no se la creien','els vaig dir la veritat, pero no s\'ho creien'],'CI plural sol = els.'],
+['Vaig portar-lis el que demanaven.',['vaig portar-los el que demanaven','els vaig portar el que demanaven'],'Lis no existeix.','A la fitxa vas posar «Els hi vaig portar»: els hi també és col·loquial aquí.'],
+['S’ho va enviar de seguida.',['li ho va enviar de seguida'],'CI li + ho.'],
+['Si em demana això, no l’hi deixaré.',['si em demana aixo, no li ho deixare'],'Formal li ho.'],
+['Volien explicar-els-hi, però no s’hi atrevien.',["volien explicar-los-ho, pero no s'hi atrevien"],'CI los + CD ho.','A la fitxa vas posar «explicar-los-hi»: ha de ser -los-ho.'],
+['N’hi donaven sovint, de peix, al noi.',["li'n donaven sovint, de peix, al noi"],'Formal li’n.'],
+['Els vaig comentar-los totes les notícies.',['els vaig comentar totes les noticies','vaig comentar-los totes les noticies'],'Pronom davant o darrere, no tots dos.'],
+['No s’enrecorda mai.',["no se'n recorda mai"],'Recordar-se’n.'],
+['Ja et vaig dir que t’empenediries.',["ja et vaig dir que te'n penediries"],'Penedir-se’n i mantens la 2a persona.','A la fitxa vas canviar a «li… se’n»: la frase és amb tu (et… te’n).']]},
+{t:'Exercici 9 · hi, se’n, s’ho, s’hi, t’hi, se’n, hi, me’n',it:[
+['No ___ refio.',["me'n"],'Refiar-se’n.'],['No ___ veuen.',["se'n"],'Se’n veuen (passiva amb en).'],['No ___ sortiran.',["se'n"],'Sortir-se’n.'],['No ___ va.',['hi'],'Anar-hi.'],['No ___ val.',["s'ho"],'No s’ho val (no val la pena).'],['No ___ toca.',['hi'],'No hi toca.'],['No ___ sent.',["s'hi"],'No s’hi sent (aquí dins).'],['No ___ fiquis.',["t'hi"],'Ficar-s’hi.']]},
+{t:'Exercici 10 · Tria l’opció adequada',it:[
+['Si compres cireres a les noies, compra’___ de ben madures.',["ls-en"],'CI els + CD en.'],
+['M’ha demanat el llibre, però no ___ puc deixar.',["l'hi"],'el + li → l’hi.'],
+['Quantes maduixes vols? Posa-___ quatre caixes.',["me'n"],'em + en → -me’n.'],
+['Tinc una brossa a l’ull. Treu-___, si us plau.',['me-la'],'CI em + CD la (la brossa).'],
+['Si no pots portar la moto al garatge, ja ___ duré jo.',['la hi'],'Formal la hi (l’hi és informal).'],
+['Els amics no saben de què fa. No ___ explica.',['els ho'],'CI els + CD ho.'],
+['No donen sucre a l’àvia perquè ___ han prohibit.',["li n'"],'CI li + CD en (sucre).'],
+['Digues-___ que no ___ aniré.',['li hi','li, hi'],'Digues-li; hi aniré.'],
+['Si no ___ molesto, em quedo aquí.',['el'],'Molestar és transitiu: CD el.','A la fitxa vas encerclar «li»: molestar porta CD.']]},
+{t:'Exercici 11 · Combinacions',it:[
+['El farmacèutic vol veure la recepta. Porta-___.',['la-hi'],'la + li → -la-hi.'],
+['Ens calen diners, però el banc no volia deixar-___.',['nos-en'],'ens + en → -nos-en.'],
+['Porteu els cabells bruts. Renteu-___ ara mateix.',['vos-els'],'vos + els.'],
+['A mi el rostit m’agrada amb prunes. Si ___ poses, te’n llepares els dits.',["n'hi"],'CD en (prunes) + hi (al rostit).'],
+['Em va demanar deu euros, però només ___ va deixar cinc.',["me'n"],'em + en.'],
+['M’agrada la corbata del meu germà. ___ demanaré aquest vespre.',['la hi'],'CD la + CI li → la hi.'],
+['El que ha fet la Violant, en Jaume no ___ perdonarà pas.',['li ho'],'li + ho.'],
+['Em va dir que seria a casa, però no ___ vaig trobar.',['la hi'],'CD la + CC lloc hi.'],
+['Va receptar pastilles a en Xavi. ___ va receptar per tallar la infecció.',["li'n"],'li + en.'],
+['Com que t’agraden els bombons, ___ he portat una capseta.',["te n'"],'et + en davant de vocal.'],
+['He sortit a comprar plàtans i ___ emportaré un parell.',["me n'"],'em + en davant de vocal.']]}];
+const EX4=[['Li ho han dit.','Li = CI, ho = CD','Han dit això a la Maria.'],['Deixa’ns-el.','’ns = CI, el = CD','Deixa el llibre a nosaltres.'],['Ens en parlen.','Ens = CI, en = CRV (de)','Ens parlen de física.'],['N’hi posen.','n’ = CD indeterminat, hi = CC de lloc','Posen sucre al cafè.'],['Renta’ls-la.','’ls = CI, la = CD','Renta la cara als nens.'],['Els n’escriu.','Els = CI, n’ = CD indeterminat','Escriu cartes als avis.'],['Les hi duus.','Les = CD, hi = CC de lloc (o CI)','Duus les claus a casa.'],['Els hi endreceu.','Els = CD, hi = CC de lloc','Endreceu els llibres a la prestatgeria.'],['Els n’ha convençut.','Els = CD, n’ = CRV (convèncer de)','Ha convençut els amics de la idea.'],['Va explicar-los tot el que sabia.','los = CI','Va explicar tot el que sabia als alumnes.'],['N’hi va proposar una.','n’ = CD indeterminat, hi = CI (informal de li’n) o CC','Va proposar una idea al director.'],['Els en compres.','Els = CI, en = CD indeterminat','Compres caramels als nens.'],['Ens el fan.','Ens = CI, el = CD','Ens fan el pastís a nosaltres.'],['Vull comprar-los-el.','los = CI, el = CD','Vull comprar el regal als nens.']];
+const AF=['Subjecte','Verb (nucli)','CD','CI','CRV','Atribut','Predicatiu','CC','CN','C. Adj.'];
+const AN=[
+[['Els adolescents','Subjecte'],['emprenedors','CN'],['escriuen','Verb (nucli)'],['atents','Predicatiu'],['el llibre','CD'],['del temps','CN']],
+[['El conflicte','Subjecte'],['entre tots dos','CN'],['és','Verb (nucli)'],['impossible','Atribut'],['de resoldre','C. Adj.']],
+[['La mare','Subjecte'],['compra','Verb (nucli)'],['el diari','CD'],['al pare','CI'],['cada matí','CC']],
+[['En Pere','Subjecte'],['confia','Verb (nucli)'],['en el seu germà','CRV']],
+[['A la Marta','CI'],['li agrada','Verb (nucli)'],['la música','Subjecte']],
+[['Els veïns','Subjecte'],['van elegir','Verb (nucli)'],['la Joana','CD'],['presidenta','Predicatiu']],
+[['La companyia','Subjecte'],['de Sabadell','CN'],['ha actuat','Verb (nucli)'],['al teatre','CC']],
+[['Ahir','CC'],['la noia','Subjecte'],['va tornar','Verb (nucli)'],['cansada','Predicatiu'],['de Girona','CC']],
+[['El nen','Subjecte'],['estava','Verb (nucli)'],['a casa','CC']],
+[['La sabata','Subjecte'],['és','Verb (nucli)'],['de pell','Atribut']]];
+let FL=[
+['Com reconeixes un CD?','Passa’l a passiva: es converteix en subjecte. I va sense preposició.'],['CD determinat → ?','el, la, els, les'],['CD indeterminat → ?','en (i es repeteix el número: en demano dos)'],['CD neutre o oració subordinada → ?','ho'],['CI singular i plural → ?','li · els (masculí i femení)'],['Amb quina preposició va el CI?','a o per a'],['5 verbs que demanen CI','agradar, telefonar, trucar, importar, impedir'],['Molestar, interessar, preocupar: CD o CI?','CD: són transitius. Si no el molesto.'],['CRV amb de → ?','en (me’n burlo)'],['CRV amb altres preposicions → ?','hi (hi confio)'],['Davant d’infinitiu, quines preposicions de CRV?','Només a i de: pensa a fer-ho.'],['Davant de que, què passa amb la preposició?','Cau: es recorda que té amics.'],['Atribut determinat → ?','el, la, els, les (l’és, les són)'],['Atribut no determinat → ?','ho (ho és)'],['Atribut emfatitzat → ?','en (n’és molt, de bona)'],['Predicatiu de dir-se, fer-se, elegir, nomenar → ?','en (se’n diu, l’en van nomenar)'],['Predicatiu d’altres verbs → ?','hi (hi camina)'],['El CC de manera pot ser un adjectiu?','Mai. Si és adjectiu i concorda, és predicatiu.'],['CC de lloc amb de → ?','en (en vinc)'],['CC de manera amb de (de genolls) → ?','hi: tots els CC de manera fan hi.'],['CN amb de → ?','en (en veig el cim)'],['Quan va el pronom darrere?','Imperatiu, gerundi i infinitiu.'],['I amb perífrasi?','Davant o darrere, mai als dos llocs.'],['Forma plena: quan?','Darrere de verb acabat en consonant o u: inflar-lo, treu-ne.'],['Forma reduïda: quan?','Darrere de vocal: renta’l, porta’ls.'],['Ordre de combinació','SE + 2a + 1a + CI + CD + HO + EN + HI'],['On va l’apòstrof?','Tan a la dreta com es pugui: me l’enduré, se n’han anat.'],['li + el / la / els / les','l’hi · la hi · els hi · les hi'],['li + ho (formal)','li ho (l’hi és informal)'],['li + en (formal)','li’n (n’hi és informal)'],['els (CI) + en','els en (els n’ davant de vocal)'],['Combinacions impossibles','hi+hi, ne+ne, ho+hi, ho+ne'],['Lo, los, ne darrere d’un altre pronom','el, els, en: dueu-vos-el, deixar-nos-en'],['Se davant d’us','Se us (no s’apostrofa)'],['La davant de hi','La hi (no s’apostrofa davant de i/u àtones)'],['Quan es permet duplicar pronom i sintagma?','1a i 2a persona (t’ho deia a tu) i verbs com agradar (a la Marta li agrada).']];
+
+/* ===== JOCS: definició ===== */
+const GM=s=>mark(s);
+const fromGen=x=>({q:GM(x.q),o:x.o,a:x.a,acc:x.acc,ex:x.ex,inf:x.inf});
+const TYPED_FIX=()=>FX.filter((g,gi)=>[0,1,2,3,7].includes(gi)).flatMap((g)=>g.it.map(x=>({q:esc(x[0]),a:ap(x[1][0]),acc:x[1],ex:x[2]})));
+const GAMES=[
+ {k:'funcio',t:'Quina funció fa?',d:'Identifica el complement marcat: CD, CI, CRV, atribut, predicatiu, CC…',ic:'CD',c:'var(--yel)',n:15,
+  fixed:()=>A.map((x,i)=>({id:'A'+i,q:mark(x[0]),o:shuf([x[1],...shuf(FN.filter(f=>f!==x[1])).slice(0,3)]),a:x[1],ex:x[2]})),gen:()=>fromGen(G.genFuncio())},
+ {k:'pronom',t:'Quin pronom?',d:'Tria el pronom que substitueix el tros marcat.',ic:'en',c:'#9FD8FF',n:15,
+  fixed:()=>B.map((x,i)=>({id:'B'+i,q:mark(x[0]),o:shuf([x[1],...shuf(PRN.filter(f=>f!==x[1])).slice(0,3)]),a:x[1],ex:x[2]})),gen:()=>fromGen(G.genPronom())},
+ {k:'forma',t:'La forma correcta',d:'Reforçada, elidida, plena o reduïda: l’he vist, renta’l, treu-ne…',ic:'’l',c:'#B9F0C9',n:12,
+  fixed:()=>C.map((x,i)=>({id:'C'+i,q:esc(x[0]),o:shuf([x[1],...x[2]]),a:x[1],ex:''})),gen:()=>fromGen(G.genForma())},
+ {k:'combi',t:'Combinacions',d:'Substitueix els dos complements marcats alhora: l’hi, li’n, n’hi…',ic:'l’hi',c:'#FFB4BE',n:15,
+  fixed:()=>D.map((x,i)=>({id:'D'+i,q:mark(x[0]),o:shuf([x[1],...x[2]]),a:x[1],ex:x[3]})),gen:()=>fromGen(G.combo())},
+ {k:'formal',t:'Passa-ho a formal',d:'Corregeix la frase col·loquial: els hi, l’hi, s’enrecorda…',ic:'✎',c:'#D9C8FF',n:10,
+  fixed:()=>E.map((x,i)=>({id:'E'+i,q:esc(x[0]),o:shuf([x[1],...x[2].filter(y=>y!==x[1])].slice(0,4)),a:x[1],ex:x[3]})),gen:()=>fromGen(G.genFormal())},
+ {k:'escriu',t:'Escriu-ho tu',d:'Sense opcions: escriu tu el pronom o la frase sencera. Com a l’examen.',ic:'Aa',c:'#FFD0A8',n:12,typed:true,
+  fixed:TYPED_FIX,gen:()=>{const x=G.combo();return {q:GM(x.q),a:x.a,acc:x.acc,ex:x.ex,inf:x.inf}}}];
+const GBY=k=>GAMES.find(g=>g.k===k);
+const ALL=()=>GAMES.filter(g=>!g.typed).flatMap(g=>g.fixed());
+
+/* ===== XP, ratxes, efectes ===== */
+store.xp=store.xp||0;store.streak=store.streak||0;store.inf=store.inf||{};store.plan=store.plan||{};store.pod=store.pod||{};store.cards=store.cards||{};store.answered=store.answered||0;
+const lvlOf=x=>Math.floor(Math.sqrt(x/40))+1;
+function renderHud(){const L=lvlOf(store.xp),a=40*(L-1)**2,b=40*L**2;$('#hlvl').textContent=L;$('#hxp').textContent=store.xp+' XP';$('#hbar').style.width=((store.xp-a)/(b-a)*100)+'%';$('#hstreak').textContent=store.streak;renderStats()}
+function gain(n,el){const L=lvlOf(store.xp);store.xp+=n;save();renderHud();
+ if(el){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='xpfloat';f.textContent='+'+n+' XP';f.style.left=(r.left+r.width/2-30)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+ if(lvlOf(store.xp)>L){toast('Nivell '+lvlOf(store.xp)+'! 🎉');confetti()}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){if(RM)return;const C=['#F6C90E','#D7263D','#2F5BEA','#18A058','#7B4FE0','#F2742B'];for(let i=0;i<70;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=C[i%C.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*.4)+'s';p.style.borderRadius=Math.random()<.4?'50%':'2px';document.body.appendChild(p);setTimeout(()=>p.remove(),3800)}}
+function bestStreak(n){if(n>store.streak){store.streak=n;save();renderHud()}}
+
+/* ===== MOTOR DE PREGUNTES ===== */
+// opts: {title,key,next:()=>item|null,total:number|Infinity,typed,exam,time,again,back,mode}
+function quiz(box,opts){
+ let i=0,ok=0,streak=0,miss=[],t0=Date.now(),timer=null,it=null,done=false;
+ const total=opts.total, inf=total===Infinity;
+ const tick=()=>{if(!opts.time)return;const left=Math.max(0,opts.time-Math.floor((Date.now()-t0)/1000));const el=box.querySelector('.clock');if(el)el.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0)finish()};
+ if(opts.time)timer=setInterval(tick,1000);
+ const onKey=e=>{if(!box.isConnected||!box.offsetParent){return}if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;
+  const n=+e.key;if(n>=1&&n<=4&&!opts.typed){const b=box.querySelectorAll('.opts button')[n-1];b&&b.click();return}
+  if(e.key==='Enter'){const nx=box.querySelector('#nx');if(nx&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();nx.click()}}};
+ document.addEventListener('keydown',onKey);
+ const counters=()=>inf?`<span>✓ ${ok} / ${i}</span><span>${i?Math.round(ok/i*100):0}%</span><span class="fire">🔥 ${streak}</span>`:`<span>${i+1} / ${total}</span>${opts.exam?'':`<span class="fire">🔥 ${streak}</span>`}${opts.time?'<span class="clock"></span>':''}`;
+ function show(){
+  it=opts.next();if(!it){finish();return}
+  box.innerHTML=`<div class="card"><div class="qhead"><span class="ttl">${esc(opts.title)} ${inf?'<span class="tag" style="background:#9FD8FF">∞ infinit</span>':''}</span><div class="counters">${counters()}</div></div>
+  ${inf?'':`<div class="bar"><i style="width:${i/total*100}%"></i></div>`}
+  <div class="q">${it.q}</div>
+  ${opts.typed?`<div class="typed"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escriu la frase amb pronoms…" aria-label="Resposta"><button class="btn y" type="button" id="tgo">Comprova</button></div>`
+   :`<div class="opts">${it.o.map((o,k)=>`<button type="button" data-k="${k}"><kbd>${k+1}</kbd><span>${esc(ap(o))}</span></button>`).join('')}</div>`}
+  <div id="fbk"></div>
+  <div class="row" style="margin-top:16px;justify-content:space-between">${inf||opts.back?`<button class="btn w sm" type="button" id="stop">${inf?'Acaba i mira el resum':'Surt'}</button>`:'<span></span>'}</div></div>`;
+  tick();
+  if(box.querySelector('#stop'))box.querySelector('#stop').onclick=()=>inf?finish():opts.back();
+  if(opts.typed){const inp=box.querySelector('#tin');inp.focus({preventScroll:true});const go=()=>{if(done)return;if(!inp.value.trim()){inp.focus();return}answer(inp.value,inp)};box.querySelector('#tgo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!done)go();else box.querySelector('#nx')?.click()}}}
+  else box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;answer(it.o[b.dataset.k],b)});
+  done=false;
+ }
+ function answer(pick,el){
+  done=true;
+  const accs=(it.acc||[it.a]).map(norm),infs=(it.inf?[].concat(it.inf):[]).map(norm);
+  const good=opts.typed?accs.includes(norm(pick)):pick===it.a;
+  const informal=!good&&infs.includes(norm(pick));
+  if(opts.typed){el.classList.add(good?'ok':'ko');el.readOnly=true}
+  else{box.querySelector('.opts').dataset.done=1;box.querySelectorAll('.opts button').forEach(x=>{if(it.o[x.dataset.k]===it.a)x.classList.add('ok')});if(!good)el.classList.add('ko')}
+  i++;store.answered++;
+  if(good){ok++;streak++;if(it.id)delete store.wrong[it.id];gain(opts.exam?0:10+Math.min(streak,10),el);bestStreak(streak);if(!opts.exam&&streak&&streak%10===0){confetti();toast('Ratxa de '+streak+'! 🔥')}}
+  else{streak=0;miss.push({it,pick});if(it.id)store.wrong[it.id]=1}
+  save();
+  if(opts.exam){setTimeout(next,good?250:0);if(good)return}
+  const msg=good?'Correcte!':informal?'Això és col·loquial. En registre formal: '+esc(ap(it.a)):'Resposta correcta: '+esc(ap(it.a));
+  const more=good&&it.acc&&it.acc.length>1?'<br><span class="muted">També val: '+esc(it.acc.filter(x=>norm(x)!==norm(pick)).map(ap).join(' · '))+'</span>':'';
+  box.querySelector('#fbk').innerHTML=`<div class="fb ${good?'ok':informal?'warn':'ko'}"><b>${msg}</b>${it.ex?'<br>'+esc(it.ex):''}${more}</div><div class="row" style="margin-top:14px"><button class="btn" type="button" id="nx">${inf||i<total?'Següent →':'Veure la nota'}</button></div>`;
+  box.querySelector('#nx').onclick=next;
+  if(!opts.typed)box.querySelector('#nx').focus({preventScroll:true});
+  const c=box.querySelector('.counters');if(c)c.innerHTML=counters();
+ }
+ function next(){if(!inf&&i>=total)finish();else show()}
+ function finish(){clearInterval(timer);document.removeEventListener('keydown',onKey);
+  if(inf){if(opts.key){store.inf[opts.key]=Math.max(store.inf[opts.key]||0,ok);save()}
+   box.innerHTML=`<div class="card"><span class="tag" style="background:#9FD8FF">∞ resum</span><div class="score">${ok}<span style="font-size:40px"> / ${i}</span></div><p>${i?Math.round(ok/i*100):0}% d’encerts. Rècord d’encerts en aquest joc: <b>${store.inf[opts.key]||ok}</b>.</p>${reviewHtml()}<div class="row" style="margin-top:14px"><button class="btn y" type="button" id="again">Torna-hi</button>${opts.back?'<button class="btn w" type="button" id="back">Tria un altre joc</button>':''}</div></div>`}
+  else{const nota=Math.round(ok/total*100)/10;
+   if(opts.key){store.best[opts.key]=Math.max(store.best[opts.key]||0,nota);save()}
+   if(nota>=9)confetti();
+   box.innerHTML=`<div class="card"><span class="tag">${esc(opts.title)}</span><div class="score" style="color:${nota>=9?'var(--grn)':nota>=5?'var(--ink)':'var(--red)'}">${String(nota).replace('.',',')}</div><p>${ok} de ${total} correctes${opts.time?' · temps: '+Math.max(1,Math.round((Date.now()-t0)/60000))+' min':''}</p>${nota>=9?'<p><b>Excel·lent!</b> Això és nota de 10.</p>':nota>=7?'<p>Bé, però repassa les que has fallat.</p>':'<p>Repassa la teoria i torna-hi.</p>'}${reviewHtml()}
+   <div class="row" style="margin-top:14px"><button class="btn y" type="button" id="again">Torna-hi</button>${opts.back?'<button class="btn w" type="button" id="back">Tria un altre joc</button>':''}</div></div>`}
+  box.querySelector('#again').onclick=opts.again;if(opts.back)box.querySelector('#back').onclick=opts.back;renderProg();
+ }
+ function reviewHtml(){return miss.length?'<h3 style="margin-top:18px">Repassa</h3>'+miss.map(x=>`<div class="review"><div style="font-weight:700">${x.it.q}</div><div>Has posat <span class="res-ko">${esc(ap(x.pick))}</span> · correcta <span class="res-ok">${esc(ap(x.it.a))}</span></div>${x.it.ex?'<div class="muted">'+esc(x.it.ex)+'</div>':''}</div>`).join(''):''}
+ if(!total){box.innerHTML='<div class="card"><p>No hi ha preguntes aquí.</p></div>';return}
+ show();
+}
+function listNext(list){let k=0;return ()=>list[k++]||null}
+function startGame(k,mode){const g=GBY(k);$('#jmenu').style.display='none';
+ const opts={title:g.t,key:mode==='inf'?k:k,typed:g.typed,back:jmenu,again:()=>startGame(k,mode)};
+ if(mode==='inf')quiz($('#jplay'),{...opts,total:Infinity,next:g.gen});
+ else{const list=shuf(g.fixed()).slice(0,g.n);quiz($('#jplay'),{...opts,key:g.typed?null:k,total:list.length,next:listNext(list)})}
+ window.scrollTo({top:0})}
+function jmenu(){$('#jmenu').style.display='';$('#jplay').innerHTML='';
+ $('#games').innerHTML=GAMES.map((g,n)=>`<div class="card game"><div class="row" style="justify-content:space-between"><span class="ic" style="background:${g.c}">${esc(g.ic)}</span><span class="muted" style="font:800 13px Rubik,sans-serif">JOC ${n+1}</span></div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>
+ <div class="best">${store.best[g.k]!=null?'Millor nota: '+String(store.best[g.k]).replace('.',','):''}${store.inf[g.k]?(store.best[g.k]!=null?' · ':'')+'Rècord ∞: '+store.inf[g.k]:''}</div>
+ <div class="row"><button class="btn sm y" type="button" data-k="${g.k}" data-m="fix">★ Imprescindibles</button><button class="btn sm" type="button" data-k="${g.k}" data-m="inf"><span class="inf-badge">∞</span> Infinit</button></div></div>`).join('')}
+$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)startGame(b.dataset.k,b.dataset.m)});
+
+/* ===== FITXES ===== */
+const FXGEN={0:'combo',1:'combo',2:'combo',3:'combo',4:'formal',5:'pronom',6:'combo',7:'combo'};
+function renderFx(){
+ let h=FX.map((g,gi)=>{const [num,...rest]=g.t.split(' · ');return `<details class="box" ${gi===0?'open':''}><summary><span class="num">${esc(num.replace('Exercici ',''))}</span>${esc(rest.join(' · ')||g.t)}</summary><div class="body">${g.it.map((x,ii)=>{const id=`f${gi}_${ii}`;return `<div class="ex"><div class="s">${String.fromCharCode(97+ii)}) ${esc(x[0])}</div><div class="row"><input id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Resposta"><button class="btn sm" type="button" data-c="${gi},${ii}">Comprova</button><button type="button" class="btn sm w" data-s="${gi},${ii}">Solució</button><span id="${id}r"></span></div><div id="${id}s"></div>${x[3]?`<div class="note">${esc(x[3])}</div>`:''}</div>`}).join('')}
+ <div class="more" data-g="${gi}"><div class="row" style="justify-content:space-between"><div><span class="tag" style="background:#9FD8FF">∞ Més frases com aquestes</span></div><button class="btn sm" type="button" data-more="${gi}">${gi===5?'Practica pronoms':'Genera frases noves'}</button></div><div class="mbox"></div></div></div></details>`}).join('');
+ h+=`<details class="box"><summary><span class="num">4</span>Funció dels pronoms i sintagma (prova’t i després obre)</summary><div class="body">${EX4.map((x,i)=>`<div class="ex"><div class="s">${String.fromCharCode(97+i)}) ${esc(x[0])}</div><details><summary style="cursor:pointer;font-weight:700;color:var(--red)">Mostra la solució</summary><p style="margin-top:6px"><b>${esc(x[1])}</b><br>Exemple: ${esc(x[2])}</p></details></div>`).join('')}</div></details>`;
+ $('#fx').innerHTML=h;
+}
+$('#fx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.more!=null){const gi=+b.dataset.more,box=b.closest('.more').querySelector('.mbox');const kind=FXGEN[gi];
+  const gen=kind==='formal'?()=>fromGen(G.genFormal()):kind==='pronom'?()=>fromGen(G.genPronom()):()=>{const x=G.combo();return {q:GM(x.q),a:x.a,acc:x.acc,ex:x.ex,inf:x.inf,o:x.o}};
+  b.style.display='none';quiz(box,{title:'Més frases',total:Infinity,typed:kind!=='pronom',next:gen,again:()=>{b.click()}});return}
+ if(!b.dataset.c&&!b.dataset.s)return;const [gi,ii]=(b.dataset.c||b.dataset.s).split(',').map(Number);const x=FX[gi].it[ii],id=`f${gi}_${ii}`;
+ const sol=`<div class="sol"><b>${esc(ap(x[1][0]))}</b> · ${esc(x[2])}</div>`;
+ if(b.dataset.s){$('#'+id+'s').innerHTML=sol;return}
+ const v=norm($('#'+id).value);if(!v)return;const good=x[1].some(a=>norm(a)===v);
+ $('#'+id+'r').innerHTML=good?'<span class="res-ok">✓ Correcte</span>':'<span class="res-ko" style="text-decoration:none">✗ Torna-hi</span>';
+ $('#'+id).style.borderColor=good?'var(--grn)':'var(--red)';
+ if(good){gain(10,b);delete store.wrong['F'+gi+'_'+ii];$('#'+id+'s').innerHTML=sol}else store.wrong['F'+gi+'_'+ii]=1;save()});
+$('#fx').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.id.startsWith('f')){const b=e.target.parentNode.querySelector('[data-c]');b&&b.click()}});
+
+/* ===== ANÀLISI ===== */
+const FCOL={'Subjecte':'#FFD0A8','Verb (nucli)':'#1D1A24','CD':'#F6C90E','CI':'#9FD8FF','CRV':'#D9C8FF','Atribut':'#B9F0C9','Predicatiu':'#FFB4BE','CC':'#E7DCC0','CN':'#C8F0F0','C. Adj.':'#F0C8E8'};
+function anCard(s,i,title){return `<div class="card" style="margin-bottom:16px"><h3>${title}</h3><div class="an-s">${s.map((c,j)=>`<label class="chunk" data-i="${i}" data-j="${j}"><b>${esc(c[0])}</b><select aria-label="Funció de ${esc(c[0])}"><option value="">Funció…</option>${AF.map(f=>`<option>${esc(f)}</option>`).join('')}</select><span class="sol2"></span></label>`).join('')}</div><div class="row"><button class="btn sm y" type="button" data-a="${i}">Comprova</button><span class="ares"></span></div></div>`}
+const ANS={};
+function renderAn(){$('#an').innerHTML='<h3 style="margin:0 0 14px">Les 10 imprescindibles</h3>'+AN.map((s,i)=>{ANS['f'+i]=s;return anCard(s,'f'+i,(i+1)+'. '+esc(s.map(c=>c[0]).join(' ').replace(/^./,c=>c.toUpperCase()))+'.')}).join('')}
+let anN=0,anOk=0,anSt=0;
+function newAn(){const s=G.genAnalisi().map(([t,f])=>[t,f==='Verb'?'Verb (nucli)':f]);ANS.g=s;$('#anGen').innerHTML=anCard(s,'g',esc(s.map(c=>c[0]).join(' ').replace(/^./,c=>c.toUpperCase()))+'.').replace('class="card" style="margin-bottom:16px"','style="margin-top:12px"');}
+function checkAn(i,root){const s=ANS[i];let ok=0;const cells=root.querySelectorAll(`.chunk[data-i="${i}"]`);
+ cells.forEach((el,j)=>{const g=el.querySelector('select').value===s[j][1];el.classList.toggle('ok',g);el.classList.toggle('ko',!g);el.querySelector('.sol2').textContent=g?'':'→ '+s[j][1];if(g)ok++});
+ const all=ok===s.length;root.querySelector(`[data-a="${i}"]`).parentNode.querySelector('.ares').innerHTML=`<b>${ok}/${s.length}</b> ${all?'· Perfecte! ✓':''}`;
+ return all}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=b.dataset.a;const root=i==='g'?$('#anGen'):$('#an');
+ if(i==='g'&&b.dataset.n){newAn();return}
+ const all=checkAn(i,root);if(all)gain(15,b);
+ if(i==='g'){anN++;if(all){anOk++;anSt++;bestStreak(anSt)}else anSt=0;$('#anCount').textContent=anOk+' / '+anN+' perfectes';$('#anStreak').textContent='🔥 '+anSt;b.textContent='Oració nova →';b.dataset.n=1}});
+
+/* ===== TARGETES ===== */
+let fi=0,fb=false;
+const flCard=()=>$('#fl');
+function renderFl(){const c=FL[fi];$('#flf').innerHTML=`${esc(c[0])}<small>Toca per girar · ${fi+1} / ${FL.length}</small>`;$('#flb').innerHTML=esc(c[1]);flCard().classList.toggle('b',fb);
+ $('#fld').innerHTML=FL.map((x,k)=>`<i class="${k===fi?'on':store.cards[x[0]]?'k':''}"></i>`).join('')}
+function flGo(d){const n=FL.length;let k=fi;for(let t=0;t<n;t++){k=(k+d+n)%n;if(!store.cards[FL[k][0]])break}fi=k;fb=false;renderFl()}
+flCard().onclick=()=>{fb=!fb;renderFl()};flCard().onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fb=!fb;renderFl()}};
+$('#fln2').onclick=()=>{fi=(fi+1)%FL.length;fb=false;renderFl()};$('#flp').onclick=()=>{fi=(fi-1+FL.length)%FL.length;fb=false;renderFl()};$('#fls').onclick=()=>{FL=shuf(FL);fi=0;fb=false;renderFl()};
+$('#flok').onclick=e=>{if(!store.cards[FL[fi][0]]){store.cards[FL[fi][0]]=1;save();gain(5,e.currentTarget)}if(FL.every(x=>store.cards[x[0]])){toast('Totes les targetes apreses! 🎉');confetti()}flGo(1)};
+$('#flno').onclick=()=>{delete store.cards[FL[fi][0]];save();flGo(1)};
+
+/* ===== PÒDCAST ===== */
+const aud=$('#aud');let pe=-1,curLine=-1;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const PCOL=['var(--yel)','#9FD8FF','#B9F0C9','#FFB4BE','#D9C8FF','#FFD0A8'];
+$('#wave').innerHTML=Array.from({length:42},(_,k)=>`<i style="animation-delay:${(k*67%900)/1000}s;height:${20+((k*37)%60)}%"></i>`).join('');
+const SPEEDS=[0.8,1,1.2,1.5];store.podRate=store.podRate||1;
+function renderSpeed(){$('#pspeed').innerHTML=SPEEDS.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===store.podRate}">${String(s).replace('.',',')}×</button>`).join('')}
+$('#pspeed').onclick=e=>{const b=e.target.closest('button');if(!b)return;store.podRate=+b.dataset.s;aud.playbackRate=store.podRate;save();renderSpeed()};
+function renderEps(){$('#peps').innerHTML=POD.map((e,k)=>`<button type="button" class="ep" data-e="${k}" aria-current="${k===pe}"><span class="cv" style="background:${PCOL[k]}">${k+1}</span><span><b>${esc(e.title)}</b><span>${fmt(e.dur)} ${store.pod['d'+k]?'· <span class="done">✓ escoltat</span>':''}</span></span></button>`).join('')}
+function loadEp(k,play){pe=k;const e=POD[k];aud.src=e.src;aud.playbackRate=store.podRate;curLine=-1;
+ $('#pnum').textContent=k+1;$('#pkick').textContent='Episodi '+(k+1)+' de '+POD.length;$('#ptitle').textContent=e.title;$('#psub').textContent=e.sub;$('#pdur').textContent=fmt(e.dur);$('#pseek').max=e.dur;$('#pseek').value=0;$('#pcur').textContent='0:00';
+ $('#ptr').innerHTML=e.lines.map((l,j)=>`<div class="ln ${l.who}" data-l="${j}"><span class="who">${l.who}</span><span class="tx"><small>${l.who==='M'?'Meritxell':'Guillem'} · ${fmt(l.t)}</small>${esc(l.text)}</span></div>`).join('');$('#ptr').scrollTop=0;
+ const pos=store.pod['t'+k];if(pos&&pos<e.dur-5){aud.addEventListener('loadedmetadata',()=>{aud.currentTime=pos},{once:true})}
+ renderEps();if(play)aud.play().catch(()=>{})}
+$('#peps').onclick=e=>{const b=e.target.closest('[data-e]');if(b)loadEp(+b.dataset.e,true)};
+$('#ptr').onclick=e=>{const l=e.target.closest('[data-l]');if(!l)return;aud.currentTime=POD[pe].lines[+l.dataset.l].t;aud.play().catch(()=>{})};
+$('#pplay').onclick=()=>{aud.paused?aud.play().catch(()=>{}):aud.pause()};
+$('#pback').onclick=()=>{aud.currentTime=Math.max(0,aud.currentTime-10)};$('#pfwd').onclick=()=>{aud.currentTime=Math.min(POD[pe].dur,aud.currentTime+10)};
+$('#pseek').oninput=e=>{aud.currentTime=+e.target.value};
+const setPP=p=>{$('#ppic').innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#1D1A24"/>':'<path d="M7 4l13 8-13 8z" fill="#1D1A24"/>';$('#pplay').setAttribute('aria-label',p?'Pausa':'Reprodueix');$('#player').classList.toggle('playing',p)};
+aud.onplay=()=>setPP(true);aud.onpause=()=>setPP(false);
+aud.onended=()=>{setPP(false);if(!store.pod['d'+pe]){store.pod['d'+pe]=1;save();gain(30,$('#pplay'));toast('Episodi acabat! +30 XP')}store.pod['t'+pe]=0;save();renderEps();if(pe+1<POD.length)setTimeout(()=>loadEp(pe+1,true),1500)};
+let lastSave=0;
+aud.ontimeupdate=()=>{const t=aud.currentTime;$('#pcur').textContent=fmt(t);$('#pseek').value=t;
+ if(Date.now()-lastSave>4000){store.pod['t'+pe]=t;save();lastSave=Date.now()}
+ const L=POD[pe].lines;let j=-1;for(let k=0;k<L.length;k++){if(L[k].t<=t+0.15)j=k;else break}
+ if(j!==curLine){curLine=j;const box=$('#ptr');box.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));
+  $('#avM').classList.toggle('speaking',j>=0&&L[j].who==='M');$('#avG').classList.toggle('speaking',j>=0&&L[j].who==='G');
+  const el=box.querySelector(`[data-l="${j}"]`);if(el){el.classList.add('on');box.scrollTo({top:el.offsetTop-box.offsetTop-box.clientHeight/3,behavior:RM?'auto':'smooth'})}}};
+
+/* ===== SIMULACRE ===== */
+function simIntro(){$('#sim').innerHTML=`<div class="card" style="text-align:center;padding:36px"><div style="font-size:60px">📝</div><h3 style="font-size:28px">20 preguntes · 15 minuts</h3><p class="muted" style="max-width:520px;margin:0 auto 18px">Barreja de preguntes imprescindibles i frases noves de tots els jocs: funcions, pronoms, formes, combinacions i registre formal. Com a l’examen: només veus la correcció quan falles i, sobretot, al final.</p>${store.best.sim!=null?`<p><b>Millor nota: ${String(store.best.sim).replace('.',',')}</b></p>`:''}<button class="btn y" type="button" id="simgo" style="font-size:19px">Comença el simulacre</button></div>`;$('#simgo').onclick=simGo}
+function simGo(){const pick=(k,n)=>{const g=GBY(k);const f=shuf(g.fixed()).slice(0,Math.ceil(n/2));while(f.length<n)f.push(g.gen());return f};
+ const items=shuf([...pick('funcio',5),...pick('pronom',4),...pick('forma',3),...pick('combi',5),...pick('formal',3)]);
+ quiz($('#sim'),{title:'Simulacre',key:'sim',time:900,exam:true,total:items.length,next:listNext(items),again:simGo})}
+
+/* ===== INICI ===== */
+const PLAN=[['20 min','Presentació de teoria','Llegeix-la sencera, amb calma.','#teoria'],['15 min','Jocs 1 i 2 · imprescindibles','Funció i pronom fins a treure més d’un 9.','#jocs'],['20 min','Fitxes corregides','Refés-les, llegeix les notes grogues i fes frases noves.','#fitxes'],['15 min','Jocs 3, 4 i 5 en mode infinit','Fins a fer una ratxa de 10 a cada joc.','#jocs'],['10 min','Anàlisi','Les 10 de classe i 5 de noves.','#analisi'],['15 min','Simulacre','Si treus més d’un 9, a dormir.','#simulacre'],['Al llit','Pòdcast','Escolta els episodis 5 i 6 abans de dormir.','#podcast']];
+function renderPlan(){$('#plan').innerHTML=PLAN.map((p,k)=>`<div class="step ${store.plan[k]?'done':''}"><input type="checkbox" data-p="${k}" ${store.plan[k]?'checked':''} aria-label="Fet: ${esc(p[1])}"><span class="tm">${esc(p[0])}</span><div><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div><a class="btn sm w go" href="${p[3]}">Vés-hi →</a></div>`).join('')}
+$('#plan').onchange=e=>{const k=e.target.dataset.p;if(k==null)return;if(e.target.checked){store.plan[k]=1;gain(5,e.target)}else delete store.plan[k];save();renderPlan();if(PLAN.every((_,k)=>store.plan[k])){toast('Pla complet! Ets a punt per al 10 🎉');confetti()}};
+function renderStats(){const done=Object.keys(store.pod).filter(k=>k[0]==='d').length;$('#stats').innerHTML=[[lvlOf(store.xp),'Nivell'],[store.answered,'Respostes'],['🔥 '+store.streak,'Millor ratxa'],[done+'/'+POD.length,'Episodis escoltats']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}
+function renderProg(){const L=[['funcio','Quina funció'],['pronom','Quin pronom'],['forma','Formes'],['combi','Combinacions'],['formal','Formal'],['sim','Simulacre']];
+ $('#prog').innerHTML=L.map(([k,l])=>{const v=store.best[k];return `<div class="card" style="padding:18px"><h3 style="font-size:18px">${esc(l)}</h3><div class="bar" style="margin:6px 0 8px"><i style="width:${(v||0)*10}%;background:${v>=9?'var(--grn)':v>=5?'var(--yel)':'var(--red)'}"></i></div><p class="muted" style="margin:0;font-size:15px">${v==null?'Encara no hi has jugat':'Millor nota: <b style="color:var(--ink)">'+String(v).replace('.',',')+'</b>'}${store.inf[k]?' · ∞ '+store.inf[k]:''}</p></div>`}).join('');
+ const n=Object.keys(store.wrong).filter(k=>!k.startsWith('F')).length;$('#errBtn').textContent=n?`Repassa les ${n} que has fallat`:'Cap error pendent';$('#errBtn').disabled=!n;renderStats()}
+$('#errBtn').onclick=()=>{const all=shuf(ALL().filter(x=>store.wrong[x.id]));if(!all.length)return;location.hash='jocs';setTimeout(()=>{$('#jmenu').style.display='none';quiz($('#jplay'),{title:'Repàs d’errors',total:all.length,next:listNext(all),again:()=>$('#errBtn').click(),back:jmenu})},0)};
+$('#resetBtn').onclick=()=>{if(!$('#resetBtn').dataset.sure){$('#resetBtn').dataset.sure=1;$('#resetBtn').textContent='Segur? Torna a prémer';return}store={best:{},wrong:{},xp:0,streak:0,inf:{},plan:{},pod:{},cards:{},answered:0};save();delete $('#resetBtn').dataset.sure;$('#resetBtn').textContent='Esborra el progrés';renderHud();renderProg();renderPlan();jmenu();simIntro();renderEps();renderFl()};
+
+/* ===== TEMA ===== */
+const applyTheme=()=>{if(store.theme)document.documentElement.dataset.theme=store.theme;else delete document.documentElement.dataset.theme};
+$('#theme').onclick=()=>{const dark=store.theme?store.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;store.theme=dark?'light':'dark';save();applyTheme()};
+
+/* ===== RUTES ===== */
+const VIEWS=['inici','jocs','fitxes','analisi','targetes','podcast','simulacre','teoria'];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inici';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v));const a=$('#nav a[aria-current=true]');a&&a.scrollIntoView({block:'nearest',inline:'nearest'});if(v!=='podcast'&&!aud.paused)aud.pause()}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+applyTheme();renderMachine();jmenu();renderFx();renderAn();newAn();renderFl();renderSpeed();loadEp(0,false);simIntro();renderPlan();renderProg();renderHud();route();
+}
+</script>
+</body>
+</html>
