@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Te amo, de Unai</title>
-<meta name="claude:search" content="Juego navideño de amor en español, de Unai para Laysha. Se elige entre cuatro modos de dificultad (fácil, medio, difícil y extremo), cada uno con su recompensa: un Te amo, una tarde de patinaje sobre hielo, un açaí o una cena de pizza. Cinco minijuegos con vidas, rachas y puntos encienden un árbol de Navidad: atrapar corazones, apilar una torre de regalos, repetir luces, cazar regalos y patinar esquivando obstáculos; en difícil y extremo hay un sexto, un trineo que vuela entre chimeneas. Después hay un candado con clave, unas tijeras escondidas al estilo busca y encuentra y un vale para rascar. Fotos de la pareja, noche de pinos, nieve, rojo y dorado.">
+<meta name="claude:search" content="Juego navideño de amor en español, de Unai para Laysha. Se elige entre cuatro modos de dificultad (fácil, medio, difícil y extremo), cada uno con una recompensa sorpresa que se descubre al completarlo. Minijuegos con vidas, rachas y puntos encienden un árbol de Navidad: atrapar corazones, apilar una torre de regalos, repetir luces, cazar regalos, patinar esquivando obstáculos y, en los modos altos, un trineo que vuela entre chimeneas. Después hay un candado con clave, unas tijeras escondidas al estilo busca y encuentra y un vale para rascar. Fotos de la pareja, noche de pinos, nieve, rojo y dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   </style>
   <section class="screen" id="s-menu">
     <h1>Laysha, elige tu reto</h1>
-    <p class="lead">Cuatro modos, cuatro recompensas. Puedes jugarlos todos.</p>
+    <p class="lead">Cuatro modos y, en cada uno, una recompensa sorpresa. Puedes jugarlos todos.</p>
     <div class="modes" id="modes"></div>
     <div class="wallet" id="wallet" aria-label="Recompensas conseguidas"></div>
   </section>
@@ -336,8 +336,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
         <button class="btn" id="no" type="button">No</button>
       </div>
     </div>
-    <p id="after" aria-live="polite" hidden>Lo sabía. Y en los modos más difíciles te esperan más regalos.</p>
-    <button class="btn cta" id="more" type="button" hidden>Ver los otros modos</button>
+    <p id="after" aria-live="polite" hidden></p>
+    <button class="btn cta" id="more" type="button" hidden>Ya he hecho la captura</button>
   </section>
 
   <style>
@@ -351,6 +351,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   .ticket canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
   .ticket canvas.gone{opacity:0;pointer-events:none}
   #valeP{max-width:32ch}
+  #valeP.shot{font-weight:700;color:var(--gold);border:2px dashed var(--gold);border-radius:14px;padding:8px 12px;background:rgba(240,191,90,.12)}
   </style>
   <section class="screen" id="s-vale" hidden>
     <h2 id="valeH" style="font-size:32px;color:var(--gold)">Lo has conseguido</h2>
@@ -366,6 +367,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     </div>
     <div class="album" id="album3" aria-label="Nuestras fotos"></div>
     <p class="hud" id="finPts" hidden></p>
+    <button class="btn cta" id="shotB" type="button" hidden>Ya he hecho la captura</button>
     <button class="btn" id="again" type="button" hidden>Elegir otro modo</button>
   </section>
 </main>
@@ -396,7 +398,7 @@ const REW={m:{k:'Vale · Modo medio',em:'⛸️',t:'Una tarde de patinaje sobre 
 const GAMES=['Lluvia de corazones','Torre de regalos','Las luces','Regalos fugaces','La pista de hielo','El trineo'];
 
 /* mode: modo en curso; done: juegos superados en esta partida; stage: 0 nada, 1 candado abierto, 2 regalo abierto */
-let state={mode:null,done:0,stage:0,won:{},yes:false,photos:0,pts:0,mute:false};
+let state={mode:null,done:0,stage:0,won:{},yes:false,photos:0,pts:0,mute:false,sc:[]};
 let cur='menu',rv=null;
 const cfg=()=>CFG[state.mode||'e'];
 /* difícil y extremo tienen un sexto juego */
@@ -409,7 +411,7 @@ function load(d){
   if(!s||typeof s.done!=='number')return;
   state.mode=ORDER.includes(s.mode)?s.mode:null;state.done=state.mode?clamp(s.done|0,0,T()):0;state.stage=state.done===T()?clamp(s.stage|0,0,2):0;
   state.won={};if(s.won)for(const k of ORDER)if(s.won[k])state.won[k]=true;
-  state.yes=!!s.yes;state.photos=clamp(s.photos|0,0,4);state.pts=Math.max(0,s.pts|0);state.mute=!!s.mute}
+  state.sc=Array.isArray(s.sc)?s.sc.filter(o=>Array.isArray(o)&&o.length===2&&o.every(Number.isFinite)).slice(-4):[];state.yes=!!s.yes;state.photos=clamp(s.photos|0,0,4);state.pts=Math.max(0,s.pts|0);state.mute=!!s.mute}
 
 /* ---------- chispa: sonido, puntos y ánimos ---------- */
 let ac=null;
@@ -470,13 +472,13 @@ function renderTop(){showPts();$('snd').setAttribute('aria-pressed',String(!stat
 function renderMenu(){const box=$('modes');box.textContent='';
   for(const k of ORDER){const m=MODES[k],won=!!state.won[k],b=document.createElement('button');b.type='button';b.className='mode'+(won?' won':'');
     b.innerHTML='<b></b><span class="lvl" aria-hidden="true">'+'●'.repeat(m.lvl)+'○'.repeat(4-m.lvl)+'</span><span class="tag"></span><span class="rw"></span>'+(won?'<span class="see">Conseguido ✓ · Toca para jugar otra vez</span>':'');
-    b.children[0].textContent=m.n;b.children[2].textContent=m.tag;b.children[3].textContent='Recompensa: '+m.reward;b.onclick=()=>startRun(k);box.append(b)}
+    b.children[0].textContent=m.n;b.children[2].textContent=m.tag;b.children[3].textContent=won?'Recompensa: '+m.reward:'Recompensa: sorpresa 🎁';b.onclick=()=>startRun(k);box.append(b)}
   const w=$('wallet');w.textContent='';
   for(const k of ORDER)if(state.won[k]){const c=document.createElement('button');c.type='button';c.className='chip';c.textContent='Ver: '+(k==='e'?'Te amo':REW[k].t);c.onclick=()=>{rv=k;show(k==='e'?'fin':'vale')};w.append(c)}}
 function startRun(k){state.mode=k;state.done=0;state.stage=0;save();tone(660,.1);tone(880,.14,'triangle',.12,.09);show('hub')}
 function endRun(){state.mode=null;state.done=0;state.stage=0;rv=null;save();show('menu')}
 function renderHub(){if(!state.mode)return;const m=MODES[state.mode],d=state.done,t=T();let h,p,b,n;
-  if(d===0){h='Modo '+m.n.toLowerCase()+': a encender el árbol';p=(t===6?'Seis':'Cinco')+' juegos encienden el árbol y la estrella. Después, un candado, unas tijeras escondidas y tu recompensa: '+m.reward.toLowerCase()+'.';b='Empezar'}
+  if(d===0){h='Modo '+m.n.toLowerCase()+': a encender el árbol';p=(t===6?'Seis':'Cinco')+' juegos encienden el árbol y la estrella. Después, un candado, unas tijeras escondidas y tu recompensa sorpresa.';b='Empezar'}
   else if(d<5){h=['Primer tramo encendido','Medio árbol brilla ya','Casi en la copa','El árbol entero brilla'][d-1];p=['Corazones atrapados al vuelo. Unai dice que el suyo lo atrapaste igual de rápido.','Menuda torre. Ni un regalo al suelo.','Qué memoria tienes para las luces.','Solo falta encender la estrella, y para eso hay que patinar.'][d-1];b=d===t-1?'Último juego':'Siguiente juego'}
   else if(d<t){h='La estrella se resiste';p='En este modo no se enciende tan fácil. Queda el juego extra: llevar el trineo entre las chimeneas.';b='Último juego'}
   else{h='La estrella está encendida';p='Lo has encendido todo. Tócala para ver qué guarda.';b='Tocar la estrella'}
@@ -770,7 +772,9 @@ function startFind(){const c=cfg().find,sc=$('scene');fd.c=c;sc.querySelectorAll
   $('findMsg').textContent='Toca las tijeras cuando las veas.';$('gift').classList.remove('open');
   const fr=document.createDocumentFragment();
   for(let i=0;i<c.n;i++){const x=3+R()*94,y=3+R()*90;if(x>34&&x<66&&y>80)continue;fr.append(deco(x,y,DECO[Math.floor(R()*DECO.length)],14+R()*15))}
-  fd.x=12+R()*76;fd.y=12+R()*60;
+  /* las tijeras nunca repiten zona: se elige el punto más alejado de los sitios donde ya estuvieron */
+  {const old=Array.isArray(state.sc)?state.sc:[];let best=null,bd=-1;for(let i=0;i<40;i++){const cx=12+R()*76,cy=12+R()*60,d=old.length?Math.min(...old.map(o=>Math.hypot(o[0]-cx,o[1]-cy))):R();if(d>bd){bd=d;best=[cx,cy]}}
+   fd.x=best[0];fd.y=best[1];state.sc=old.concat([[Math.round(fd.x),Math.round(fd.y)]]).slice(-4);save()}
   const b=document.createElement('button');b.type='button';b.id='scis';b.textContent='✂️';b.setAttribute('aria-label','Tijeras');b.style.left=fd.x+'%';b.style.top=fd.y+'%';b.style.fontSize=c.size+'px';b.style.setProperty('--r',Math.round(R()*360)+'deg');fr.append(b);
   for(const[dx,dy,e]of[[4.5,3,'🎀'],[-4,-3.5,'📎'],[3,-5,'🧲']])fr.append(deco(fd.x+dx,fd.y+dy,e,19));
   sc.append(fr);clearTimeout(fd.timer);if(c.hint)fd.timer=setTimeout(hintFind,c.hint*1000)}
@@ -786,10 +790,11 @@ $('scene').addEventListener('click',e=>{if(cur!=='find'||fd.found)return;
   if(fd.c.glow&&(fd.miss===10||fd.miss===22))hintFind()});
 
 /* ---------- recompensa del modo fácil: el mensaje ---------- */
-let dodges=0,lastDodge=0;
+let dodges=0,lastDodge=0,fin2=0;
 function startFin(){dodges=0;const no=$('no'),seen=!!state.won.e;no.textContent='No';no.style.left='';no.style.top='';no.style.background='';no.style.boxShadow='';
-  $('ask').hidden=seen;$('after').hidden=!seen;$('more').hidden=!seen;party(true);jingle(true);buzz([40,60,40,60,120])}
-function sayYes(){state.yes=true;state.won.e=true;save();$('ask').hidden=true;$('after').hidden=false;$('more').hidden=false;party(true);jingle(true);buzz([40,60,120]);cheer(true);$('more').focus()}
+  $('ask').hidden=seen;$('after').hidden=!seen;$('more').hidden=!seen;finStep(seen?2:0);party(true);jingle(true);buzz([40,60,40,60,120])}
+function finStep(n){fin2=n;$('after').textContent=n===2?'En los modos más difíciles te esperan más sorpresas.':'Lo sabía. 📸 Haz ahora una captura de esta pantalla y mándasela a Unai.';$('more').textContent=n===2?'Ver los otros modos':'Ya he hecho la captura'}
+function sayYes(){state.yes=true;state.won.e=true;save();finStep(1);$('ask').hidden=true;$('after').hidden=false;$('more').hidden=false;party(true);jingle(true);buzz([40,60,120]);cheer(true);$('more').focus()}
 function dodge(){const no=$('no'),box=$('answers'),W=box.clientWidth-no.offsetWidth,H=box.clientHeight-no.offsetHeight-8;
   dodges++;lastDodge=Date.now();tone(320-dodges*30,.12,'square',.06);
   if(dodges>=6){no.textContent='Bueno, sí';no.style.background='var(--berry)';no.style.boxShadow='0 5px 0 var(--berry-deep)';no.style.left=clamp(no.offsetLeft,0,box.clientWidth-no.offsetWidth)+'px';return}
@@ -801,15 +806,15 @@ $('yes').onclick=sayYes;
   no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&dodges<6)dodge()});
   no.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&dodges<6){e.preventDefault();dodge()}});
   no.addEventListener('click',()=>{if(Date.now()-lastDodge<450)return;if(dodges>=6)sayYes();else dodge()})}
-$('more').onclick=endRun;
+$('more').onclick=()=>{if(fin2===1){finStep(2);tone(880,.12);return}endRun()};
 
 /* ---------- recompensas de los otros modos: vale para rascar ---------- */
 const gv={ctx:null,down:false,lx:0,ly:0,done:false,t:0,tk:0,half:false};
-function valeOpen(first){$('cv').classList.add('gone');$('valeH').textContent='Tu vale';$('valeP').textContent='Haz una captura y enséñasela a Unai para canjearlo.';
-  $('finPts').hidden=false;$('finPts').textContent='Puntuación: '+state.pts+' pts';$('again').hidden=false;
+function valeOpen(first){$('cv').classList.add('gone');$('valeH').textContent='Tu vale';$('valeP').classList.add('shot');$('valeP').textContent='📸 Haz ahora una captura de pantalla y mándasela a Unai para canjearlo.';
+  $('finPts').hidden=false;$('finPts').textContent='Puntuación: '+state.pts+' pts';$('shotB').hidden=!first;$('again').hidden=first;
   if(first){party(true);jingle(true);buzz([40,60,40,60,160]);cheer(true);setTimeout(()=>cur==='vale'&&cheer(true),1500)}}
 function startVale(){const c=$('cv');if(!REW[rv])rv=REW[state.mode]?state.mode:'m';const w=REW[rv];
-  $('vK').textContent=w.k;$('vE').textContent=w.em;$('vT').textContent=w.t;$('vX').textContent=w.x;$('finPts').hidden=true;$('again').hidden=true;gv.ctx=null;
+  $('vK').textContent=w.k;$('vE').textContent=w.em;$('vT').textContent=w.t;$('vX').textContent=w.x;$('finPts').hidden=true;$('again').hidden=true;$('shotB').hidden=true;$('valeP').classList.remove('shot');gv.ctx=null;
   if(state.won[rv]){valeOpen(false);return}
   c.classList.remove('gone');$('valeH').textContent='Lo has conseguido';$('valeP').textContent='Dentro del regalo había un vale, pero está congelado. Frota la escarcha con el dedo para descubrirlo.';
   const s=sizeCanvas(c),x=s.x;x.globalCompositeOperation='source-over';
@@ -829,6 +834,7 @@ function checkVale(){if(gv.done||cur!=='vale'||!gv.ctx)return;const k=cleared();
   const up=()=>{gv.down=false;checkVale()};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   c.tabIndex=0;let row=0;c.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const r=c.getBoundingClientRect();rub(0,row*42+21,r.width,row*42+21);row=(row+1)%Math.ceil(r.height/42);checkVale()})}
 $('again').onclick=endRun;
+$('shotB').onclick=()=>{$('shotB').hidden=true;$('again').hidden=false;tone(880,.12);$('valeP').textContent='Guárdala bien. Y si quieres más sorpresas, quedan otros modos.';$('again').focus()};
 
 /* ---------- sin zoom al tocar dos veces ni al pellizcar ---------- */
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
