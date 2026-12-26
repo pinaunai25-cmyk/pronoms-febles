@@ -100,13 +100,15 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   .mode .tag{font-size:13.5px;color:var(--ice);grid-column:1/-1}
   .mode .rw{grid-column:1/-1;font-weight:700;margin-top:3px}
   .mode.won{border-color:var(--gold);background:rgba(240,191,90,.13)}
+  .mode.locked{opacity:.5;border-style:dashed;cursor:default}
+  .mode.locked:active{transform:none}
   .mode .see{grid-column:1/-1;font-size:13.5px;color:var(--gold);font-weight:700}
   .wallet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .chip{border:1.5px solid var(--gold);background:none;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--gold)}
   </style>
   <section class="screen" id="s-menu">
     <h1>Laysha, elige tu reto</h1>
-    <p class="lead">Cuatro modos y, en cada uno, una recompensa sorpresa. Puedes jugarlos todos.</p>
+    <p class="lead">Cuatro modos y, en cada uno, una recompensa sorpresa. Empieza por el fácil: cada modo que superes desbloquea el siguiente.</p>
     <div class="modes" id="modes"></div>
     <div class="wallet" id="wallet" aria-label="Recompensas conseguidas"></div>
   </section>
@@ -411,7 +413,7 @@ function load(d){
   if(!s||typeof s.done!=='number')return;
   state.mode=ORDER.includes(s.mode)?s.mode:null;state.done=state.mode?clamp(s.done|0,0,T()):0;state.stage=state.done===T()?clamp(s.stage|0,0,2):0;
   state.won={};if(s.won)for(const k of ORDER)if(s.won[k])state.won[k]=true;
-  state.sc=Array.isArray(s.sc)?s.sc.filter(o=>Array.isArray(o)&&o.length===2&&o.every(Number.isFinite)).slice(-4):[];state.yes=!!s.yes;state.photos=clamp(s.photos|0,0,4);state.pts=Math.max(0,s.pts|0);state.mute=!!s.mute}
+  state.sc=Array.isArray(s.sc)?s.sc.filter(o=>Array.isArray(o)&&o.length===2&&o.every(Number.isFinite)).slice(-4):[];if(state.mode&&!unlocked(state.mode)){state.mode=null;state.done=0;state.stage=0}state.yes=!!s.yes;state.photos=clamp(s.photos|0,0,4);state.pts=Math.max(0,s.pts|0);state.mute=!!s.mute}
 
 /* ---------- chispa: sonido, puntos y ánimos ---------- */
 let ac=null;
@@ -469,13 +471,14 @@ const SCREENS=['menu','hub','g1','g2','g3','g4','g5','g6','lock','find','fin','v
 function renderTop(){showPts();$('snd').setAttribute('aria-pressed',String(!state.mute));$('brand').textContent=state.mode?MODES[state.mode].n:'Para Laysha';
   const li=$('prog').children;for(let i=0;i<6;i++)li[i].classList.toggle('on',!!state.mode&&state.done>i);li[5].hidden=T()!==6;li[6].classList.toggle('on',!!state.mode&&state.stage===2);
   $('prog').setAttribute('aria-label','Juegos superados: '+(state.mode?state.done:0)+' de '+T());renderAlbums()}
+const unlocked=k=>{const i=ORDER.indexOf(k);return i===0||!!state.won[ORDER[i-1]]};
 function renderMenu(){const box=$('modes');box.textContent='';
-  for(const k of ORDER){const m=MODES[k],won=!!state.won[k],b=document.createElement('button');b.type='button';b.className='mode'+(won?' won':'');
+  for(const k of ORDER){const m=MODES[k],won=!!state.won[k],open=unlocked(k),b=document.createElement('button');b.type='button';b.className='mode'+(won?' won':'')+(open?'':' locked');b.disabled=!open;
     b.innerHTML='<b></b><span class="lvl" aria-hidden="true">'+'●'.repeat(m.lvl)+'○'.repeat(4-m.lvl)+'</span><span class="tag"></span><span class="rw"></span>'+(won?'<span class="see">Conseguido ✓ · Toca para jugar otra vez</span>':'');
-    b.children[0].textContent=m.n;b.children[2].textContent=m.tag;b.children[3].textContent=won?'Recompensa: '+m.reward:'Recompensa: sorpresa 🎁';b.onclick=()=>startRun(k);box.append(b)}
+    b.children[0].textContent=(open?'':'🔒 ')+m.n;b.children[2].textContent=open?m.tag:'Bloqueado. Supera el modo '+MODES[ORDER[ORDER.indexOf(k)-1]].n.toLowerCase()+' para abrirlo.';b.children[3].textContent=won?'Recompensa: '+m.reward:'Recompensa: sorpresa 🎁';b.onclick=()=>startRun(k);box.append(b)}
   const w=$('wallet');w.textContent='';
   for(const k of ORDER)if(state.won[k]){const c=document.createElement('button');c.type='button';c.className='chip';c.textContent='Ver: '+(k==='e'?'Te amo':REW[k].t);c.onclick=()=>{rv=k;show(k==='e'?'fin':'vale')};w.append(c)}}
-function startRun(k){state.mode=k;state.done=0;state.stage=0;save();tone(660,.1);tone(880,.14,'triangle',.12,.09);show('hub')}
+function startRun(k){if(!unlocked(k))return;state.mode=k;state.done=0;state.stage=0;save();tone(660,.1);tone(880,.14,'triangle',.12,.09);show('hub')}
 function endRun(){state.mode=null;state.done=0;state.stage=0;rv=null;save();show('menu')}
 function renderHub(){if(!state.mode)return;const m=MODES[state.mode],d=state.done,t=T();let h,p,b,n;
   if(d===0){h='Modo '+m.n.toLowerCase()+': a encender el árbol';p=(t===6?'Seis':'Cinco')+' juegos encienden el árbol y la estrella. Después, un candado, unas tijeras escondidas y tu recompensa sorpresa.';b='Empezar'}
