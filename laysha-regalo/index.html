@@ -377,9 +377,9 @@ const MODES={
   x:{n:'Extremo',lvl:4,tag:'Casi imposible. Solo para valientes.',reward:'Cena de pizza'}};
 const CFG={
   e:{g1:{goal:12,coal:.18,sp:.8,lives:4,sway:0,pen:0},g2:{goal:8,v:.48,inc:.025,lives:3,tol:10,w:.55,guide:1},g3:{n:4,rounds:[3,4,5],on:450,lives:3,fresh:0,limit:0},g4:{goal:12,up:1.15,gap:.72,bad:.2,lives:4},g5:{dur:30,sp:.5,ramp:.3,gap:.95,hole:120,lives:4,roll:0},find:{n:90,size:20,hint:25,glow:1}},
-  m:{g1:{goal:18,coal:.26,sp:1,lives:3,sway:.4,pen:0},g2:{goal:11,v:.6,inc:.03,lives:2,tol:8,w:.5,guide:1},g3:{n:4,rounds:[4,5,6],on:380,lives:3,fresh:0,limit:0},g4:{goal:16,up:.95,gap:.6,bad:.27,lives:3},g5:{dur:40,sp:.6,ramp:.45,gap:.8,hole:96,lives:3,roll:0},find:{n:150,size:16,hint:45,glow:1}},
-  h:{g1:{goal:26,coal:.33,sp:1.25,lives:3,sway:.8,pen:.5},g2:{goal:14,v:.7,inc:.03,lives:1,tol:6,w:.48,guide:0},g3:{n:5,rounds:[5,6,7],on:320,lives:2,fresh:1,limit:3500},g4:{goal:22,up:.75,gap:.45,bad:.33,lives:2},g5:{dur:50,sp:.7,ramp:.42,gap:.7,hole:80,lives:2,roll:1},find:{n:230,size:14,hint:75,glow:0}},
-  x:{g1:{goal:32,coal:.36,sp:1.4,lives:2,sway:1,pen:1},g2:{goal:18,v:.8,inc:.035,lives:1,tol:5,w:.46,guide:0},g3:{n:6,rounds:[6,7,8],on:280,lives:1,fresh:1,limit:2500},g4:{goal:28,up:.62,gap:.37,bad:.4,lives:2},g5:{dur:60,sp:.8,ramp:.48,gap:.62,hole:66,lives:2,roll:1},find:{n:320,size:12,hint:0,glow:0}}};
+  m:{g1:{goal:22,coal:.3,sp:1.1,lives:3,sway:.6,pen:0,bw:44},g2:{goal:11,v:.6,inc:.03,lives:2,tol:8,w:.5,guide:1},g3:{n:4,rounds:[4,5,6],on:380,lives:3,fresh:0,limit:0},g4:{goal:16,up:.95,gap:.6,bad:.27,lives:3},g5:{dur:40,sp:.6,ramp:.45,gap:.8,hole:96,lives:3,roll:0},find:{n:150,size:16,hint:45,glow:1}},
+  h:{g1:{goal:30,coal:.38,sp:1.4,lives:3,sway:1,pen:1,bw:40},g2:{goal:14,v:.7,inc:.03,lives:1,tol:6,w:.48,guide:0},g3:{n:5,rounds:[5,6,7],on:320,lives:2,fresh:1,limit:3500},g4:{goal:22,up:.75,gap:.45,bad:.33,lives:2},g5:{dur:50,sp:.7,ramp:.42,gap:.7,hole:80,lives:2,roll:1},find:{n:230,size:14,hint:75,glow:0}},
+  x:{g1:{goal:38,coal:.42,sp:1.6,lives:2,sway:1.2,pen:1,bw:35},g2:{goal:18,v:.8,inc:.035,lives:1,tol:5,w:.46,guide:0},g3:{n:6,rounds:[5,6,7],on:330,lives:2,fresh:1,limit:3500},g4:{goal:28,up:.62,gap:.37,bad:.4,lives:2},g5:{dur:60,sp:.8,ramp:.48,gap:.62,hole:66,lives:2,roll:1},find:{n:320,size:12,hint:0,glow:0}}};
 const REW={m:{k:'Vale · Modo medio',em:'⛸️',t:'Una tarde de patinaje sobre hielo',x:'Vale por ir a patinar sobre hielo juntos.'},
   h:{k:'Vale · Modo difícil',em:'🍧',t:'Un açaí',x:'Vale por un açaí juntos. Invita Unai.'},
   x:{k:'Vale · Modo extremo',em:'🍕',t:'Cena de pizza',x:'Vale por una cena de pizza juntos. Invita Unai.'}};
@@ -514,7 +514,7 @@ function tickG1(t){if(cur!=='g1'||g1.over)return;const c=g1.c,x=g1.ctx,W=g1.W,H=
   g1.tx=clamp(g1.tx+g1.keys*520*dt,36,W-36);g1.bx+=(g1.tx-g1.bx)*Math.min(1,dt*26);
   const by=H-44,rect=$('c1').getBoundingClientRect();
   for(const it of g1.items){it.y+=it.v*ds;it.x=clamp(it.x0+Math.sin(g1.t*2.3+it.ph)*it.amp,18,W-18);
-    if(Math.abs(it.y-by)<26&&Math.abs(it.x-g1.bx)<46){it.hit=1;const px=rect.left+it.x,py=rect.top+by-26;
+    if(Math.abs(it.y-by)<26&&Math.abs(it.x-g1.bx)<(c.bw||46)){it.hit=1;const px=rect.left+it.x,py=rect.top+by-26;
       if(it.type==='coal'){g1.lives--;g1.flash=.25;g1.combo=0;tone(130,.22,'sawtooth',.1);buzz(60);shake($('st1'));$('h1l').textContent=hearts(g1.lives,g1.max);sparks(g1.sp,it.x,by-10,10,'#555')}
       else if(it.type==='snow'){g1.slow=4;$('st1').classList.add('slow');tone(1200,.3,'sine',.1);tone(900,.4,'sine',.1,.1);pop('¡Tiempo lento!',innerWidth/2,rect.top+rect.height*.4,'mid');sparks(g1.sp,it.x,by-10,14,'#bfe3ea')}
       else{const gold=it.type==='gold';g1.score+=gold?3:1;g1.combo++;g1.squash=.13;const fever=g1.combo>=5;tone(480+Math.min(g1.combo,12)*55,.11);if(gold)tone(1320,.2,'triangle',.12,.08);buzz(12);
@@ -533,7 +533,7 @@ function tickG1(t){if(cur!=='g1'||g1.over)return;const c=g1.c,x=g1.ctx,W=g1.W,H=
     else{const gold=it.type==='gold';x.fillStyle=gold?'#f0bf5a':'#d23a45';if(gold||g1.combo>=5){x.shadowColor=gold?'#f0bf5a':'#ff7a86';x.shadowBlur=16}heart(x,0,0,gold?18:15);x.shadowBlur=0;x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(-6,-5,3,0,6.3);x.fill()}
     x.restore()}
   g1.sp=drawSparks(x,g1.sp,dt);
-  x.save();x.translate(g1.bx,by);x.scale(1+g1.squash*1.6,1-g1.squash*2.2);x.rotate((g1.tx-g1.bx)*.004);
+  x.save();x.translate(g1.bx,by);x.scale((c.bw||46)/46*(1+g1.squash*1.6),1-g1.squash*2.2);x.rotate((g1.tx-g1.bx)*.004);
   x.fillStyle=g1.flash>0?'#8a8a8a':'#b5352f';x.beginPath();x.moveTo(-40,-14);x.lineTo(40,-14);x.lineTo(31,20);x.quadraticCurveTo(0,30,-31,20);x.closePath();x.fill();
   x.fillStyle='rgba(255,255,255,.16)';for(let k=-2;k<=2;k++)x.fillRect(k*15-3,-12,6,34-Math.abs(k)*3);
   x.fillStyle='#f7f0e1';rr(x,-45,-23,90,13,6);x.fill();x.restore();
