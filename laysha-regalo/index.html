@@ -295,7 +295,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
   <section class="screen" id="s-find" hidden>
     <div class="ghead">
       <h2>Las tijeras escondidas</h2>
-      <p class="hint">El regalo de debajo del árbol está bien atado. Entre los adornos hay unas tijeras muy pequeñas: encuéntralas y tócalas para abrirlo.</p>
+      <p class="hint">El regalo de debajo del árbol está bien atado. Entre los adornos hay unas tijeras muy pequeñas: encuéntralas y tócalas para abrirlo. Ojo: cada tres toques fallados cambian de sitio.</p>
       <p class="hud" id="findMsg" aria-live="polite"></p>
     </div>
     <div class="scene" id="scene">
@@ -787,6 +787,12 @@ $('scene').addEventListener('click',e=>{if(cur!=='find'||fd.found)return;
     setTimeout(()=>{if(cur!=='find')return;tone(1800,.05,'square',.08);tone(1800,.05,'square',.08,.12);$('gift').classList.add('open');state.stage=2;save();party(true);jingle(true);cheer(true);setTimeout(()=>{if(cur==='find')show(reward())},1800)},1000);return}
   if(e.target.closest('#gift')){shake($('scene'));tone(200,.15,'square',.07);$('findMsg').textContent='No hay manera de abrirlo con las manos. Hacen falta las tijeras.';return}
   fd.miss++;tone(240,.08,'sine',.07);pop(['Ahí no','Casi','Eso no corta','Sigue mirando'][fd.miss%4],e.clientX,e.clientY,'sm');
+  if(fd.miss%3===0){/* cada tres fallos las tijeras cambian de sitio, sin que se vea el salto */
+    const sc=$('scis');let best=null,bd=-1;for(let i=0;i<30;i++){const cx=12+R()*76,cy=12+R()*60,d=Math.hypot(cx-fd.x,cy-fd.y);if(d>bd){bd=d;best=[cx,cy]}}
+    fd.x=best[0];fd.y=best[1];sc.style.transition='none';sc.classList.remove('hintp');sc.style.left=fd.x+'%';sc.style.top=fd.y+'%';sc.style.setProperty('--r',Math.round(R()*360)+'deg');void sc.offsetWidth;sc.style.transition='';
+    state.sc=(Array.isArray(state.sc)?state.sc:[]).concat([[Math.round(fd.x),Math.round(fd.y)]]).slice(-4);save();
+    fd.h=0;clearTimeout(fd.timer);if(fd.c.hint)fd.timer=setTimeout(hintFind,fd.c.hint*1000);
+    tone(300,.12,'square',.07);tone(220,.16,'square',.07,.1);shake($('scene'));$('findMsg').textContent='Tres fallos: las tijeras han cambiado de sitio.';return}
   if(fd.c.glow&&(fd.miss===10||fd.miss===22))hintFind()});
 
 /* ---------- recompensa del modo fácil: el mensaje ---------- */
