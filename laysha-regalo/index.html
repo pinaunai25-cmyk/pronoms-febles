@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Te amo, de Unai</title>
-<meta name="claude:search" content="Juego navideño de amor en español, de Unai para Laysha. Se elige entre cuatro modos de dificultad (fácil, medio, difícil y extremo), cada uno con su recompensa: un Te amo, una tarde de patinaje sobre hielo, un açaí o una cena de pizza. Cinco minijuegos con vidas, rachas y puntos encienden un árbol de Navidad: atrapar corazones, apilar una torre de regalos, repetir luces, cazar regalos y patinar esquivando obstáculos. Después hay un candado con clave, unas tijeras escondidas al estilo busca y encuentra y un vale para rascar. Fotos de la pareja, noche de pinos, nieve, rojo y dorado.">
+<meta name="claude:search" content="Juego navideño de amor en español, de Unai para Laysha. Se elige entre cuatro modos de dificultad (fácil, medio, difícil y extremo), cada uno con su recompensa: un Te amo, una tarde de patinaje sobre hielo, un açaí o una cena de pizza. Cinco minijuegos con vidas, rachas y puntos encienden un árbol de Navidad: atrapar corazones, apilar una torre de regalos, repetir luces, cazar regalos y patinar esquivando obstáculos; en difícil y extremo hay un sexto, un trineo que vuela entre chimeneas. Después hay un candado con clave, unas tijeras escondidas al estilo busca y encuentra y un vale para rascar. Fotos de la pareja, noche de pinos, nieve, rojo y dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <span id="pts" aria-label="Puntos">0 pts</span>
     <button id="snd" type="button" aria-pressed="true" aria-label="Sonido">♪</button>
     <ol class="prog" id="prog" aria-label="Juegos superados">
-      <li></li><li></li><li></li><li></li><li></li><li class="sym" aria-hidden="true">★</li>
+      <li></li><li></li><li></li><li></li><li></li><li hidden></li><li class="sym" aria-hidden="true">★</li>
     </ol>
   </header>
 
@@ -248,6 +248,16 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
     <div class="stage ice" id="st5"><canvas id="c5" aria-label="Pista de hielo: arrastra el dedo para mover al pingüino. También valen las flechas."></canvas></div>
   </section>
 
+  <section class="screen" id="s-g6" hidden>
+    <div class="ghead">
+      <h2>El trineo</h2>
+      <p class="hint" id="g6hint"></p>
+      <p class="hud" aria-live="polite"><span>Chimeneas: <span id="h6n">0</span> / <span id="h6g">0</span></span><span class="lives" id="h6l"></span><span id="h6c"></span></p>
+      <div class="bar" aria-hidden="true"><i id="h6b"></i></div>
+    </div>
+    <div class="stage" id="st6"><canvas id="c6" aria-label="El trineo: toca para subir y suelta para caer. También vale la barra espaciadora."></canvas></div>
+  </section>
+
   <style>
   #s-lock{align-items:center;text-align:center;justify-content:center}
   .padlock{font-size:64px;line-height:1}
@@ -373,29 +383,31 @@ const ORDER=['e','m','h','x'];
 const MODES={
   e:{n:'Fácil',lvl:1,tag:'Para calentar. Con ayudas si te atascas.',reward:'Un mensaje de la estrella'},
   m:{n:'Medio',lvl:2,tag:'Ya hay que estar atenta.',reward:'Una tarde de patinaje sobre hielo'},
-  h:{n:'Difícil',lvl:3,tag:'Difícil de verdad. Sin ayudas.',reward:'Un açaí'},
-  x:{n:'Extremo',lvl:4,tag:'Casi imposible. Solo para valientes.',reward:'Cena de pizza'}};
+  h:{n:'Difícil',lvl:3,tag:'Difícil de verdad. Sin ayudas y con un juego extra.',reward:'Un açaí'},
+  x:{n:'Extremo',lvl:4,tag:'Casi imposible. Con el juego extra más duro.',reward:'Cena de pizza'}};
 const CFG={
   e:{g1:{goal:12,coal:.18,sp:.8,lives:4,sway:0,pen:0},g2:{goal:8,v:.48,inc:.025,lives:3,tol:10,w:.55,guide:1},g3:{n:4,rounds:[3,4,5],on:450,lives:3,fresh:0,limit:0},g4:{goal:12,up:1.15,gap:.72,bad:.2,lives:4},g5:{dur:30,sp:.5,ramp:.3,gap:.95,hole:120,lives:4,roll:0},find:{n:90,size:20,hint:25,glow:1}},
   m:{g1:{goal:22,coal:.3,sp:1.1,lives:3,sway:.6,pen:0,bw:44},g2:{goal:11,v:.6,inc:.03,lives:2,tol:8,w:.5,guide:1},g3:{n:4,rounds:[4,5,6],on:380,lives:3,fresh:0,limit:0},g4:{goal:16,up:.95,gap:.6,bad:.27,lives:3},g5:{dur:40,sp:.6,ramp:.45,gap:.8,hole:96,lives:3,roll:0},find:{n:150,size:16,hint:45,glow:1}},
-  h:{g1:{goal:30,coal:.38,sp:1.4,lives:3,sway:1,pen:1,bw:40},g2:{goal:14,v:.7,inc:.03,lives:1,tol:6,w:.48,guide:0},g3:{n:5,rounds:[5,6,7],on:320,lives:2,fresh:1,limit:3500},g4:{goal:20,up:.85,gap:.45,bad:.3,lives:3},g5:{dur:50,sp:.7,ramp:.42,gap:.7,hole:80,lives:2,roll:1},find:{n:230,size:14,hint:75,glow:0}},
-  x:{g1:{goal:38,coal:.42,sp:1.6,lives:2,sway:1.2,pen:1,bw:35},g2:{goal:18,v:.8,inc:.035,lives:1,tol:5,w:.46,guide:0},g3:{n:6,rounds:[6,7,8],on:280,lives:1,fresh:1,limit:2500},g4:{goal:24,up:.76,gap:.4,bad:.34,lives:2},g5:{dur:60,sp:.8,ramp:.48,gap:.62,hole:66,lives:2,roll:1},find:{n:320,size:12,hint:0,glow:0}}};
+  h:{g1:{goal:30,coal:.38,sp:1.4,lives:3,sway:1,pen:1,bw:40},g2:{goal:14,v:.7,inc:.03,lives:1,tol:6,w:.48,guide:0},g3:{n:5,rounds:[5,6,7],on:320,lives:2,fresh:1,limit:3500},g4:{goal:20,up:.85,gap:.45,bad:.3,lives:3},g5:{dur:50,sp:.7,ramp:.42,gap:.7,hole:80,lives:2,roll:1},find:{n:230,size:14,hint:75,glow:0},g6:{goal:12,gapH:.36,sp:.42,every:1.55,lives:2}},
+  x:{g1:{goal:38,coal:.42,sp:1.6,lives:2,sway:1.2,pen:1,bw:35},g2:{goal:18,v:.8,inc:.035,lives:1,tol:5,w:.46,guide:0},g3:{n:6,rounds:[6,7,8],on:280,lives:1,fresh:1,limit:2500},g4:{goal:24,up:.76,gap:.4,bad:.34,lives:2},g5:{dur:60,sp:.8,ramp:.48,gap:.62,hole:66,lives:2,roll:1},find:{n:320,size:12,hint:0,glow:0},g6:{goal:18,gapH:.3,sp:.5,every:1.35,lives:1}}};
 const REW={m:{k:'Vale · Modo medio',em:'⛸️',t:'Una tarde de patinaje sobre hielo',x:'Vale por ir a patinar sobre hielo juntos.'},
   h:{k:'Vale · Modo difícil',em:'🍧',t:'Un açaí',x:'Vale por un açaí juntos. Invita Unai.'},
   x:{k:'Vale · Modo extremo',em:'🍕',t:'Cena de pizza',x:'Vale por una cena de pizza juntos. Invita Unai.'}};
-const GAMES=['Lluvia de corazones','Torre de regalos','Las luces','Regalos fugaces','La pista de hielo'];
+const GAMES=['Lluvia de corazones','Torre de regalos','Las luces','Regalos fugaces','La pista de hielo','El trineo'];
 
 /* mode: modo en curso; done: juegos superados en esta partida; stage: 0 nada, 1 candado abierto, 2 regalo abierto */
 let state={mode:null,done:0,stage:0,won:{},yes:false,photos:0,pts:0,mute:false};
 let cur='menu',rv=null;
 const cfg=()=>CFG[state.mode||'e'];
+/* difícil y extremo tienen un sexto juego */
+const T=()=>'hx'.includes(state.mode||'-')?6:5;
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function load(d){
   let s=d&&typeof d.done==='number'?d:null;
   if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
   if(!s||typeof s.done!=='number')return;
-  state.mode=ORDER.includes(s.mode)?s.mode:null;state.done=state.mode?clamp(s.done|0,0,5):0;state.stage=state.done===5?clamp(s.stage|0,0,2):0;
+  state.mode=ORDER.includes(s.mode)?s.mode:null;state.done=state.mode?clamp(s.done|0,0,T()):0;state.stage=state.done===T()?clamp(s.stage|0,0,2):0;
   state.won={};if(s.won)for(const k of ORDER)if(s.won[k])state.won[k]=true;
   state.yes=!!s.yes;state.photos=clamp(s.photos|0,0,4);state.pts=Math.max(0,s.pts|0);state.mute=!!s.mute}
 
@@ -451,10 +463,10 @@ for(const id of['album','album2','album3'])PHOTOS.forEach((p,i)=>{const b=docume
 function renderAlbums(){for(const id of['album','album2','album3'])[...$(id).children].forEach((b,i)=>{const on=state.photos>i;b.disabled=!on;b.textContent=on?'':'?';b.style.backgroundImage=on?'url('+PHOTOS[i].src+')':'';b.style.backgroundPosition=PHOTOS[i].pos;b.setAttribute('aria-label',on?'Ver foto '+(i+1)+': '+PHOTOS[i].cap:'Foto '+(i+1)+', bloqueada')})}
 
 /* ---------- pantallas ---------- */
-const SCREENS=['menu','hub','g1','g2','g3','g4','g5','lock','find','fin','vale'];
+const SCREENS=['menu','hub','g1','g2','g3','g4','g5','g6','lock','find','fin','vale'];
 function renderTop(){showPts();$('snd').setAttribute('aria-pressed',String(!state.mute));$('brand').textContent=state.mode?MODES[state.mode].n:'Para Laysha';
-  const li=$('prog').children;for(let i=0;i<5;i++)li[i].classList.toggle('on',!!state.mode&&state.done>i);li[5].classList.toggle('on',!!state.mode&&state.stage===2);
-  $('prog').setAttribute('aria-label','Juegos superados: '+(state.mode?state.done:0)+' de 5');renderAlbums()}
+  const li=$('prog').children;for(let i=0;i<6;i++)li[i].classList.toggle('on',!!state.mode&&state.done>i);li[5].hidden=T()!==6;li[6].classList.toggle('on',!!state.mode&&state.stage===2);
+  $('prog').setAttribute('aria-label','Juegos superados: '+(state.mode?state.done:0)+' de '+T());renderAlbums()}
 function renderMenu(){const box=$('modes');box.textContent='';
   for(const k of ORDER){const m=MODES[k],won=!!state.won[k],b=document.createElement('button');b.type='button';b.className='mode'+(won?' won':'');
     b.innerHTML='<b></b><span class="lvl" aria-hidden="true">'+'●'.repeat(m.lvl)+'○'.repeat(4-m.lvl)+'</span><span class="tag"></span><span class="rw"></span>'+(won?'<span class="see">Conseguido ✓ · Toca para jugar otra vez</span>':'');
@@ -463,33 +475,34 @@ function renderMenu(){const box=$('modes');box.textContent='';
   for(const k of ORDER)if(state.won[k]){const c=document.createElement('button');c.type='button';c.className='chip';c.textContent='Ver: '+(k==='e'?'Te amo':REW[k].t);c.onclick=()=>{rv=k;show(k==='e'?'fin':'vale')};w.append(c)}}
 function startRun(k){state.mode=k;state.done=0;state.stage=0;save();tone(660,.1);tone(880,.14,'triangle',.12,.09);show('hub')}
 function endRun(){state.mode=null;state.done=0;state.stage=0;rv=null;save();show('menu')}
-function renderHub(){if(!state.mode)return;const m=MODES[state.mode],d=state.done;let h,p,b,n;
-  if(d===0){h='Modo '+m.n.toLowerCase()+': a encender el árbol';p='Cinco juegos encienden el árbol y la estrella. Después, un candado, unas tijeras escondidas y tu recompensa: '+m.reward.toLowerCase()+'.';b='Empezar'}
-  else if(d<5){h=['Primer tramo encendido','Medio árbol brilla ya','Casi en la copa','El árbol entero brilla'][d-1];p=['Corazones atrapados al vuelo. Unai dice que el suyo lo atrapaste igual de rápido.','Menuda torre. Ni un regalo al suelo.','Qué memoria tienes para las luces.','Solo falta encender la estrella, y para eso hay que patinar.'][d-1];b=d===4?'Último juego':'Siguiente juego'}
+function renderHub(){if(!state.mode)return;const m=MODES[state.mode],d=state.done,t=T();let h,p,b,n;
+  if(d===0){h='Modo '+m.n.toLowerCase()+': a encender el árbol';p=(t===6?'Seis':'Cinco')+' juegos encienden el árbol y la estrella. Después, un candado, unas tijeras escondidas y tu recompensa: '+m.reward.toLowerCase()+'.';b='Empezar'}
+  else if(d<5){h=['Primer tramo encendido','Medio árbol brilla ya','Casi en la copa','El árbol entero brilla'][d-1];p=['Corazones atrapados al vuelo. Unai dice que el suyo lo atrapaste igual de rápido.','Menuda torre. Ni un regalo al suelo.','Qué memoria tienes para las luces.','Solo falta encender la estrella, y para eso hay que patinar.'][d-1];b=d===t-1?'Último juego':'Siguiente juego'}
+  else if(d<t){h='La estrella se resiste';p='En este modo no se enciende tan fácil. Queda el juego extra: llevar el trineo entre las chimeneas.';b='Último juego'}
   else{h='La estrella está encendida';p='Lo has encendido todo. Tócala para ver qué guarda.';b='Tocar la estrella'}
-  n=d<5?'Juego '+(d+1)+' de 5 · '+GAMES[d]:'La estrella te espera';
+  n=d<t?'Juego '+(d+1)+' de '+t+' · '+GAMES[d]:'La estrella te espera';
   $('hubH').textContent=h;$('hubP').textContent=p;$('hubB').textContent=b;$('hubN').textContent=n;
   const box=$('hubD');box.hidden=!(d>=1&&d<=4);if(!box.hidden)box.innerHTML='Número secreto del juego '+d+': <b>'+CODE[d-1]+'</b><br><span style="font:700 14px var(--body);color:var(--ice)">Memorízalo. Lo vas a necesitar.</span>';
-  for(let i=1;i<=4;i++)$('t'+i).classList.toggle('lit',d>=i);$('star').classList.toggle('ready',d===5)}
+  for(let i=1;i<=4;i++)$('t'+i).classList.toggle('lit',d>=i);$('star').classList.toggle('ready',d===t)}
 
-function show(name){cur=name;sm.run++;wk.run++;clearTimeout(sm.tm);cancelAnimationFrame(g1.raf);cancelAnimationFrame(g2.raf);cancelAnimationFrame(wk.raf);cancelAnimationFrame(g5.raf);clearTimeout(fd.timer);
+function show(name){cur=name;sm.run++;wk.run++;clearTimeout(sm.tm);cancelAnimationFrame(g1.raf);cancelAnimationFrame(g2.raf);cancelAnimationFrame(wk.raf);cancelAnimationFrame(g5.raf);cancelAnimationFrame(g6.raf);clearTimeout(fd.timer);
   for(const s of SCREENS)$('s-'+s).hidden=s!==name;
   renderTop();renderHub();
-  ({menu:renderMenu,g1:startG1,g2:startG2,g3:startG3,g4:startG4,g5:startG5,lock:startLock,find:startFind,fin:startFin,vale:startVale}[name]||(()=>{}))()}
+  ({menu:renderMenu,g1:startG1,g2:startG2,g3:startG3,g4:startG4,g5:startG5,g6:startG6,lock:startLock,find:startFind,fin:startFin,vale:startVale}[name]||(()=>{}))()}
 function win(n){if(cur!=='g'+n)return;state.done=Math.max(state.done,n);addPts(200);const fresh=n<=4&&state.photos<n;if(fresh)state.photos=n;save();show('hub');
   $('hubH').classList.add('in');setTimeout(()=>$('hubH').classList.remove('in'),700);party();jingle();buzz([30,40,30]);cheer(true);
   if(fresh)setTimeout(()=>{if(cur==='hub'&&state.done===n)openPhoto(n-1,true)},1300)}
 function fail(n,msg){if(cur!=='g'+n)return;const k=state.mode+n;fails[k]=(fails[k]|0)+1;sad();buzz([80,50,80]);flashScreen(true);pop(msg,innerWidth/2,innerHeight*.42,'big');
   if('em'.includes(state.mode)&&fails[k]%2===0&&fails[k]<=6)setTimeout(()=>pop('Vida extra para ti',innerWidth/2,innerHeight*.6,'mid'),700);
   setTimeout(()=>{if(cur==='g'+n)show('g'+n)},1500)}
-function next(){if(!state.mode)return show('menu');if(state.done<5)show('g'+(state.done+1));else show(state.stage===0?'lock':state.stage===1?'find':reward())}
+function next(){if(!state.mode)return show('menu');if(state.done<T())show('g'+(state.done+1));else show(state.stage===0?'lock':state.stage===1?'find':reward())}
 function reward(){rv=state.mode;return state.mode==='e'?'fin':'vale'}
 
 $('hubB').onclick=next;
 let quitT=0;$('quitB').onclick=()=>{const q=$('quitB');if(state.done===0||q.dataset.sure){delete q.dataset.sure;clearTimeout(quitT);q.textContent='Salir y cambiar de modo';endRun();return}
   q.dataset.sure='1';q.textContent='Perderás lo avanzado en este modo. Toca otra vez para salir.';quitT=setTimeout(()=>{delete q.dataset.sure;q.textContent='Salir y cambiar de modo'},4000)};
-function starTap(){if(state.done===5)return next();const s=$('star');s.classList.remove('nope');void s.getBoundingClientRect();s.classList.add('nope');tone(200,.15,'square',.06);
-  $('hubP').textContent='La estrella sigue apagada. Te faltan '+(5-state.done)+(5-state.done===1?' juego':' juegos')+' para llegar hasta ella.'}
+function starTap(){if(state.done===T())return next();const s=$('star');s.classList.remove('nope');void s.getBoundingClientRect();s.classList.add('nope');tone(200,.15,'square',.06);
+  $('hubP').textContent='La estrella sigue apagada. Te faltan '+(T()-state.done)+(T()-state.done===1?' juego':' juegos')+' para llegar hasta ella.'}
 $('star').addEventListener('click',starTap);
 $('star').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();starTap()}});
 
@@ -692,8 +705,53 @@ function tickG5(t){if(cur!=='g5'||g5.over)return;const c=g5.c,x=g5.ctx,W=g5.W,H=
   g5.raf=requestAnimationFrame(tickG5)}
 {const c=$('c5');const mv=e=>{const r=c.getBoundingClientRect();g5.tx=e.clientX-r.left};c.addEventListener('pointerdown',mv);c.addEventListener('pointermove',mv)}
 addEventListener('keydown',e=>{if(e.key===' '&&cur==='g2'){e.preventDefault();dropG2();return}
+  if(e.key===' '&&cur==='g6'){e.preventDefault();flapG6();return}
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const d=e.key==='ArrowLeft'?-1:1;if(cur==='g1')g1.keys=d;if(cur==='g5')g5.keys=d});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){g1.keys=0;g5.keys=0}});
+
+/* ---------- juego 6 (solo difícil y extremo): el trineo entre chimeneas ---------- */
+const g6={raf:0};
+function startG6(){const c=cfg().g6||CFG.h.g6,s=sizeCanvas($('c6')),L=c.lives;
+  Object.assign(g6,{c,ctx:s.x,W:s.W,H:s.H,y:s.H*.45,vy:0,pipes:[],sp:[],stars:Array.from({length:30},()=>[R()*s.W,R()*s.H*.85,R()*1.4+.4]),t:0,next:.2,n:0,lives:L,max:L,inv:0,last:0,over:false,go:false,lastGap:.5,combo:0});
+  $('g6hint').textContent='Toca para que el trineo suba; si no tocas, cae. Pasa entre '+c.goal+' chimeneas sin rozarlas ni tocar el suelo.'+(L>1?' Tienes '+L+' vidas.':' Un solo golpe y vuelves a empezar.');
+  $('h6n').textContent='0';$('h6g').textContent=c.goal;$('h6l').textContent=hearts(L,L);$('h6c').textContent='Toca para empezar';$('h6b').style.width='0%';g6.raf=requestAnimationFrame(tickG6)}
+function flapG6(){if(cur!=='g6'||g6.over)return;if(!g6.go){g6.go=true;$('h6c').textContent=''}g6.vy=-g6.H*.78;tone(520,.06,'sine',.07);sparks(g6.sp,g6.W*.28-14,g6.y+8,3,'#f7f0e1')}
+function bricks(x,X,Y,W,H,capTop){x.fillStyle='#8a3b2e';x.fillRect(X,Y,W,H);x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1.5;
+  for(let r=0;r*14<H;r++){const yy=Y+r*14;x.beginPath();x.moveTo(X,yy);x.lineTo(X+W,yy);x.stroke();for(let k=(r%2?9:0);k<W;k+=18){x.beginPath();x.moveTo(X+k,yy);x.lineTo(X+k,Math.min(Y+H,yy+14));x.stroke()}}
+  x.fillStyle='#f7f0e1';rr(x,X-5,capTop?Y-4:Y+H-8,W+10,12,6);x.fill()}
+function tickG6(t){if(cur!=='g6'||g6.over)return;const c=g6.c,x=g6.ctx,W=g6.W,H=g6.H,sx=W*.28,PW=56,gap=H*c.gapH,floor=H-18;
+  const dt=g6.last?Math.min(.05,(t-g6.last)/1000):0;g6.last=t;g6.t+=dt;g6.inv-=dt;
+  if(g6.go){g6.vy+=H*2.7*dt;g6.y+=g6.vy*dt;if(g6.y<14){g6.y=14;g6.vy=0}
+    g6.next-=dt;if(g6.next<=0&&g6.n+g6.pipes.filter(p=>!p.done).length<c.goal){g6.next=c.every;const gy=clamp(g6.lastGap+(R()-.5)*.62,.24,.74);g6.lastGap=gy;g6.pipes.push({x:W+PW,gy:gy*H})}
+    for(const p of g6.pipes)p.x-=W*c.sp*dt}
+  else g6.y=H*.45+Math.sin(g6.t*3)*8;
+  let hit=g6.y>floor-12;
+  for(const p of g6.pipes){if(sx+13>p.x&&sx-13<p.x+PW&&(g6.y-11<p.gy-gap/2||g6.y+11>p.gy+gap/2))hit=true;
+    if(!p.done&&p.x+PW<sx-13){p.done=1;g6.n++;g6.combo++;const rect=$('c6').getBoundingClientRect();tone(660+Math.min(g6.combo,12)*45,.1);tone(990+Math.min(g6.combo,12)*45,.14,'triangle',.11,.07);buzz(12);
+      addPts(30*Math.min(g6.combo,6),rect.left+sx,rect.top+g6.y-30);sparks(g6.sp,sx,g6.y,10);$('h6n').textContent=g6.n;$('h6b').style.width=g6.n/c.goal*100+'%';$('h6c').textContent=g6.combo>1?'Racha x'+g6.combo:'';
+      if(g6.n%4===0&&g6.n<c.goal)cheer(false,rect.top+rect.height*.3)}}
+  g6.pipes=g6.pipes.filter(p=>p.x>-PW-10);
+  if(hit&&g6.inv<=0){g6.lives--;g6.combo=0;$('h6l').textContent=hearts(g6.lives,g6.max);$('h6c').textContent='';tone(110,.3,'sawtooth',.12);buzz(90);shake($('st6'));flashScreen(true);sparks(g6.sp,sx,g6.y,18,'#fff');
+    if(g6.lives<=0){g6.over=true;fail(6,'¡Contra la chimenea! Otra vez');return}
+    g6.inv=1.8;const nx=g6.pipes.find(p=>p.x+PW>sx-13);g6.y=nx?nx.gy:H*.45;g6.vy=-H*.2}
+  else if(hit&&g6.y>floor-12){g6.y=floor-12;g6.vy=-H*.5}
+  x.clearRect(0,0,W,H);
+  x.fillStyle='rgba(247,240,225,.6)';for(const s of g6.stars){if(g6.go){s[0]-=W*c.sp*.12*dt;if(s[0]<-4)s[0]=W+4}x.globalAlpha=.3+.5*Math.abs(Math.sin(g6.t*1.2+s[1]));x.beginPath();x.arc(s[0],s[1],s[2],0,6.3);x.fill()}x.globalAlpha=1;
+  x.fillStyle='#f3e9c6';x.beginPath();x.arc(W*.8,H*.16,22,0,6.3);x.fill();x.fillStyle='#0d221e';x.beginPath();x.arc(W*.8+9,H*.16-5,19,0,6.3);x.fill();
+  for(const p of g6.pipes){bricks(x,p.x,-10,PW,p.gy-gap/2+10,false);bricks(x,p.x,p.gy+gap/2,PW,H-(p.gy+gap/2),true)}
+  x.fillStyle='#eaf2ee';x.fillRect(0,floor,W,H-floor);
+  g6.sp=drawSparks(x,g6.sp,dt);
+  x.save();x.translate(sx,g6.y);x.rotate(clamp(g6.vy/H*.55,-.5,.7));if(g6.inv>0&&Math.floor(g6.t*12)%2)x.globalAlpha=.35;
+  x.strokeStyle='#f0bf5a';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(-17,12);x.lineTo(13,12);x.quadraticCurveTo(21,12,20,4);x.stroke();
+  x.fillStyle='#b5352f';rr(x,-17,-4,32,13,5);x.fill();x.fillStyle='#f0bf5a';x.fillRect(-17,1,32,3);
+  x.fillStyle='#d23a45';x.beginPath();x.arc(-3,-9,8,Math.PI,0);x.fill();x.fillStyle='#f3c9a8';x.beginPath();x.arc(-3,-13,5.5,0,6.3);x.fill();
+  x.fillStyle='#d23a45';x.beginPath();x.moveTo(-9,-16);x.lineTo(3,-16);x.lineTo(-10,-26);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.arc(-10,-26,2.6,0,6.3);x.fill();rr(x,-9,-18,13,4,2);x.fill();
+  x.beginPath();x.arc(-1,-9,4.5,0,Math.PI);x.fill();
+  x.fillStyle='#1f9a63';rr(x,5,-12,10,9,2);x.fill();x.fillStyle='#f0bf5a';x.fillRect(9,-12,2,9);
+  x.restore();
+  if(g6.n>=c.goal){g6.over=true;addPts(400+g6.lives*150);win(6);return}
+  g6.raf=requestAnimationFrame(tickG6)}
+$('c6').addEventListener('pointerdown',flapG6);
 
 /* ---------- candado ---------- */
 const dials=[...$('dials').children];
